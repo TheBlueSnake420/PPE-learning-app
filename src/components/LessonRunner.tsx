@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Exercise } from '@/content';
 import { feedback } from '@/lib/haptics';
 import { useProgress } from '@/store/progress';
-import { colors, font, space } from '@/theme';
+import { colors, font, radius, space } from '@/theme';
 import { Button } from './Button';
 import { type Answer, correctAnswerText, instruction, isCorrect } from './exercises/answers';
 import { ChoiceView } from './exercises/ChoiceView';
@@ -145,6 +145,12 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
         )}
         {caption ? <Text style={styles.caption}>{caption}</Text> : null}
         <Text style={styles.instruction}>{instruction(exercise)}</Text>
+        {exercise.context ? (
+          <View style={styles.context}>
+            <Ionicons name="information-circle" size={20} color={colors.blueDark} />
+            <Text style={styles.contextText}>{exercise.context}</Text>
+          </View>
+        ) : null}
         {/* Keyed by position so a repeated exercise starts fresh and reshuffles. */}
         <View key={`${pos}-${key}`}>{body}</View>
       </ScrollView>
@@ -204,6 +210,14 @@ const styles = StyleSheet.create({
   retryText: { color: colors.orange, fontWeight: '800', fontSize: font.small, letterSpacing: 0.5 },
   caption: { color: colors.muted, fontSize: font.small, fontWeight: '700', textTransform: 'uppercase' },
   instruction: { fontSize: font.title, fontWeight: '800', color: colors.text, marginBottom: space.sm },
+  context: {
+    flexDirection: 'row',
+    gap: space.sm,
+    backgroundColor: colors.blueBg,
+    borderRadius: radius.md,
+    padding: space.md,
+  },
+  contextText: { flex: 1, fontSize: font.body, lineHeight: 22, color: colors.text },
   footer: {
     paddingHorizontal: space.lg,
     paddingTop: space.lg,

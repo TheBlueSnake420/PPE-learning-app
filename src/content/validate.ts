@@ -77,6 +77,32 @@ export function lengthCueWarnings(courses: Course[]): string[] {
   return warnings;
 }
 
+/** Wording that points back at an earlier question ("In that case", "the same example", ...). */
+const FOLLOW_UP = /\b(in (the|that) same (example|case|game)|in that (case|game|example)|with that|the next day|this model|at that quantity)\b|^(what is )?its\b/i;
+
+/**
+ * Soft check: a question that builds on the previous one needs a `context`
+ * with the setup, or it makes no sense on its own in a mistake review.
+ */
+export function followUpWarnings(courses: Course[]): string[] {
+  const warnings: string[] = [];
+  for (const course of courses) {
+    for (const units of Object.values(course.tracks)) {
+      for (const unit of units ?? []) {
+        for (const lesson of unit.lessons) {
+          for (const ex of lesson.exercises) {
+            const text = ex.type === 'truefalse' ? ex.statement : ex.type === 'fill' ? ex.text : (ex.prompt ?? '');
+            if (!ex.context && FOLLOW_UP.test(text)) {
+              warnings.push(`[${course.id}] exercise "${ex.id}" seems to build on an earlier question: add a context`);
+            }
+          }
+        }
+      }
+    }
+  }
+  return warnings;
+}
+
 function checkExercise(ex: Exercise): string[] {
   const problems: string[] = [];
   switch (ex.type) {

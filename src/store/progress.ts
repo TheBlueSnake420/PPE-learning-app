@@ -7,7 +7,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Tier } from '@/content/types';
 import { boostAfterSession, boostMultiplier, type Boost } from '@/lib/boost';
 import { addDays, today } from '@/lib/dates';
-import { perkGains, perksFor, rankFor, type Rank } from '@/lib/ranks';
+import { dailyGoalXp, goalLevelFromLegacyXp, type GoalLevel } from '@/lib/goals';
+import { perkGains, perksFor, rankFor, rankIndex, type Rank } from '@/lib/ranks';
 import { REMINDER_TIMES } from '@/lib/reminders';
 import { freezeStatus, pruneFrozenDays, streakAfterActivity, streakOn, type FreezeStatus } from '@/lib/streak';
 
@@ -28,13 +29,6 @@ export function lessonXp(accuracy: number, tier: Tier, perfectBonus: number): nu
   if (accuracy >= 1) return max + perfectBonus;
   return LESSON_XP_MIN + Math.round(Math.max(0, accuracy) * (max - LESSON_XP_MIN));
 }
-
-export const DAILY_GOALS = [
-  { xp: 20, label: 'Casual' },
-  { xp: 30, label: 'Regular' },
-  { xp: 50, label: 'Serious' },
-  { xp: 80, label: 'Intense' },
-];
 
 /**
  * Spaced repetition for mistakes (Leitner boxes). A wrong answer puts the
@@ -81,7 +75,8 @@ export interface SessionResult {
 interface ProgressState {
   totalXp: number;
   xpByDay: Record<string, number>;
-  dailyGoal: number;
+  /** The chosen daily goal level; the XP it asks for depends on the rank (see goals.ts). */
+  goalLevel: GoalLevel;
   streak: number;
   longestStreak: number;
   lastActiveDay: string | null;
@@ -108,7 +103,7 @@ interface ProgressState {
   recordAnswer: (courseId: string, exerciseId: string, correct: boolean, isReview: boolean) => void;
   completeLesson: (courseId: string, lessonId: string, tier: Tier, accuracy: number) => SessionResult;
   completeReview: (correctCount: number) => SessionResult;
-  setDailyGoal: (xp: number) => void;
+  setGoalLevel: (level: GoalLevel) => void;
   setRemindersEnabled: (enabled: boolean) => void;
   toggleReminderTime: (time: string) => void;
   setCourseCompleted: (courseId: string, completed: boolean) => void;
@@ -122,7 +117,7 @@ interface ProgressState {
 const initialData = {
   totalXp: 0,
   xpByDay: {} as Record<string, number>,
-  dailyGoal: 30,
+  goalLevel: 'regular' as GoalLevel,
   streak: 0,
   longestStreak: 0,
   lastActiveDay: null as string | null,
@@ -226,7 +221,7 @@ export const useProgress = create<ProgressState>()(
 
         completeReview: (correctCount) => finishSession(XP_PER_REVIEW_SESSION + correctCount, 0),
 
-        setDailyGoal: (xp) => set({ dailyGoal: xp }),
+        setGoalLevel: (level) => set({ goalLevel: level }),
 
         setRemindersEnabled: (enabled) => set({ remindersEnabled: enabled }),
 
@@ -245,8 +240,8 @@ export const useProgress = create<ProgressState>()(
         setProfileName: (name) => set({ profileName: name }),
 
         resetProgress: () => {
-          const { dailyGoal, remindersEnabled, reminderTimes, completedCourses, profileName } = get();
-          set({ ...initialData, dailyGoal, remindersEnabled, reminderTimes, completedCourses, profileName });
+          const { goalLevel, remindersEnabled, reminderTimes, completedCourses, profileName } = get();
+          set({ ...initialData, goalLevel, remindersEnabled, reminderTimes, completedCourses, profileName });
         },
 
         pruneOrphans: (validLessons, validExercises) => {
@@ -269,7 +264,7 @@ export const useProgress = create<ProgressState>()(
       partialize: ({
         totalXp,
         xpByDay,
-        dailyGoal,
+        goalLevel,
         streak,
         longestStreak,
         lastActiveDay,
@@ -285,7 +280,7 @@ export const useProgress = create<ProgressState>()(
       }) => ({
         totalXp,
         xpByDay,
-        dailyGoal,
+        goalLevel,
         streak,
         longestStreak,
         lastActiveDay,
@@ -299,9 +294,23 @@ export const useProgress = create<ProgressState>()(
         profileName,
         otherDevicesXp,
       }),
+      // Saved progress from before goal levels has `dailyGoal` in XP: turn it into a level.
+      merge: (persisted, current) => {
+        const { dailyGoal, ...saved } = (persisted ?? {}) as Partial<ProgressState> & { dailyGoal?: unknown };
+        return { ...current, ...saved, goalLevel: saved.goalLevel ?? goalLevelFromLegacyXp(dailyGoal) };
+      },
     },
   ),
 );
+
+/**
+ * Today's daily goal in XP. It follows the rank at the start of the day, so a
+ * rank-up during the day does not move the goal.
+ */
+export function todaysGoalXp(state: Pick<ProgressState, 'goalLevel' | 'xpByDay' | 'totalXp' | 'otherDevicesXp'>): number {
+  const startOfDay = totalXpOf(state) - (state.xpByDay[today()] ?? 0);
+  return dailyGoalXp(state.goalLevel, rankIndex(startOfDay));
+}
 
 /** XP for the rank: this device's XP plus what the online account earned on other devices. */
 export function totalXpOf(state: Pick<ProgressState, 'totalXp' | 'otherDevicesXp'>): number {

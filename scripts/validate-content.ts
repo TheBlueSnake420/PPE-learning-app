@@ -1,8 +1,9 @@
 import { courses } from '../src/content';
-import { lengthCueWarnings, validateCourses } from '../src/content/validate';
+import { followUpWarnings, lengthCueWarnings, validateCourses } from '../src/content/validate';
 
 const problems = validateCourses(courses);
 const warnings = lengthCueWarnings(courses);
+const followUps = followUpWarnings(courses);
 
 let lessons = 0;
 let exercises = 0;
@@ -18,6 +19,11 @@ for (const course of courses) {
 if (warnings.length > 0) {
   console.warn(`${warnings.length} warning(s) - answer guessable by length:`);
   for (const w of warnings) console.warn(`  - ${w}`);
+}
+
+if (followUps.length > 0) {
+  console.warn(`${followUps.length} warning(s) - follow-up question without a context:`);
+  for (const w of followUps) console.warn(`  - ${w}`);
 }
 
 if (problems.length > 0) {

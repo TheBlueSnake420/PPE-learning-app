@@ -236,6 +236,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b2-02',
             type: 'choice',
+            context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each. It bakes 120.',
             prompt: 'What is its producer surplus at that quantity?',
             options: ['€102', '€85', '€282', '€153'],
             answer: 0,
@@ -244,6 +245,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b2-03',
             type: 'choice',
+            context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
             prompt: 'If the market price rose to €2.80, how many loaves would it bake?',
             options: ['180', '120', '60', '240'],
             answer: 0,
@@ -251,6 +253,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b2-04',
             type: 'choice',
+            context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
             prompt: 'Below which price would the bakery stop baking altogether?',
             options: ['€1.50', '€2.35', '€2.60', '€1.00'],
             answer: 0,
@@ -573,6 +576,7 @@ export const w5: WeekContent = {
           {
             id: 'w5a2-02',
             type: 'choice',
+            context: 'Two firms sell an identical good that costs $1 to make. If both charge $4, each sells 30 and earns $90; if both charge $2, each sells 36.',
             prompt: 'A firm that charges $2 while the other charges $4 sells all 72 units. Should a member leave this two-firm cartel?',
             options: [
               'No: it would earn $72, less than $90',
@@ -585,6 +589,7 @@ export const w5: WeekContent = {
           {
             id: 'w5a2-03',
             type: 'choice',
+            context: 'The good costs $1 to make. A firm that charges $2 while the others charge $4 sells all 72 units.',
             prompt: 'With three firms, cartel members earn $60 each (20 units at $3 profit). Why does the cartel collapse?',
             options: [
               'Undercutting earns $72, more than $60',
@@ -597,6 +602,7 @@ export const w5: WeekContent = {
           {
             id: 'w5a2-04',
             type: 'choice',
+            context: 'In the cartel model, two firms can keep up a high price, but with three firms undercutting pays more than sticking to the cartel price, and the cartel collapses.',
             prompt: 'What policy does this model suggest against cartels?',
             options: ['Reducing barriers to entry', 'Raising barriers to entry', 'Taxing low-price firms', 'Setting a minimum price'],
             answer: 0,

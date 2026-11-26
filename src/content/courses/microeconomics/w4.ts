@@ -236,6 +236,7 @@ export const w4: WeekContent = {
           {
             id: 'w4b2-03',
             type: 'choice',
+            context: 'Beautiful Cars has fixed costs of $80,000 and a cost of $14,400 for each car it makes.',
             prompt: 'What is its marginal cost of the 11th car?',
             options: ['$14,400', '$22,400', '$80,000', '$21,673'],
             answer: 0,
@@ -484,6 +485,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a1-02',
             type: 'choice',
+            context: 'Beautiful Cars faces demand P = 40,000 − 400Q and a constant marginal cost of $14,400. Its profit is highest where MR = MC, at Q = 32.',
             prompt: 'At Q = 32, what price does the firm charge?',
             options: ['$27,200', '$14,400', '$40,000', '$25,600'],
             answer: 0,
@@ -508,6 +510,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a1-05',
             type: 'choice',
+            context: 'Beautiful Cars faces demand P = 40,000 − 400Q and a constant marginal cost of $14,400.',
             prompt: 'At what quantity would all gains from trade be realised (P = MC on the demand curve)?',
             options: ['64 cars', '32 cars', '100 cars', '50 cars'],
             answer: 0,
@@ -516,6 +519,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a1-06',
             type: 'choice',
+            context: 'Beautiful Cars faces demand P = 40,000 − 400Q and a constant marginal cost of $14,400. It maximises profit at 32 cars (price $27,200); all gains from trade would be realised at 64 cars.',
             prompt: 'With straight-line curves, what is the deadweight loss of producing 32 instead of 64 cars?',
             options: ['$204,800', '$409,600', '$102,400', '$329,600'],
             answer: 0,
@@ -551,6 +555,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a2-02',
             type: 'choice',
+            context: 'Wanda and Kit rent out boards, which cost each of them €10 a board. Each chooses a high price (€36) or a low price (€20).',
             prompt: 'With 22 loyal customers, each firm\'s best response is to match the other\'s price. What kind of game is this?',
             options: [
               'A coordination game with two Nash equilibria',
@@ -563,6 +568,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a2-03',
             type: 'choice',
+            context: 'Wanda and Kit rent out boards, which cost each of them €10 a board. Each chooses a high price (€36) or a low price (€20).',
             prompt: 'With only 14 loyal customers, the low price becomes dominant for both. What is the outcome?',
             options: [
               'Both price low: a prisoners\' dilemma that benefits customers',

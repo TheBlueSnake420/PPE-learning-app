@@ -6,22 +6,26 @@ import { ConfirmTwice } from '@/components/ConfirmTwice';
 import { OptionTile } from '@/components/exercises/OptionTile';
 import { ReminderSettings } from '@/components/ReminderSettings';
 import { resetOnlineXp } from '@/store/online';
-import { DAILY_GOALS, useProgress } from '@/store/progress';
+import { dailyGoalXp, GOAL_LEVELS } from '@/lib/goals';
+import { rankIndex } from '@/lib/ranks';
+import { totalXpOf, useProgress } from '@/store/progress';
 import { colors, font, radius, space } from '@/theme';
 
 export default function SettingsScreen() {
   const progress = useProgress();
+  const rank = rankIndex(totalXpOf(progress));
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.heading}>Daily goal</Text>
+      <Text style={styles.muted}>Goals rise a little with every rank, as higher ranks earn more XP per lesson.</Text>
       <View style={styles.goals}>
-        {DAILY_GOALS.map((g) => (
+        {GOAL_LEVELS.map((g) => (
           <OptionTile
-            key={g.xp}
-            label={`${g.label}  ·  ${g.xp} XP per day`}
-            state={progress.dailyGoal === g.xp ? 'selected' : 'idle'}
-            onPress={() => progress.setDailyGoal(g.xp)}
+            key={g.id}
+            label={`${g.label}  ·  ${dailyGoalXp(g.id, rank)} XP per day`}
+            state={progress.goalLevel === g.id ? 'selected' : 'idle'}
+            onPress={() => progress.setGoalLevel(g.id)}
           />
         ))}
       </View>

@@ -267,6 +267,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b2-02',
             type: 'choice',
+            context: 'Karim earns €30 an hour, so with t hours of free time a day he can consume c = 30(24 − t).',
             prompt: 'With that budget constraint, what is his maximum consumption if he takes 16 hours of free time?',
             options: ['€240', '€480', '€720', '€160'],
             answer: 0,
@@ -275,6 +276,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b2-03',
             type: 'choice',
+            context: 'Karim earns €30 an hour, so with t hours of free time a day he can consume c = 30(24 − t).',
             prompt: 'What is the marginal rate of transformation (MRT) between free time and consumption here?',
             options: ['The wage: €30 per hour', 'The MRS at his chosen point', '24 hours per day', 'Total income divided by 24'],
             answer: 0,
@@ -460,6 +462,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b4-05',
             type: 'truefalse',
+            context: 'A worker chooses how many hours of free time to take; every hour of work earns the wage, which pays for consumption.',
             statement: 'In this model, a wage rise always raises the worker\'s utility.',
             answer: true,
             explanation: 'The feasible set expands, so a higher indifference curve can be reached, whatever happens to hours.',
@@ -557,6 +560,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b5-07',
             type: 'choice',
+            context: 'Income is €100, p_x = €5 and p_y = €10, so the budget constraint is y = 10 − ½x.',
             prompt: 'What is the MRT in that example?',
             options: ['½, the price ratio p_x / p_y', '2, the price ratio p_y / p_x', '10, income divided by p_y', '20, income divided by p_x'],
             answer: 0,
@@ -595,6 +599,7 @@ export const w2: WeekContent = {
           {
             id: 'w2a1-02',
             type: 'choice',
+            context: 'A student has 70 days and can earn $90 a day. With 34 free days, they earn $3,240.',
             prompt: 'The wage rises to $130 a day and the student now takes 30 free days. What happens to earnings?',
             options: ['They rise to $5,200', 'They rise to $4,420', 'They stay at $3,240', 'They fall to $3,900'],
             answer: 0,
@@ -603,6 +608,7 @@ export const w2: WeekContent = {
           {
             id: 'w2a1-03',
             type: 'choice',
+            context: 'A student has 70 days. At $90 a day they took 34 free days; after the wage rose to $130 a day, they took 30.',
             prompt: 'In that case the student took fewer free days after the wage rise. Which effect was bigger?',
             options: ['The substitution effect', 'The income effect', 'They were exactly equal', 'Neither applies to students'],
             answer: 0,
@@ -704,6 +710,7 @@ export const w2: WeekContent = {
           {
             id: 'w2a2-06',
             type: 'choice',
+            context: 'Ana earns $17 an hour and Luis $30, but Luis can do at most 8 paid hours. The household\'s first 8 paid hours earn $30 each; any more are Ana\'s, at $17.',
             prompt: 'In that case, why does the substitution effect dominate for Ana\'s lower wage?',
             options: [
               'The income effect is small, since Luis\'s earnings do not change',
@@ -757,6 +764,7 @@ export const w2: WeekContent = {
           {
             id: 'w2a4-03',
             type: 'choice',
+            context: 'Karim\'s MRS is 2(c − 45) / (t − 6), with t hours of free time and consumption c.',
             prompt: 'What is Karim\'s point MRS at 20 hours of free time and €250?',
             options: ['About 29', 'About 110', 'About 41', 'About 15'],
             answer: 0,

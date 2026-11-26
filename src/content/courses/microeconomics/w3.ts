@@ -220,6 +220,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b1-06',
             type: 'choice',
+            context: 'Pay-offs (Anil, Bala): both rice (4, 4); Anil rice, Bala cassava (6, 3); Anil cassava, Bala rice (6, 6); both cassava (5, 2).',
             prompt: 'In that game, what is the Nash equilibrium?',
             options: ['Anil cassava, Bala rice', 'Both rice', 'Both cassava', 'Anil rice, Bala cassava'],
             answer: 0,
@@ -561,6 +562,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b5-06',
             type: 'multi',
+            context: 'Angela farms land owned by Bruno. She values grain and free time; Bruno only wants grain.',
             prompt: 'What conditions must a Pareto-efficient allocation here satisfy?',
             options: ['MRS = MRT', 'No grain is wasted', 'Equal grain for Angela and Bruno', 'Angela works as little as possible'],
             answers: [0, 1],
@@ -568,6 +570,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b5-07',
             type: 'choice',
+            context: 'Under a take-it-or-leave-it employment contract, Bruno has Angela work 8 hours, pays her 23 bushels and keeps 23.',
             prompt: 'Bruno offers Angela a tenancy instead, charging a land rent of 23 bushels. What happens?',
             options: [
               'Exactly the same outcome as the employment contract',
@@ -580,6 +583,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b5-08',
             type: 'choice',
+            context: 'Angela farms land owned by Bruno. She values grain and free time; Bruno only wants grain.',
             prompt: 'Why is the Pareto efficiency curve a vertical line at 16 hours of free time in this model?',
             options: [
               'Her quasi-linear preferences make her MRS depend only on free time',
@@ -631,6 +635,7 @@ export const w3: WeekContent = {
           {
             id: 'w3a1-04',
             type: 'choice',
+            context: 'Pest control pay-offs (Anil, Bala): both IPC (3, 3); both Toxic Tide (2, 2); Anil IPC, Bala TT (1, 4); Anil TT, Bala IPC (4, 1).',
             prompt: 'If altruism makes integrated pest control Anil\'s dominant strategy, but Bala stays self-interested, what is the equilibrium?',
             options: ['(IPC, Toxic Tide): Anil gets 1, Bala 4', '(IPC, IPC): both get 3', '(Toxic Tide, Toxic Tide): both get 2', 'There is no equilibrium'],
             answer: 0,

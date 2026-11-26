@@ -170,6 +170,7 @@ export const w1: WeekContent = {
           {
             id: 'w1b1-04',
             type: 'choice',
+            context: 'You value a concert at $55 and the ticket costs $25. Babysitting instead would give you a net benefit of $22.',
             prompt: 'In the same example, what is the economic cost of the concert?',
             options: ['$47', '$25', '$55', '$30'],
             answer: 0,
@@ -363,6 +364,7 @@ export const w1: WeekContent = {
           {
             id: 'w1b3-07',
             type: 'choice',
+            context: 'A firm can make the same output with different technologies, each using its own mix of workers and coal. It compares their costs at the current wage and coal price.',
             prompt: 'When does a firm switch to a more energy-intensive technology, on this model?',
             options: [
               'When labour becomes more expensive relative to energy',
@@ -513,6 +515,7 @@ export const w1: WeekContent = {
           {
             id: 'w1a1-03',
             type: 'choice',
+            context: 'The wage is £10 and coal has fallen from £20 to £5 a ton. Technology A now costs £40 and B £50 per 100 metres of cloth.',
             prompt: 'In that case, what innovation rent does the first firm to switch from B to A earn per 100 metres of cloth?',
             options: ['£10', '£40', '£50', '£90'],
             answer: 0,

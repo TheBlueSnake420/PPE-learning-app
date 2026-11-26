@@ -48,6 +48,12 @@ export interface Lesson {
 
 interface ExerciseBase {
   id: string;
+  /**
+   * Setup shown above the question: the scenario and numbers it builds on.
+   * Required when a question follows on from an earlier one ("In that case..."),
+   * so it still makes sense on its own in a mistake review.
+   */
+  context?: string;
   /** Shown after answering, whether right or wrong. */
   explanation?: string;
 }

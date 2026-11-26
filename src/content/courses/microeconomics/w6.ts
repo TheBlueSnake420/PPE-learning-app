@@ -670,6 +670,7 @@ export const w6: WeekContent = {
           {
             id: 'w6a1-02',
             type: 'choice',
+            context: 'At the growers\' chosen output of 80,000 tons, the price and their marginal private cost are both $400, and each ton causes a marginal external cost of $275 to the fishermen.',
             prompt: 'So at 80,000 tons, could the fishermen pay the growers to produce one ton less and make both better off?',
             options: [
               'Yes: a payment below $275 would suit both sides',
@@ -682,6 +683,7 @@ export const w6: WeekContent = {
           {
             id: 'w6a1-03',
             type: 'choice',
+            context: 'In the model, the pesticide used to grow bananas kills fish: each ton of bananas causes a marginal external cost to the fishermen, on top of the growers\' marginal private cost.',
             prompt: 'Where is the Pareto-efficient output in the banana model?',
             options: [
               'Where price equals marginal social cost',
@@ -753,6 +755,7 @@ export const w6: WeekContent = {
           {
             id: 'w6a2-02',
             type: 'choice',
+            context: 'Demand for a radio programme is a straight line from a willingness to pay of $15 (first listener) to $0 (10,000th listener).',
             prompt: 'At a price of $6, 6,000 people listen. What are the broadcaster\'s revenue and the listeners\' benefit?',
             options: ['$36,000 and $27,000', '$60,000 and $15,000', '$36,000 and $75,000', '$27,000 and $36,000'],
             answer: 0,
@@ -761,6 +764,7 @@ export const w6: WeekContent = {
           {
             id: 'w6a2-03',
             type: 'choice',
+            context: 'Demand for a radio programme is a straight line from a willingness to pay of $15 (first listener) to $0 (10,000th listener). Free, it gives listeners $75,000 of benefit; at a price of $6, 6,000 people listen.',
             prompt: 'What is the deadweight loss of charging $6 instead of providing the programme free?',
             options: ['$12,000', '$48,000', '$39,000', '$36,000'],
             answer: 0,
@@ -785,6 +789,7 @@ export const w6: WeekContent = {
           {
             id: 'w6a2-06',
             type: 'choice',
+            context: 'Ten used cars are worth $0 to $9,000 to their owners (average $4,500). Owners sell only for more than half the value.',
             prompt: 'The next day buyers pay at most $4,000. Which cars are now withheld?',
             options: ['The $8,000 and $9,000 cars', 'Only the $9,000 car', 'Every car above $4,000', 'No cars are withheld'],
             answer: 0,

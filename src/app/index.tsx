@@ -7,12 +7,12 @@ import { BoostCard } from '@/components/BoostCard';
 import { ProgressBar } from '@/components/ProgressBar';
 import { RankBadge } from '@/components/RankBadge';
 import { StatPill } from '@/components/StatPill';
-import { getLevels, lessonsInTrack, type Level } from '@/content';
+import { courses, lessonsInTrack, tierLabel, TIERS, type Course } from '@/content';
 import { today } from '@/lib/dates';
 import { rankFor } from '@/lib/ranks';
 import { useOnline } from '@/store/online';
-import { currentStreak, dueActiveReviews, lessonKey, totalXpOf, useProgress } from '@/store/progress';
-import { colors, font, radius, space } from '@/theme';
+import { currentStreak, dueActiveReviews, lessonKey, todaysGoalXp, totalXpOf, useProgress } from '@/store/progress';
+import { colors, font, radius, space, tint } from '@/theme';
 
 export default function Home() {
   const progress = useProgress();
@@ -20,8 +20,17 @@ export default function Home() {
   const xpToday = progress.xpByDay[today()] ?? 0;
   const due = dueActiveReviews(progress.reviews, progress.completedCourses).length;
   const saved = Object.keys(progress.reviews).length;
-  const goalMet = xpToday >= progress.dailyGoal;
-  const levels = getLevels();
+  const goalXp = todaysGoalXp(progress);
+  const goalMet = xpToday >= goalXp;
+  // Courses by year; within a year, active courses first and completed ones last.
+  const years = [...new Set(courses.map((c) => c.year))].sort();
+  const byYear = years.map((year) => {
+    const inYear = courses.filter((c) => c.year === year);
+    return {
+      year,
+      courses: [...inYear.filter((c) => !progress.completedCourses[c.id]), ...inYear.filter((c) => progress.completedCourses[c.id])],
+    };
+  });
   const totalXp = totalXpOf(progress);
   const { rank } = rankFor(totalXp);
   const onlineName = useOnline((s) => s.profile?.displayName);
@@ -51,10 +60,10 @@ export default function Home() {
           <View style={styles.goalHeader}>
             <Text style={styles.cardTitle}>{goalMet ? 'Daily goal reached!' : 'Daily goal'}</Text>
             <Text style={styles.goalNumbers}>
-              {xpToday} / {progress.dailyGoal} XP
+              {xpToday} / {goalXp} XP
             </Text>
           </View>
-          <ProgressBar value={xpToday / progress.dailyGoal} color={colors.gold} />
+          <ProgressBar value={xpToday / goalXp} color={colors.gold} />
         </View>
 
         <Pressable
@@ -98,48 +107,73 @@ export default function Home() {
           <Ionicons name="chevron-forward" size={22} color={colors.faint} />
         </Pressable>
 
-        <Text style={styles.sectionTitle}>Choose a level</Text>
-        {levels.map((level) => (
-          <LevelCard key={level.id} level={level} completed={progress.lessons} />
+        <Text style={styles.sectionTitle}>Choose a course</Text>
+        {byYear.map(({ year, courses: yearCourses }) => (
+          <View key={year} style={styles.yearGroup}>
+            {years.length > 1 && <Text style={styles.yearTitle}>Year {year}</Text>}
+            {yearCourses.map((course) => (
+              <CourseCard
+                key={course.id}
+                course={course}
+                completed={progress.lessons}
+                finished={!!progress.completedCourses[course.id]}
+              />
+            ))}
+          </View>
         ))}
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-function LevelCard({ level, completed }: { level: Level; completed: Record<string, unknown> }) {
-  let total = 0;
-  let done = 0;
-  for (const course of level.courses) {
-    for (const lesson of lessonsInTrack(course, level.tier)) {
-      total++;
-      if (completed[lessonKey(course.id, lesson.id)]) done++;
-    }
-  }
-  const color = level.tier === 'basics' ? colors.green : colors.blue;
+/** A course on the home page, with a row per level (Basics, Advanced) that opens its lessons. */
+function CourseCard({ course, completed, finished }: { course: Course; completed: Record<string, unknown>; finished: boolean }) {
+  const tiers = TIERS.filter((tier) => course.tracks[tier]?.length);
+  const badge = finished ? 'COMPLETED' : course.sample ? 'SAMPLE CONTENT' : null;
 
   return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/level/[levelId]', params: { levelId: level.id } })}
-      style={({ pressed }) => [styles.card, styles.levelCard, pressed && styles.pressed]}
-    >
-      <View style={[styles.levelBadge, { backgroundColor: color }]}>
-        <Text style={styles.levelBadgeYear}>Y{level.year}</Text>
-      </View>
-      <View style={styles.flex}>
-        <Text style={styles.cardTitle}>{level.title}</Text>
-        <Text style={styles.muted}>{level.description}</Text>
-        <View style={styles.levelProgress}>
-          <ProgressBar value={total ? done / total : 0} color={color} height={10} />
-          <Text style={styles.small}>
-            {done}/{total}
-          </Text>
-        </View>
-        <Text style={styles.small}>
-          {level.courses.length} course{level.courses.length === 1 ? '' : 's'}
+    <View style={[styles.card, styles.courseCard]}>
+      <View style={[styles.courseBanner, { backgroundColor: course.color }]}>
+        <Ionicons name={finished ? 'checkmark-circle' : 'library'} size={24} color="#FFFFFF" />
+        <Text style={styles.courseTitle} numberOfLines={2}>
+          {course.title}
         </Text>
+        {badge && (
+          <View style={styles.courseBadge}>
+            <Text style={styles.courseBadgeText}>{badge}</Text>
+          </View>
+        )}
       </View>
-    </Pressable>
+      <View style={styles.tierList}>
+        {tiers.map((tier) => {
+          const lessons = lessonsInTrack(course, tier);
+          const done = lessons.filter((l) => completed[lessonKey(course.id, l.id)]).length;
+          const color = tier === 'basics' ? colors.green : colors.blue;
+          return (
+            <Pressable
+              key={tier}
+              onPress={() => router.push({ pathname: '/course/[courseId]/[tier]', params: { courseId: course.id, tier } })}
+              style={({ pressed }) => [styles.tierRow, pressed && { backgroundColor: tint(color, 0.9) }]}
+              accessibilityLabel={`${course.title}, ${tierLabel(tier)}`}
+            >
+              <View style={[styles.tierDot, { backgroundColor: color }]}>
+                <Ionicons name={tier === 'basics' ? 'leaf' : 'flame'} size={18} color="#FFFFFF" />
+              </View>
+              <View style={styles.flex}>
+                <Text style={styles.tierTitle}>{tierLabel(tier)}</Text>
+                <View style={styles.levelProgress}>
+                  <ProgressBar value={lessons.length ? done / lessons.length : 0} color={color} height={8} />
+                  <Text style={styles.small}>
+                    {done}/{lessons.length}
+                  </Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.faint} />
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
   );
 }
 
@@ -177,8 +211,16 @@ const styles = StyleSheet.create({
   muted: { fontSize: font.body - 1, color: colors.muted, lineHeight: 20 },
   small: { fontSize: font.small, color: colors.muted, fontWeight: '600' },
   sectionTitle: { fontSize: font.title, fontWeight: '800', color: colors.text, marginTop: space.md },
-  levelCard: { flexDirection: 'row', gap: space.lg, alignItems: 'center' },
-  levelBadge: { width: 56, height: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  levelBadgeYear: { color: '#FFFFFF', fontSize: font.title, fontWeight: '900' },
-  levelProgress: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.sm },
+  yearGroup: { gap: space.md },
+  yearTitle: { fontSize: font.large, fontWeight: '800', color: colors.muted },
+  courseCard: { padding: 0, gap: 0, overflow: 'hidden' },
+  courseBanner: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingVertical: space.md },
+  courseTitle: { flex: 1, color: '#FFFFFF', fontSize: font.large, fontWeight: '800' },
+  courseBadge: { backgroundColor: 'rgba(255,255,255,0.3)', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
+  courseBadgeText: { color: '#FFFFFF', fontWeight: '800', fontSize: 11 },
+  tierList: { paddingVertical: space.xs },
+  tierRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm },
+  tierDot: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  tierTitle: { fontSize: font.body, fontWeight: '800', color: colors.text },
+  levelProgress: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: 4 },
 });
