@@ -147,7 +147,7 @@ function CourseCard({ course, completed, finished }: { course: Course; completed
       </View>
       <View style={styles.tierList}>
         <Pressable
-          onPress={() => router.push({ pathname: '/material/[courseId]', params: { courseId: course.id } })}
+          onPress={() => router.push({ pathname: '/study/[courseId]', params: { courseId: course.id } })}
           style={({ pressed }) => [styles.tierRow, pressed && { backgroundColor: tint(course.color, 0.9) }]}
           accessibilityLabel={`${course.title}, study material`}
         >
