@@ -126,10 +126,11 @@ export default function Home() {
   );
 }
 
-/** A course on the home page, with a row per level (Basics, Advanced) that opens its lessons. */
+/** A course on the home page: its study material, then a row per level (Basics, Advanced) that opens its lessons. */
 function CourseCard({ course, completed, finished }: { course: Course; completed: Record<string, unknown>; finished: boolean }) {
   const tiers = TIERS.filter((tier) => course.tracks[tier]?.length);
   const badge = finished ? 'COMPLETED' : course.sample ? 'SAMPLE CONTENT' : null;
+  const termCount = course.material.reduce((n, t) => n + (t.keyTerms?.length ?? 0), 0);
 
   return (
     <View style={[styles.card, styles.courseCard]}>
@@ -145,6 +146,23 @@ function CourseCard({ course, completed, finished }: { course: Course; completed
         )}
       </View>
       <View style={styles.tierList}>
+        <Pressable
+          onPress={() => router.push({ pathname: '/material/[courseId]', params: { courseId: course.id } })}
+          style={({ pressed }) => [styles.tierRow, pressed && { backgroundColor: tint(course.color, 0.9) }]}
+          accessibilityLabel={`${course.title}, study material`}
+        >
+          <View style={[styles.tierDot, { backgroundColor: course.color }]}>
+            <Ionicons name="book" size={18} color="#FFFFFF" />
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.tierTitle}>Study material</Text>
+            <Text style={styles.small}>
+              {course.material.length} topic{course.material.length === 1 ? '' : 's'}
+              {termCount > 0 ? ` · ${termCount} flashcards` : ''}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.faint} />
+        </Pressable>
         {tiers.map((tier) => {
           const lessons = lessonsInTrack(course, tier);
           const done = lessons.filter((l) => completed[lessonKey(course.id, l.id)]).length;
