@@ -28,9 +28,17 @@ Student notes: `source-material/` also holds revision notes by last year's stude
 - Multiple-choice distractors must be plausible and of similar length to the correct answer; put extra detail in `explanation`. `npm run check` warns when the correct option is guessable by length.
 - Run `npm run check` after editing content.
 
+## Graphs
+
+Graphs are data, drawn by `src/components/GraphView.tsx` with react-native-svg (`Graph` in `src/content/types.ts`): `plot` graphs (lines, curves `y = f(x)`, shaded areas, points with guides, arrows, text) and `bars`. A study section shows its `graphs` after its paragraphs; an exercise's `graph` sits above the question. Week files define their graphs as constants at the top and reuse them in sections and exercises (often a labelled version for the summary and an A/B/C or P/Q version for questions). Rules:
+- Use the course's own numbers. Where the material gives only a point or two, draw straight lines through them and say "sketch" in the title or caption; never present invented data as real. Illustrative numbers (e.g. the funfair scores) must be called illustrative.
+- Do not attach a graph to a question if it shows the answer; use an unlabelled version or a separate graph question.
+- Keep line labels short (put formulas in the caption) and check new graphs in the web preview for overlapping labels; `labelSide` and `labelAt` (0-1 along a line) move labels.
+- `npm run check` validates graphs (axes, ticks, points on the axes, curves finite). Each Microeconomics week has a "Graphs: ..." Basics lesson built around reading graphs.
+
 ## Delivery
 
-The app ships as an APK via EAS Build (`preview` profile). Content-only changes can go out with `eas update --channel preview --environment preview`; changes to native packages or app.json need a new build. The runtime version follows `version` in app.json (policy `appVersion`): bump it for every native change, so OTA updates never reach an APK without the matching native code.
+The app ships as an APK via EAS Build (`preview` profile); since 1.3.0 it includes react-native-svg for graphs. Content-only changes can go out with `eas update --channel preview --environment preview`; changes to native packages or app.json need a new build. The runtime version follows `version` in app.json (policy `appVersion`): bump it for every native change, so OTA updates never reach an APK without the matching native code.
 
 The web version (for iPhone users) is a static export on EAS Hosting: `npx expo export --platform web`, then `eas deploy --prod`. It does not update over the air: export and deploy again after every content or app change. Static export only builds pages for known URLs, so each dynamic route re-exports a `generateStaticParams` from `src/lib/staticParams.ts`; a new dynamic route needs one too, or opening its URL directly gives "Not Found". Pages are pre-rendered in Node, so code that runs at import time must not touch `window` or browser storage, and the first render on web must match the pre-rendered HTML (see `useHydrated`). `src/app/+html.tsx` holds the page shell and home-screen meta tags.
 

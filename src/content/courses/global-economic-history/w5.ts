@@ -1,7 +1,26 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 5 - Colonialism and Development in South Asia (guest lecture, V. D. Ratnoo)
 // Sources: Week 5 lecture; Allen VSI ch. 5; readings Roy (2019) ch. 4 and Gupta (2019).
+
+// Graphs used in the study material and the exercises (numbers as given in the text).
+
+const SPINNING_HOURS: Graph = {
+  type: 'bars',
+  title: 'Hours to spin 100 lbs of cotton',
+  categories: ['By hand\n(India)', "Crompton's mule\n(1780)", "Roberts' mule\n(1825)"],
+  series: [{ label: 'Hours', values: [10000, 2000, 125], color: 'orange' }],
+  y: { label: 'Hours of work', max: 10000, ticks: [0, 2500, 5000, 7500, 10000] },
+  caption: 'As British machines improved and transport got cheaper, British yarn undercut Indian producers even in India.',
+};
+
+const BIHAR: Graph = {
+  type: 'bars',
+  title: 'Manufacturing workers in Bihar',
+  categories: ['Around 1810', '1901'],
+  series: [{ label: 'Share', values: [22, 9], color: 'gray' }],
+  y: { label: 'Share of workers in manufacturing', max: 25, ticks: [0, 5, 10, 15, 20, 25], suffix: '%' },
+};
 
 export const w5: WeekContent = {
   topic: {
@@ -49,6 +68,10 @@ export const w5: WeekContent = {
         paragraphs: [
           "Spinning 100 lbs of cotton took about 10,000 hours by hand in India, 2,000 on Crompton's mule (1780) and 125 on Roberts' automatic mule (1825). As British machines improved and transport got cheaper, British yarn and cloth undercut Indian producers even in India. Allen shows this is comparative advantage at work: India lost its edge in manufacturing and gained one in raw cotton and other farm goods. In Bihar the share of manufacturing workers fell from 22% around 1810 to 9% in 1901.",
           'Nationalists blamed one-sided free trade imposed by Britain. There were pockets of dynamism (Bombay cotton mills, Bengal jute, firms like Tata), but they employed under 1% of the workforce. Coastal cities (Bombay, Calcutta, Madras) grew apart from the rural hinterland. Allen notes that colonial India adopted none of the standard development policies: low revenue-only tariffs, no industrial banking, and only about 1% of the population in school.',
+        ],
+        graphs: [
+          SPINNING_HOURS,
+          BIHAR,
         ],
       },
       {
@@ -340,6 +363,23 @@ export const w5: WeekContent = {
             statement: 'Indian crop output in 1891-1946 grew faster than the population.',
             answer: false,
             explanation: 'About 0.4% a year, slower than population.',
+          },
+          {
+            id: 'w5b2-08',
+            type: 'choice',
+            graph: SPINNING_HOURS,
+            prompt: 'About how many times fewer hours did Roberts\' automatic mule need than hand spinning?',
+            options: ['About 80 times', 'About 5 times', 'About 20 times', 'About 800 times'],
+            answer: 0,
+            explanation: '10,000 ÷ 125 = 80.',
+          },
+          {
+            id: 'w5b2-09',
+            type: 'choice',
+            graph: BIHAR,
+            prompt: 'What does the fall in Bihar\'s manufacturing share from 22% to 9% illustrate?',
+            options: ['De-industrialisation', 'The Green Revolution', 'Industrial catch-up', 'Rising farm productivity'],
+            answer: 0,
           },
         ],
       },

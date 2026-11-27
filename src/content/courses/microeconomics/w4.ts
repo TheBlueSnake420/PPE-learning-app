@@ -1,8 +1,65 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Teaching week 3 - The firm and its customers
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Unit 7. No lecture slides yet.
 // Calculus extensions are left out. The Beautiful Cars demand curve is P = 40,000 - 400Q.
+
+// Graphs used in the exercises (the study material draws its own versions in the sections).
+
+const CARS_AXES = {
+  x: { label: 'Cars per day (Q)', max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+  y: { label: '$ per car', max: 40000, ticks: [0, 10000, 20000, 30000, 40000], prefix: '$' },
+};
+
+const CARS_LINES: Graph = {
+  type: 'plot',
+  title: 'Beautiful Cars: demand, MR and MC',
+  ...CARS_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 40000], [100, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 40000], [50, 0]], color: 'purple', label: 'MR', labelSide: 'left', labelAt: 0.8 },
+    { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'above-left' },
+  ],
+  caption: 'Demand P = 40,000 − 400Q, marginal revenue MR = 40,000 − 800Q, marginal cost $14,400.',
+};
+
+const CARS_AVERAGE_COST: Graph = {
+  type: 'plot',
+  title: 'Beautiful Cars: average and marginal cost',
+  ...CARS_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'below-left' },
+    { kind: 'curve', f: (q) => 14400 + 80000 / q, from: 2.5, to: 100, color: 'blue', label: 'AC', labelSide: 'above-left' },
+  ],
+  caption: 'Fixed costs $80,000 a day; each car costs $14,400 to make.',
+};
+
+const CARS_SURPLUS: Graph = {
+  type: 'plot',
+  title: 'Beautiful Cars at P* = $27,200',
+  ...CARS_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 40000], [0, 27200], [32, 27200]], color: 'green', label: 'CS', labelAt: [9, 31000] },
+    { kind: 'area', points: [[0, 27200], [32, 27200], [32, 14400], [0, 14400]], color: 'blue', label: 'PS' },
+    { kind: 'area', points: [[32, 27200], [32, 14400], [64, 14400]], color: 'red', label: 'DWL', labelAt: [41, 18000] },
+    { kind: 'line', points: [[0, 40000], [100, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'above-left' },
+  ],
+};
+
+const CARS_AREAS: Graph = {
+  type: 'plot',
+  title: 'Beautiful Cars at P* = $27,200',
+  ...CARS_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 40000], [0, 27200], [32, 27200]], color: 'green', label: 'A', labelAt: [9, 31000] },
+    { kind: 'area', points: [[0, 27200], [32, 27200], [32, 14400], [0, 14400]], color: 'blue', label: 'B' },
+    { kind: 'area', points: [[32, 27200], [32, 14400], [64, 14400]], color: 'orange', label: 'C', labelAt: [41, 18000] },
+    { kind: 'line', points: [[0, 40000], [100, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'above-left' },
+    { kind: 'point', at: [32, 27200], label: 'Q* = 32', labelSide: 'above-right', color: 'blue' },
+  ],
+};
 
 export const w4: WeekContent = {
   topic: {
@@ -52,6 +109,21 @@ export const w4: WeekContent = {
           'Average cost (AC) is total cost divided by output: at 10 cars it is $224,000/10 = $22,400; at 50 cars $16,000. Marginal cost (MC) is the extra cost of one more unit, the slope of the cost function: here always $14,400. With fixed costs and constant MC, AC = MC + F/Q, which falls towards MC as output rises. In general, AC falls where MC < AC and rises where MC > AC, so MC crosses a U-shaped AC curve at its minimum.',
           'Short run and long run are not periods of time: in the short run some inputs (like equipment) are fixed, so MC may rise (e.g. overtime pay); in the long run they can vary. Economies of scope are cost savings from producing several products together, as universities do with teaching and research.',
         ],
+        graphs: [
+          {
+            type: 'plot',
+            title: 'Beautiful Cars: average and marginal cost',
+            x: { label: 'Cars per day (Q)', max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+            y: { label: '$ per car', max: 40000, ticks: [0, 10000, 20000, 30000, 40000], prefix: '$' },
+            elements: [
+              { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'below-left' },
+              { kind: 'curve', f: (q) => 14400 + 80000 / q, from: 2.5, to: 100, color: 'blue', label: 'AC', labelSide: 'above-left' },
+              { kind: 'point', at: [10, 22400], label: '10 cars: $22,400', color: 'blue', guides: true },
+              { kind: 'point', at: [50, 16000], label: '50 cars: $16,000', color: 'blue', labelSide: 'above' },
+            ],
+            caption: 'AC = 14,400 + 80,000/Q. With fixed costs of $80,000 and a constant marginal cost of $14,400, average cost falls towards MC as output rises.',
+          },
+        ],
       },
       {
         heading: 'Demand, elasticity and revenue',
@@ -68,6 +140,22 @@ export const w4: WeekContent = {
           'The best choice is the tangency of the demand curve and an isoprofit curve: Q* = 32 cars at P* = $27,200. AC is $16,900, so profit is 32 × $10,300 = $329,600. At the tangency, MRS (the slope of the isoprofit curve, (P − MC)/Q) equals MRT (the slope of the demand curve, P/(εQ)), which gives the markup rule: (P − MC)/P = 1/ε. Here 12,800/27,200 ≈ 0.47 and ε ≈ 2.1.',
           'Equivalently, raise output while MR > MC and cut it while MR < MC, so profit is maximised where MR = MC (here at 32 cars), then charge the highest price at which that quantity sells. Fixed costs do not affect the profit-maximising price and quantity, only the level of profit.',
         ],
+        graphs: [
+          {
+            type: 'plot',
+            title: 'Profit is highest where MR = MC',
+            x: { label: 'Cars per day (Q)', max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+            y: { label: '$ per car', max: 40000, ticks: [0, 10000, 20000, 30000, 40000], prefix: '$' },
+            elements: [
+              { kind: 'line', points: [[0, 40000], [100, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+              { kind: 'line', points: [[0, 40000], [50, 0]], color: 'purple', label: 'MR', labelSide: 'left', labelAt: 0.8 },
+              { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'above-left' },
+              { kind: 'point', at: [32, 14400], color: 'purple' },
+              { kind: 'point', at: [32, 27200], label: 'Q* = 32, P* = $27,200', color: 'blue', guides: true },
+            ],
+            caption: 'Demand P = 40,000 − 400Q, so MR = 40,000 − 800Q. MR = MC at 32 cars; the firm charges the highest price at which 32 cars sell.',
+          },
+        ],
       },
       {
         heading: 'Gains from trade: surplus and deadweight loss',
@@ -75,6 +163,23 @@ export const w4: WeekContent = {
           'Each sale creates a joint surplus of WTP − MC, split into the consumer\'s share (WTP − P) and the producer\'s share (P − MC). A buyer with a WTP of $34,000 creates a surplus of $19,600: $6,800 for the buyer and $12,800 for the firm at P = $27,200. Summed over all sales, these give consumer surplus and producer surplus. Profit is producer surplus minus fixed costs.',
           'Buyers up to the 64th car value it above its marginal cost, but at P* only 32 buy. Selling the 33rd car at a price between its WTP and MC would be a Pareto improvement, but with a single price the firm would lose revenue on the other 32. The lost potential gains (the triangle between demand and MC from 32 to 64 cars) are the deadweight loss. Any firm that sets P > MC produces a Pareto-inefficient allocation. Price discrimination (different prices for different buyers) could capture more surplus, but requires knowing who will pay more.',
           'The price also divides the surplus. A firm that is the only seller of its product has market power, bargaining power over consumers. Surplus measures have limits: producer surplus ignores fixed costs, and the same dollar of consumer surplus means more to a poor than to a rich buyer, so adding surpluses says little about overall welfare or fairness.',
+        ],
+        graphs: [
+          {
+            type: 'plot',
+            title: 'Surplus and deadweight loss at P* = $27,200',
+            x: { label: 'Cars per day (Q)', max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+            y: { label: '$ per car', max: 40000, ticks: [0, 10000, 20000, 30000, 40000], prefix: '$' },
+            elements: [
+              { kind: 'area', points: [[0, 40000], [0, 27200], [32, 27200]], color: 'green', label: 'CS', labelAt: [9, 31000] },
+              { kind: 'area', points: [[0, 27200], [32, 27200], [32, 14400], [0, 14400]], color: 'blue', label: 'PS' },
+              { kind: 'area', points: [[32, 27200], [32, 14400], [64, 14400]], color: 'red', label: 'DWL', labelAt: [41, 18000] },
+              { kind: 'line', points: [[0, 40000], [100, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+              { kind: 'line', points: [[0, 14400], [100, 14400]], color: 'red', label: 'MC', labelSide: 'above-left' },
+              { kind: 'point', at: [64, 14400], label: '64 cars', labelSide: 'below', color: 'gray' },
+            ],
+            caption: 'Consumer surplus (CS), producer surplus (PS) and the deadweight loss (DWL): the lost gains from the 33rd to the 64th car, which buyers value above marginal cost.',
+          },
         ],
       },
       {
@@ -461,6 +566,63 @@ export const w4: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w4-b5',
+        title: 'Graphs: price, cost and surplus',
+        topicId: 'w4-firm-customers',
+        exercises: [
+          {
+            id: 'w4b5-01',
+            type: 'choice',
+            graph: CARS_AREAS,
+            prompt: 'Which area is the deadweight loss?',
+            options: ['C', 'A', 'B', 'A and B'],
+            answer: 0,
+            explanation: 'C covers the cars from 33 to 64, which buyers value above marginal cost but which are not sold at P*.',
+          },
+          {
+            id: 'w4b5-02',
+            type: 'choice',
+            graph: CARS_AREAS,
+            prompt: 'Which area is producer surplus, and what must you subtract from it to get profit?',
+            options: ['B, minus the fixed costs', 'A, minus the fixed costs', 'B, minus the deadweight loss', 'C, minus marginal costs'],
+            answer: 0,
+          },
+          {
+            id: 'w4b5-03',
+            type: 'choice',
+            graph: CARS_LINES,
+            prompt: 'Where does the firm maximise profit?',
+            options: ['Where the MR and MC lines cross', 'Where demand crosses MC', 'Where MR reaches zero', 'Where demand meets the price axis'],
+            answer: 0,
+            explanation: 'Raise output while MR > MC; at 32 cars MR = MC. The price is then read off the demand curve: $27,200.',
+          },
+          {
+            id: 'w4b5-04',
+            type: 'choice',
+            graph: CARS_LINES,
+            prompt: 'Why does the MR line lie below the demand line?',
+            options: ['Selling one more means a lower price on all units', 'Marginal cost rises with each extra car', 'Fixed costs are spread over more cars', 'Buyers with a high WTP buy first'],
+            answer: 0,
+          },
+          {
+            id: 'w4b5-05',
+            type: 'choice',
+            graph: CARS_AVERAGE_COST,
+            prompt: 'Why does the AC curve fall towards MC as output rises?',
+            options: ['Fixed costs are spread over more cars', 'Marginal cost falls as output rises', 'Demand rises as the price falls', 'Each car costs less to make'],
+            answer: 0,
+          },
+          {
+            id: 'w4b5-06',
+            type: 'truefalse',
+            graph: CARS_LINES,
+            statement: 'If fixed costs rose, the profit-maximising quantity in this graph would change.',
+            answer: false,
+            explanation: 'Fixed costs move neither MR nor MC, so Q* = 32 and P* = $27,200 stay the same; only profit falls.',
+          },
+        ],
+      },
     ],
   },
 
@@ -486,6 +648,7 @@ export const w4: WeekContent = {
             id: 'w4a1-02',
             type: 'choice',
             context: 'Beautiful Cars faces demand P = 40,000 − 400Q and a constant marginal cost of $14,400. Its profit is highest where MR = MC, at Q = 32.',
+            graph: CARS_LINES,
             prompt: 'At Q = 32, what price does the firm charge?',
             options: ['$27,200', '$14,400', '$40,000', '$25,600'],
             answer: 0,
@@ -520,6 +683,7 @@ export const w4: WeekContent = {
             id: 'w4a1-06',
             type: 'choice',
             context: 'Beautiful Cars faces demand P = 40,000 − 400Q and a constant marginal cost of $14,400. It maximises profit at 32 cars (price $27,200); all gains from trade would be realised at 64 cars.',
+            graph: CARS_SURPLUS,
             prompt: 'With straight-line curves, what is the deadweight loss of producing 32 instead of 64 cars?',
             options: ['$204,800', '$409,600', '$102,400', '$329,600'],
             answer: 0,

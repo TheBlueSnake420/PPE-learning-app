@@ -1,8 +1,136 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Teaching week 1 (lecture 19 Nov) - Doing the best you can: scarcity, wellbeing and working hours
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Unit 3; lecture slides week 1 (Unit 3).
 // The file is w2 because Unit 2 (w1) comes first; IDs stay as they are.
+
+// Graphs used in the study material and the exercises. Karim's indifference curves come from the
+// lecture's utility function U = (t − 6)²(c − 45), which gives the book's choices (17 h and €210 at
+// €30 an hour; 17 h 20 min and €300 at €45).
+
+/** Consumption on Karim's indifference curve with utility u. */
+const karimCurve = (u: number) => (t: number) => 45 + u / (t - 6) ** 2;
+
+const KARIM_AXES = {
+  x: { label: 'Free time (hours per day)', max: 24, ticks: [0, 4, 8, 12, 16, 20, 24] },
+  y: { label: 'Consumption (€ per day)', max: 720, ticks: [0, 120, 240, 360, 480, 600, 720], prefix: '€' },
+};
+
+const KARIM_FEASIBLE: Graph = {
+  type: 'plot',
+  title: "Karim's feasible set at €30 an hour",
+  ...KARIM_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 0], [0, 720], [24, 0]], color: 'gray', label: 'Feasible set', labelAt: [5, 420] },
+    { kind: 'line', points: [[0, 720], [24, 0]], color: 'blue', label: 'c = 30(24 − t)', labelSide: 'above-right', labelAt: 0.3 },
+    { kind: 'point', at: [12, 240], label: 'P', color: 'gray' },
+    { kind: 'point', at: [16, 240], label: 'Q', color: 'blue' },
+    { kind: 'point', at: [20, 240], label: 'R', color: 'red' },
+  ],
+  caption:
+    'P is feasible but wasteful (inside the set), Q is on the frontier, R is not feasible. The budget constraint is the feasible frontier; its slope (−30) is the MRT, the wage.',
+};
+
+const KARIM_PQR: Graph = {
+  type: 'plot',
+  title: "Karim's budget constraint at €30 an hour",
+  ...KARIM_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 720], [24, 0]], color: 'blue', label: 'c = 30(24 − t)', labelSide: 'above-right', labelAt: 0.3 },
+    { kind: 'point', at: [12, 240], label: 'P', color: 'purple' },
+    { kind: 'point', at: [16, 240], label: 'Q', color: 'purple' },
+    { kind: 'point', at: [20, 240], label: 'R', color: 'purple' },
+  ],
+};
+
+const KARIM_CHOICE: Graph = {
+  type: 'plot',
+  title: "Karim's best choice",
+  ...KARIM_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 720], [24, 0]], color: 'blue', label: 'Budget constraint', labelSide: 'above-right', labelAt: 0.22 },
+    { kind: 'curve', f: karimCurve(19965), from: 11.3, to: 24, color: 'purple', label: 'Indifference curve', labelSide: 'above-left', labelAt: 0.97 },
+    { kind: 'point', at: [17, 210], label: 'E: 17 h, €210', labelSide: 'above-right', color: 'purple', guides: true },
+  ],
+  caption: 'At E the indifference curve touches the budget constraint: MRS = MRT = 30. Higher curves are not feasible; lower ones are worse.',
+};
+
+const WAGE_RISE: Graph = {
+  type: 'plot',
+  title: 'A wage rise from €30 to €45',
+  x: { label: 'Free time (hours per day)', min: 8, max: 24, ticks: [8, 12, 16, 20, 24] },
+  y: { label: 'Consumption (€ per day)', max: 720, ticks: [0, 120, 240, 360, 480, 600, 720], prefix: '€' },
+  elements: [
+    { kind: 'line', points: [[8, 480], [24, 0]], color: 'blue', label: '€30', labelSide: 'below-left', labelAt: 0.15 },
+    { kind: 'line', points: [[8, 720], [24, 0]], color: 'green', label: '€45', labelSide: 'above-right', labelAt: 0.15 },
+    { kind: 'curve', f: karimCurve(19965), from: 12.8, to: 24, color: 'purple', dashed: true },
+    { kind: 'curve', f: karimCurve(32753), from: 13.0, to: 24, color: 'purple' },
+    { kind: 'point', at: [17, 210], label: 'E', labelSide: 'below-left', color: 'blue' },
+    { kind: 'point', at: [17.33, 300], label: 'F', labelSide: 'above-right', color: 'green' },
+  ],
+  caption:
+    'The budget constraint pivots around (24, 0) and gets steeper. Karim moves from E (17 h, €210) to F (17 h 20 min, €300) on a higher indifference curve: here the income effect is slightly larger than the substitution effect.',
+};
+
+const SUMMER_JOB: Graph = {
+  type: 'plot',
+  title: 'Summer job: a gift versus a wage rise',
+  x: { label: 'Free days (of 70)', max: 70, ticks: [0, 10, 20, 30, 40, 50, 60, 70] },
+  y: { label: 'Consumption ($)', max: 9200, ticks: [0, 2000, 4000, 6000, 8000], prefix: '$' },
+  elements: [
+    { kind: 'line', points: [[0, 6300], [70, 0]], color: 'blue', label: '$90 a day', labelSide: 'below', labelAt: 0.62 },
+    { kind: 'line', points: [[0, 7300], [70, 1000]], color: 'orange', dashed: true, label: '+ $1,000 gift', labelSide: 'above-right', labelAt: 0.75 },
+    { kind: 'line', points: [[0, 9100], [70, 0]], color: 'green', label: '$130 a day', labelSide: 'above-right', labelAt: 0.12 },
+    { kind: 'point', at: [34, 3240], label: '34 days', labelSide: 'below-left', color: 'blue' },
+    { kind: 'point', at: [39, 3790], label: '39 days', labelSide: 'above-right', color: 'orange' },
+    { kind: 'point', at: [30, 5200], label: '30 days', labelSide: 'above-right', color: 'green' },
+  ],
+  caption:
+    'The gift shifts the constraint up without changing its slope: only an income effect (more free days). The wage rise makes it steeper: here the substitution effect wins (fewer free days).',
+};
+
+const TWO_GOODS: Graph = {
+  type: 'plot',
+  title: 'Budget constraint: €100, p_x = €5, p_y = €10',
+  x: { label: 'Good x', max: 21, ticks: [0, 5, 10, 15, 20] },
+  y: { label: 'Good y', max: 12, ticks: [0, 2, 4, 6, 8, 10, 12] },
+  elements: [
+    { kind: 'area', points: [[0, 0], [0, 10], [20, 0]], color: 'gray', label: 'Feasible set', labelAt: [5, 2.5] },
+    { kind: 'line', points: [[0, 10], [20, 0]], color: 'blue', label: 'y = 10 − ½x', labelSide: 'above-right', labelAt: 0.45 },
+    { kind: 'point', at: [0, 10], label: 'All on y: 10', labelSide: 'right', color: 'blue' },
+    { kind: 'point', at: [20, 0], label: 'All on x: 20', labelSide: 'above-left', color: 'blue' },
+  ],
+  caption: 'The slope, −p_x / p_y = −½, is minus the MRT: giving up one unit of y buys two units of x.',
+};
+
+const SUBSTITUTES: Graph = {
+  type: 'plot',
+  title: 'Perfect substitutes (sketch)',
+  aspect: 0.65,
+  x: { label: 'Nights out', max: 7 },
+  y: { label: 'Nights gaming', max: 7 },
+  elements: [
+    { kind: 'line', points: [[0, 2], [2, 0]], color: 'purple' },
+    { kind: 'line', points: [[0, 4], [4, 0]], color: 'purple' },
+    { kind: 'line', points: [[0, 6], [6, 0]], color: 'purple', label: 'Higher utility', labelSide: 'above-right', labelAt: 0.5 },
+  ],
+  caption: 'With one-to-one substitutes, indifference curves are straight lines, and the best choice is often a corner: all on the cheaper good.',
+};
+
+const COMPLEMENTS: Graph = {
+  type: 'plot',
+  title: 'Perfect complements (sketch)',
+  aspect: 0.65,
+  x: { label: 'Left shoes', max: 4.5, ticks: [0, 1, 2, 3, 4] },
+  y: { label: 'Right shoes', max: 4.5, ticks: [0, 1, 2, 3, 4] },
+  elements: [
+    { kind: 'line', points: [[0, 0], [4.4, 4.4]], color: 'gray', dashed: true },
+    { kind: 'line', points: [[1, 4.4], [1, 1], [4.4, 1]], color: 'purple' },
+    { kind: 'line', points: [[2, 4.4], [2, 2], [4.4, 2]], color: 'purple' },
+    { kind: 'line', points: [[3, 4.4], [3, 3], [4.4, 3]], color: 'purple' },
+  ],
+  caption: 'L-shaped indifference curves: an extra right shoe on its own adds nothing. The corners lie on the line where the goods come in pairs.',
+};
 
 export const w2: WeekContent = {
   topic: {
@@ -54,6 +182,10 @@ export const w2: WeekContent = {
           'Not all preferences give smooth, bowed indifference curves. With perfect one-to-one substitutes (the lecture\'s example: nights out and nights playing a video game), indifference curves are straight lines. The best choice is then often a corner solution: you spend all your money on the cheaper good.',
           'With perfect complements, goods only give utility in a fixed combination: one right shoe and one left shoe make a pair, and an extra right shoe on its own adds nothing. The indifference curves are L-shaped, with their corners on the line where the two goods are in the right proportion.',
         ],
+        graphs: [
+          SUBSTITUTES,
+          COMPLEMENTS,
+        ],
       },
       {
         heading: 'The feasible set and the budget constraint',
@@ -61,6 +193,9 @@ export const w2: WeekContent = {
           'If Karim takes t hours of free time, he works 24 − t hours, so his maximum consumption is c = w(24 − t): his budget constraint. At €30 an hour it is c = 30(24 − t), a downward-sloping line with slope −30. Points above it are not feasible; points on or below it form the feasible set. Points below it are feasible but wasteful: he could have more of one good without giving up the other. The budget constraint is the feasible frontier.',
           'The marginal rate of transformation (MRT) is the rate at which one good can be turned into the other along the frontier: here the wage, €30 per hour. It is also the opportunity cost of an hour of free time. If the wage rose to €35, the constraint would become steeper (slope −35).',
           'So there are two trade-offs: the MRS, which Karim is willing to make (slope of the indifference curve), and the MRT, which he is constrained to make (slope of the frontier).',
+        ],
+        graphs: [
+          KARIM_FEASIBLE,
         ],
       },
       {
@@ -70,6 +205,9 @@ export const w2: WeekContent = {
           'The absolute value of this slope is the MRT: the rate at which you can trade one good for the other in the market. The best choice is on the highest attainable indifference curve, where MRS = MRT: your willingness to give up y for x equals your ability to trade y for x, so MU_x / MU_y = p_x / p_y.',
           'For Karim, the MRT is dc/dt: the wage (€30, or €45 after a rise). The lecture adds two assumptions behind his model: he does not care about the future, so he saves nothing, and he cannot borrow, so his spending cannot exceed his earnings. In the summer job example, consumption is C = 90(70 − t) and the best choice satisfies MU_t / MU_c = w.',
         ],
+        graphs: [
+          TWO_GOODS,
+        ],
       },
       {
         heading: 'Decision-making under scarcity: MRS = MRT',
@@ -77,6 +215,9 @@ export const w2: WeekContent = {
           'Karim moves to ever higher indifference curves within his feasible set until he reaches the highest one he can attain: point E, where an indifference curve is tangent to the budget constraint. There he takes 17 hours of free time, works 7 hours and consumes €210.',
           'At E the MRS equals the MRT (30). At points with little free time the MRS is above the MRT (at 9.5 hours of free time it is 223), so he would rather have more free time; with a lot of free time it is below the MRT (at 21.9 hours it is 2), so he would rather work more.',
           'This is a constrained choice problem: choose values to achieve an objective (maximise utility) subject to a constraint (the feasible frontier). The solution is a point on the frontier where MRS = MRT, called the first-order condition. The same method recurs throughout the course.',
+        ],
+        graphs: [
+          KARIM_CHOICE,
         ],
       },
       {
@@ -86,6 +227,10 @@ export const w2: WeekContent = {
           'A wage rise has two effects. The income effect: the feasible set expands, so he can afford more of everything, including free time; on its own this raises free time. The substitution effect: the opportunity cost of free time rises, so he substitutes consumption for free time; on its own this lowers free time. The overall effect depends on which is larger. Utility always rises.',
           'Summer job example (70 days, $90 a day, c = 90(70 − d)): the best plan is 34 free days and $3,240. An unexpected gift of $1,000 shifts the constraint up without changing its slope: only an income effect, so the student takes more free days (39). A wage rise to $130 instead leads to 30 free days and $5,200: here the substitution effect outweighs the income effect.',
           'Decomposition: the income effect is the move from the original choice to the choice the person would make at the new utility level if the opportunity cost had not changed; the substitution effect is the remaining move along the new indifference curve caused by the higher opportunity cost. With typical indifference curves the substitution effect on free time is always negative, and for most goods the income effect is positive or zero. People with flexible time (students) may respond strongly to wages; people with heavy domestic duties respond less.',
+        ],
+        graphs: [
+          WAGE_RISE,
+          SUMMER_JOB,
         ],
       },
       {
@@ -561,6 +706,7 @@ export const w2: WeekContent = {
             id: 'w2b5-07',
             type: 'choice',
             context: 'Income is €100, p_x = €5 and p_y = €10, so the budget constraint is y = 10 − ½x.',
+            graph: TWO_GOODS,
             prompt: 'What is the MRT in that example?',
             options: ['½, the price ratio p_x / p_y', '2, the price ratio p_y / p_x', '10, income divided by p_y', '20, income divided by p_x'],
             answer: 0,
@@ -572,6 +718,72 @@ export const w2: WeekContent = {
             text: 'At the best choice with two goods, MU_x / MU_y = ___.',
             options: ['p_x / p_y', 'p_y / p_x', 'M / p_y', 'x / y'],
             answer: 'p_x / p_y',
+          },
+        ],
+      },
+      {
+        id: 'w2-b6',
+        title: 'Graphs: budgets and choices',
+        topicId: 'w2-scarcity-wellbeing',
+        exercises: [
+          {
+            id: 'w2b6-01',
+            type: 'choice',
+            graph: KARIM_PQR,
+            prompt: 'Which point is feasible but wasteful?',
+            options: ['P', 'Q', 'R', 'None of them'],
+            answer: 0,
+            explanation: 'P lies below the constraint: Karim could have more of one good without giving up the other. Q is on the frontier; R lies above it, so it is not feasible.',
+          },
+          {
+            id: 'w2b6-02',
+            type: 'choice',
+            graph: KARIM_CHOICE,
+            prompt: 'What is true at point E?',
+            options: ['MRS = MRT: the curve just touches the line', 'MRS > MRT: he would like more free time', 'MRS < MRT: he would like to work more', 'E lies inside the feasible set'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-03',
+            type: 'choice',
+            graph: WAGE_RISE,
+            prompt: 'How does the budget constraint change when the wage rises from €30 to €45?',
+            options: ['It pivots around (24, 0) and gets steeper', 'It shifts out parallel to the old line', 'It pivots around the consumption axis', 'It stays the same; only the choice moves'],
+            answer: 0,
+            explanation: 'With 24 hours of free time he earns nothing at any wage, so that point stays; every hour of work now buys €45 instead of €30.',
+          },
+          {
+            id: 'w2b6-04',
+            type: 'choice',
+            graph: SUMMER_JOB,
+            prompt: 'The $1,000 gift moves the budget constraint up without changing its slope. Which effect does that create?',
+            options: ['Only an income effect', 'Only a substitution effect', 'Both effects, in opposite directions', 'Neither effect'],
+            answer: 0,
+            explanation: 'The opportunity cost of a free day is unchanged ($90), so there is no substitution effect; the student takes more free days (39).',
+          },
+          {
+            id: 'w2b6-05',
+            type: 'choice',
+            graph: TWO_GOODS,
+            prompt: 'What is the slope of this budget constraint, and what does it mean?',
+            options: ['−½: one unit of y buys two of x', '−2: one unit of x buys two of y', '−10: income divided by p_y', '−20: income divided by p_x'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-06',
+            type: 'choice',
+            graph: COMPLEMENTS,
+            prompt: 'What kind of preferences do these L-shaped indifference curves show?',
+            options: ['Perfect complements', 'Perfect substitutes', 'Quasi-linear preferences', 'Diminishing MRS'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-07',
+            type: 'truefalse',
+            graph: SUBSTITUTES,
+            statement: 'With straight-line indifference curves like these, the best choice is often a corner solution.',
+            answer: true,
+            explanation: 'If the goods are perfect substitutes, you spend everything on the cheaper one.',
           },
         ],
       },

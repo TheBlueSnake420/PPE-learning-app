@@ -1,8 +1,24 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 7 - Interest Groups and Challenges to Party Government
 // Sources: Week 7 lecture slides; reading Caramani (2017). The Pedersen index comes from last
 // year's student notes.
+
+// Graphs used in the study material and the exercises.
+
+const PEDERSEN: Graph = {
+  type: 'bars',
+  title: 'Vote shares in two elections',
+  categories: ['Party A', 'Party B', 'Party C'],
+  series: [
+    { label: 'Election 1', values: [30, 25, 45], color: 'gray' },
+    { label: 'Election 2', values: [20, 35, 45], color: 'blue' },
+  ],
+  y: { label: 'Vote share', max: 50, ticks: [0, 10, 20, 30, 40, 50], suffix: '%' },
+  caption: 'Pedersen index: half the sum of the absolute changes, (10 + 10 + 0) / 2 = 10.',
+};
+
+const PEDERSEN_QUESTION: Graph = { ...PEDERSEN, caption: undefined };
 
 export const w7: WeekContent = {
   topic: {
@@ -114,6 +130,9 @@ export const w7: WeekContent = {
         heading: 'Extra: measuring volatility (from student notes)',
         paragraphs: [
           "A standard measure of electoral volatility is the Pedersen index: half the sum of all parties' absolute changes in vote share between two elections. If party A goes from 30% to 20%, B from 25% to 35% and C stays at 45%, the index is (10 + 10 + 0) / 2 = 10.",
+        ],
+        graphs: [
+          PEDERSEN,
         ],
       },
       {
@@ -764,6 +783,7 @@ export const w7: WeekContent = {
           {
             id: 'w7a1-04',
             type: 'choice',
+            graph: PEDERSEN_QUESTION,
             prompt: 'Party vote shares go from A 30%, B 25%, C 45% to A 20%, B 35%, C 45%. What is the Pedersen volatility index?',
             options: ['10', '20', '5', '45'],
             answer: 0,

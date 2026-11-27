@@ -1,10 +1,25 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 2 - Utilitarianism
 // Sources: lecture "Classical Utilitarianism" (19 Nov 2026; given in week 1 as the preview of
 // week 2), readings Mill, Utilitarianism ch. 2 "What Utilitarianism Is" (excerpt) and
 // Goodin (1995) "Government house utilitarianism"; the week 2 reading questions; seminar A
 // (Mill) and seminar B (Goodin, the right to protest, essay instructions) slides.
+
+// Graphs used in the study material and the exercises.
+
+const FUNFAIR: Graph = {
+  type: 'bars',
+  title: 'A group outing: funfair or movies?',
+  categories: ['Ann', 'Ben', 'Cas', 'Total'],
+  series: [
+    { label: 'Movies', values: [6, 6, 6, 18], color: 'blue' },
+    { label: 'Funfair', values: [10, 10, 1, 21], color: 'orange' },
+  ],
+  y: { label: 'Happiness (illustrative scores)', max: 25, ticks: [0, 5, 10, 15, 20, 25] },
+  caption:
+    'The lecture\'s example with made-up scores. Everyone is fairly happy at the movies, but the funfair has the higher total, so the classical utilitarian chooses it, although Cas is very unhappy.',
+};
 
 export const w2: WeekContent = {
   topic: {
@@ -46,6 +61,9 @@ export const w2: WeekContent = {
           'Impartiality: everyone counts equally, and that includes yourself, as in Singer\'s essay. This has implications for how we judge close relationships.',
           'Maximisation and aggregation: "the greatest happiness for the greatest number". Aggregative: what matters is the total sum. Maximising: the biggest possible quantity. Example: a group outing to the funfair or to the movies. At the movies everybody is happy; at the funfair the total happiness score is highest, but some are very unhappy. The utilitarian chooses the funfair. The implication: one person\'s pain can be compensated by the happiness of others.',
           'Teleological structure (telos = goal): the right (actions, rules) is defined by the good (situations, states of affairs). On a teleological view, actions are right because they achieve some goal; on a non-teleological view, they are right because they meet some condition. Example: how should people take political decisions? Teleological answer: use the procedure that produces the best results. Non-teleological answer: use the procedure that treats everyone as an equal.',
+        ],
+        graphs: [
+          FUNFAIR,
         ],
       },
       {
@@ -383,6 +401,15 @@ export const w2: WeekContent = {
             text: 'Hedonism is no longer the standard theory of value in utilitarianism; more common now is ___ satisfaction.',
             options: ['preference', 'pleasure', 'virtue', 'duty'],
             answer: 'preference',
+          },
+          {
+            id: 'w2b6-10',
+            type: 'choice',
+            graph: FUNFAIR,
+            prompt: 'Which feature of utilitarianism, visible in this graph, does the separateness of persons objection target?',
+            options: ['Adding up happiness across different people', 'Counting each person\'s happiness equally', 'Judging acts only by their consequences', 'Ranking pleasures by their quality'],
+            answer: 0,
+            explanation: 'Cas\'s unhappiness is outweighed by the others\' extra happiness, as if the group were one person. Rawls objects that society consists of separate persons.',
           },
         ],
       },

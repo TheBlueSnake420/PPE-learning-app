@@ -1,10 +1,81 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Teaching week 2 - Strategic interactions, social dilemmas, and the rules of the game
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Units 4 and 5, and the lecture slides
 // "Week 2" (Units 4-5). The lecture's Angela and Bruno figures use the older, smaller-scale numbers
 // (up to 12 bushels); the textbook sections use the book's numbers.
 // Calculus extensions are left out. Pay-off numbers are taken from the book's running examples.
+
+// Graphs used in the study material and the exercises.
+
+const ANGELA_BOOK: Graph = {
+  type: 'plot',
+  title: 'Angela and Bruno: who gets the 46 bushels?',
+  x: { label: "Angela's free time (hours per day)", min: 10, max: 24, ticks: [12, 16, 20, 24] },
+  y: { label: 'Bushels of grain', max: 60, ticks: [0, 15, 23, 32, 46, 60] },
+  elements: [
+    { kind: 'line', points: [[12, 54], [16, 46], [20, 34], [24, 0]], color: 'blue', label: 'Feasible frontier', labelSide: 'above-right', labelAt: 0.05 },
+    { kind: 'line', points: [[16, 0], [16, 46]], color: 'gray', dashed: true, label: 'Pareto efficiency curve', labelSide: 'right', labelAt: 0.12 },
+    { kind: 'point', at: [16, 46], label: 'Output 46', labelSide: 'right', color: 'blue' },
+    { kind: 'point', at: [16, 32], label: 'Bargaining: 32', labelSide: 'left', color: 'green' },
+    { kind: 'point', at: [16, 23], label: 'Contract: 23', labelSide: 'left', color: 'orange' },
+    { kind: 'point', at: [16, 15], label: 'Forced: 15', labelSide: 'left', color: 'red' },
+    { kind: 'point', at: [19.5, 23], label: 'N: 23', labelSide: 'right', color: 'purple' },
+  ],
+  caption:
+    "At 8 hours of work (16 hours of free time) output is 46 bushels. Angela gets 15 under forced labour, 23 under a take-it-or-leave-it contract and 32 with legislation plus bargaining; Bruno gets the rest. Contract N: 4.5 hours of work, output 35, 23 for Angela. The frontier is drawn straight between the book's production numbers.",
+};
+
+const LECTURE_COERCION: Graph = {
+  type: 'plot',
+  title: "Coercion: Bruno's best allocation (sketch)",
+  x: { label: "Angela's free time (hours)", max: 24, ticks: [0, 4, 8, 13, 16, 20, 24] },
+  y: { label: 'Bushels of grain', max: 12, ticks: [0, 2, 4, 6, 8, 10, 12] },
+  elements: [
+    { kind: 'area', points: [[1, 10.6], [1.5, 10.6], [2, 10.6], [2.5, 10.6], [3, 10.6], [3.5, 10.6], [4, 10.6], [4.5, 10.6], [5, 10.59], [5.5, 10.59], [6, 10.59], [6.5, 10.58], [7, 10.57], [7.5, 10.56], [8, 10.55], [8.5, 10.53], [9, 10.51], [9.5, 10.48], [10, 10.45], [10.5, 10.41], [11, 10.36], [11.5, 10.3], [12, 10.23], [12.5, 10.15], [13, 10.06], [13.5, 9.95], [14, 9.82], [14.5, 9.68], [15, 9.52], [15.5, 9.33], [16, 9.12], [16.5, 8.88], [17, 8.61], [17.5, 8.31], [18, 7.97], [18.5, 7.6], [19, 7.19], [19.5, 6.73], [20, 6.22], [20.5, 5.66], [21, 5.05], [21.5, 4.38], [22, 3.65], [22, 3.15], [21.5, 3.15], [21, 3.15], [20.5, 3.16], [20, 3.17], [19.5, 3.19], [19, 3.22], [18.5, 3.25], [18, 3.29], [17.5, 3.33], [17, 3.38], [16.5, 3.44], [16, 3.5], [15.5, 3.57], [15, 3.64], [14.5, 3.72], [14, 3.81], [13.5, 3.9], [13, 4], [12.5, 4.1], [12, 4.21], [11.5, 4.33], [11, 4.45], [10.5, 4.58], [10, 4.72], [9.5, 4.86], [9, 5], [8.5, 5.15], [8, 5.31], [7.5, 5.48], [7, 5.65], [6.5, 5.82], [6, 6.01], [5.5, 6.19], [5, 6.39], [4.5, 6.59], [4, 6.79], [3.5, 7.01], [3, 7.23], [2.5, 7.45], [2, 7.68], [1.5, 7.92], [1, 8.16]], color: 'blue', label: 'Feasible', labelAt: [6, 8.2] },
+    { kind: 'curve', f: (x) => 10.6 * (1 - (x / 24) ** 4.85), from: 0, to: 24, color: 'blue', label: 'Feasible frontier', labelSide: 'above', labelAt: 0.35 },
+    { kind: 'curve', f: (x) => 4 - 0.2025 * (x - 13) + 0.012 * (x - 13) ** 2, from: 1, to: 24, color: 'red', dashed: true, label: 'Survival constraint', labelSide: 'below-right', labelAt: 0.12 },
+    { kind: 'point', at: [13, 10.06], label: 'A', labelSide: 'above-right', color: 'blue' },
+    { kind: 'point', at: [13, 4], label: 'B', labelSide: 'below-left', color: 'red' },
+    { kind: 'arrow', from: [13, 4.3], to: [13, 9.7], color: 'purple', label: 'Bruno ≈ 6', labelSide: 'right' },
+  ],
+  caption:
+    "Sketch of the lecture's figure (shapes approximate). Feasible allocations lie below the frontier and above Angela's survival constraint. Bruno takes the most where both curves have the same slope (MRS = MRT): at 13 hours of free time output is about 10 bushels, of which Angela gets about 4.",
+};
+
+const LECTURE_BARGAIN: Graph = {
+  type: 'plot',
+  title: 'Bargaining and labour standards (sketch)',
+  x: { label: "Angela's free time (hours)", min: 8, max: 24, ticks: [8, 12, 16, 20, 24] },
+  y: { label: 'Bushels of grain', max: 12, ticks: [0, 2, 4.5, 6, 9, 12] },
+  elements: [
+    { kind: 'curve', f: (x) => 10.6 * (1 - (x / 24) ** 4.85), from: 8, to: 24, color: 'blue', label: 'Frontier', labelSide: 'left', labelAt: 0.97 },
+    { kind: 'curve', f: (x) => 9 - 0.449 * (x - 16) + 0.03 * (x - 16) ** 2, from: 10, to: 22, color: 'purple', dashed: true },
+    { kind: 'curve', f: (x) => 4.5 - 0.449 * (x - 16) + 0.03 * (x - 16) ** 2, from: 10, to: 22.5, color: 'orange', dashed: true, label: 'Reservation curve', labelSide: 'below-left', labelAt: 0.85 },
+    { kind: 'line', points: [[16, 4.5], [16, 9.1]], color: 'green' },
+    { kind: 'point', at: [16, 9.1], label: 'C', labelSide: 'above-right', color: 'green' },
+    { kind: 'point', at: [16, 7.6], label: 'H', labelSide: 'right', color: 'green' },
+    { kind: 'point', at: [16, 5.9], label: 'G', labelSide: 'right', color: 'green' },
+    { kind: 'point', at: [16, 4.5], label: 'D', labelSide: 'below-left', color: 'green' },
+    { kind: 'point', at: [20, 6.22], label: 'E', labelSide: 'above-right', color: 'blue' },
+    { kind: 'point', at: [20, 4.5], label: 'F', labelSide: 'below-right', color: 'red' },
+  ],
+  caption:
+    "Sketch of the lecture's figure (shapes approximate). Along CD at 16 hours of free time, MRS = MRT: at C Angela gets the whole surplus, at D Bruno does. A law of at most 4 working hours and at least 4.5 bushels makes F Angela's reservation option; she can offer Bruno at least EF to work more, so they end up between G and H.",
+};
+
+const BARGA: Graph = {
+  type: 'bars',
+  title: 'Operation Barga in a hypothetical village',
+  categories: ['Landowner', 'Each sharecropper'],
+  series: [
+    { label: 'Before', values: [1.75, 0.25], color: 'gray' },
+    { label: 'After', values: [1.5625, 0.5625], color: 'green' },
+  ],
+  y: { label: 'Income (units of output)', max: 2, ticks: [0, 0.5, 1, 1.5, 2] },
+  caption:
+    'One landowner (producing 1 unit) and three sharecroppers. Before: each sharecropper produced 0.5 and kept half; output 2.5, Gini 0.6. After: each produced 0.75 and kept three-quarters; output 3.25, Gini about 0.3. Incomes worked out from these numbers.',
+};
 
 export const w3: WeekContent = {
   topic: {
@@ -138,6 +209,9 @@ export const w3: WeekContent = {
           'Case 3, bargaining in a democracy: as voters, workers win a law of at most 4.5 working hours and at least 23 bushels. Bruno offers that minimum (contract N): output falls to 35 bushels, Angela gets 23 with more free time (+7 bushels in utility), Bruno 12. N is not Pareto efficient, since MRS < MRT. If longer hours are allowed by agreement, they can negotiate back to 8 hours, where the surplus is 16 bushels instead of 12; splitting the gain, Angela gets 32 bushels and Bruno 14, both better off than at N.',
           'Pareto-efficient allocations need MRS = MRT and no wasted grain. Here they all have 16 hours of free time: the Pareto efficiency curve is a vertical line. Lessons: whoever can dictate terms captures the whole surplus, which is efficient but unlikely to seem fair; political power can bring fairer but inefficient outcomes; institutions that let people deliberate and bargain can achieve both. Angela\'s share ranges from 33% under forced labour to 70% with legislation and bargaining.',
         ],
+        graphs: [
+          ANGELA_BOOK,
+        ],
       },
       {
         heading: 'Lecture: evaluating outcomes',
@@ -156,6 +230,10 @@ export const w3: WeekContent = {
           'Institutions change the size and the split of the surplus. In the lecture\'s example a new law sets a maximum of 4 working hours and a minimum wage of 4.5 bushels, so Angela\'s new reservation option is point F (20 hours of free time, 4.5 bushels). Any new allocation must give both at least their new reservation option. Angela can offer Bruno at least what he gets at F (the distance EF) in return for working more, so they are expected to end up between G and H on the Pareto efficiency curve. The textbook makes the same point with its own numbers (at most 4.5 working hours, at least 23 bushels).',
           'Lessons: technology and biology determine which allocations are feasible; institutions determine which are economically feasible (better for both than their reservation options); the allocation chosen depends on preferences (what the parties want) and bargaining power (their ability to get it). Operation Barga in West Bengal: before 1973 land was very unequally distributed, sharecroppers usually gave half their crop to the landowner and 73% of the rural population was poor. The reform let sharecroppers keep a larger share. It was not a Pareto improvement, but it reduced inequality and agricultural productivity rose; the lecture asked whether compensating the landowners could have made it one.',
         ],
+        graphs: [
+          LECTURE_COERCION,
+          LECTURE_BARGAIN,
+        ],
       },
       {
         heading: 'Endowments, inequality and the Gini coefficient',
@@ -164,6 +242,9 @@ export const w3: WeekContent = {
           'The Gini coefficient is half the average difference in income between all pairs of people, divided by average income: 0 for perfect equality, 1 if one person has everything. For incomes 12, 4 and 2 the average difference is 20/3 ≈ 6.67 and the mean 6, so Gini = 0.5 × 6.67/6 ≈ 0.56. The pirates of the Royal Rover had a Gini of only 0.06. In the Netherlands in 2020 the Gini was 0.40 for market income and 0.31 for disposable income: differences between countries in disposable income inequality mainly reflect how much governments redistribute.',
           'Operation Barga (West Bengal, 1978) let sharecroppers keep up to three-quarters of their crop instead of half and protected them from eviction. With stronger incentives to work and invest, it accounted for about 28% of regional growth in agricultural productivity in 1979-1993. Not a Pareto improvement (some landowners lost), but it raised the poorest people\'s incomes. In a hypothetical village with one landowner and three sharecroppers, output rose from 2.5 to 3.25 units and the Gini fell from 0.6 to about 0.3.',
           'Similar reasoning applies to pollution: a firm and the citizens of its town bargain over wages and environmental quality between the firm\'s shutdown condition and the citizens\' leave-town condition. Who gets the surplus depends on bargaining power, which also depends on enforcement capacity, verifiable information, consensus among citizens, lobbying and legal rights.',
+        ],
+        graphs: [
+          BARGA,
         ],
       },
     ],
@@ -790,6 +871,71 @@ export const w3: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w3-b8',
+        title: 'Graphs: Angela and Bruno',
+        topicId: 'w3-games-institutions',
+        exercises: [
+          {
+            id: 'w3b8-01',
+            type: 'choice',
+            graph: ANGELA_BOOK,
+            prompt: 'How much grain does Bruno get under forced labour?',
+            options: ['31 bushels', '15 bushels', '46 bushels', '23 bushels'],
+            answer: 0,
+            explanation: 'Output at 8 hours of work is 46 bushels and Angela gets 15, so Bruno gets 46 − 15 = 31.',
+          },
+          {
+            id: 'w3b8-02',
+            type: 'choice',
+            graph: ANGELA_BOOK,
+            prompt: 'Why are all the allocations on the vertical line at 16 hours of free time Pareto efficient?',
+            options: ['There MRS = MRT and no grain is wasted', 'Angela gets the same grain at each one', 'Bruno gets the whole surplus at each one', 'They all come about through coercion'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-03',
+            type: 'choice',
+            graph: ANGELA_BOOK,
+            prompt: 'Contract N gives Angela 23 bushels for 4.5 hours of work. Why is it not Pareto efficient?',
+            options: ['MRS < MRT: more work yields more than she needs', 'It lies above the feasible frontier', 'Angela gets less than under forced labour', 'Bruno gets no grain at all at N'],
+            answer: 0,
+            explanation: 'One more hour of work produces more grain than Angela needs as compensation, so both could gain from longer hours.',
+          },
+          {
+            id: 'w3b8-04',
+            type: 'choice',
+            graph: LECTURE_COERCION,
+            prompt: 'Under coercion, which constraint takes the place of Angela\'s reservation indifference curve?',
+            options: ['Her biological survival constraint', 'The feasible frontier', 'Bruno\'s budget constraint', 'The Pareto efficiency curve'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-05',
+            type: 'choice',
+            graph: LECTURE_BARGAIN,
+            prompt: 'At which point does Angela get the whole surplus?',
+            options: ['C', 'D', 'G', 'F'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-06',
+            type: 'choice',
+            graph: LECTURE_BARGAIN,
+            prompt: 'A labour law makes F Angela\'s reservation option. Where do they end up if they can bargain?',
+            options: ['Between G and H on the efficiency curve', 'At D, where Bruno gets all the surplus', 'At F, since the law fixes the outcome', 'At C, where Angela gets all the surplus'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-07',
+            type: 'choice',
+            graph: BARGA,
+            prompt: 'What happened to incomes in the village after Operation Barga?',
+            options: ['Sharecroppers gained, the landowner lost a little', 'Everyone gained: a Pareto improvement', 'The landowner gained and sharecroppers lost', 'Output rose but incomes stayed the same'],
+            answer: 0,
+          },
+        ],
+      },
     ],
   },
 
@@ -986,6 +1132,7 @@ export const w3: WeekContent = {
             id: 'w3a4-05',
             type: 'choice',
             context: 'In the lecture\'s coercion figure, at 13 hours of free time output is about 10 bushels and Angela\'s survival constraint is about 4 bushels.',
+            graph: LECTURE_COERCION,
             prompt: 'About how much does Bruno get there, and why does he pick this point?',
             options: ['About 6: there MRS on the survival constraint equals MRT', 'About 10: he takes all the grain that Angela produces', 'About 4: he matches what Angela gets', 'About 6: there Angela\'s free time is at its lowest'],
             answer: 0,
@@ -994,6 +1141,7 @@ export const w3: WeekContent = {
             id: 'w3a4-06',
             type: 'choice',
             context: 'On the lecture\'s Pareto efficiency curve at 16 hours of free time, Angela gets 9 bushels at C and 4.5 at D.',
+            graph: LECTURE_BARGAIN,
             prompt: 'What happens at a point between C and D, such as G?',
             options: ['Both receive part of the surplus as a rent', 'Angela receives the whole surplus', 'Bruno receives the whole surplus', 'The surplus is smaller than at C or D'],
             answer: 0,

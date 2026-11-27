@@ -8,6 +8,7 @@ import { feedback } from '@/lib/haptics';
 import { useProgress } from '@/store/progress';
 import { colors, font, radius, space } from '@/theme';
 import { Button } from './Button';
+import { GraphView } from './GraphView';
 import { type Answer, correctAnswerText, instruction, isCorrect } from './exercises/answers';
 import { ChoiceView } from './exercises/ChoiceView';
 import { FillView } from './exercises/FillView';
@@ -151,6 +152,7 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
             <Text style={styles.contextText}>{exercise.context}</Text>
           </View>
         ) : null}
+        {exercise.graph ? <GraphView graph={exercise.graph} /> : null}
         {/* Keyed by position so a repeated exercise starts fresh and reshuffles. */}
         <View key={`${pos}-${key}`}>{body}</View>
       </ScrollView>

@@ -54,9 +54,85 @@ interface ExerciseBase {
    * so it still makes sense on its own in a mistake review.
    */
   context?: string;
+  /** Graph shown above the question (after the context). */
+  graph?: Graph;
   /** Shown after answering, whether right or wrong. */
   explanation?: string;
 }
+
+/**
+ * Graphs are described as data and drawn by GraphView (react-native-svg), so
+ * they are drawn in the app's own style rather than copied from slides.
+ * Coordinates are in data units. A graph that only sketches a shape (not
+ * exact course numbers) must say so in its caption.
+ */
+export type Graph = PlotGraph | BarGraph;
+
+export type GraphColor = 'blue' | 'red' | 'green' | 'orange' | 'purple' | 'gold' | 'gray';
+
+export type GraphPoint = [number, number];
+
+export interface GraphAxis {
+  label: string;
+  /** Defaults to 0. */
+  min?: number;
+  max: number;
+  /** Values marked on the axis; leave out for a shape-only sketch. */
+  ticks?: number[];
+  /** Text around tick values, e.g. prefix "$" or suffix "%". */
+  prefix?: string;
+  suffix?: string;
+  /** Tick values are years: print them without a thousands separator. */
+  years?: boolean;
+}
+
+interface GraphBase {
+  title?: string;
+  /** Shown below the graph: what it shows, and whether it is a sketch. */
+  caption?: string;
+}
+
+export interface PlotGraph extends GraphBase {
+  type: 'plot';
+  x: GraphAxis;
+  y: GraphAxis;
+  /** Height as a share of the width (default 0.75). */
+  aspect?: number;
+  elements: GraphElement[];
+}
+
+/** Bar chart: one group of bars per category, one bar per series. */
+export interface BarGraph extends GraphBase {
+  type: 'bars';
+  categories: string[];
+  series: { label: string; values: number[]; color?: GraphColor }[];
+  y: GraphAxis;
+}
+
+/** Where a label sits relative to its anchor point. */
+export type LabelSide = 'above' | 'below' | 'left' | 'right' | 'above-left' | 'above-right' | 'below-left' | 'below-right';
+
+export type GraphElement =
+  /** Straight segments through the points. `labelAt`: where the label sits, from 0 (start) to 1 (end, default). */
+  | { kind: 'line'; points: GraphPoint[]; color?: GraphColor; dashed?: boolean; label?: string; labelSide?: LabelSide; labelAt?: number }
+  /** y = f(x), sampled between from and to. */
+  | {
+      kind: 'curve';
+      f: (x: number) => number;
+      from: number;
+      to: number;
+      color?: GraphColor;
+      dashed?: boolean;
+      label?: string;
+      labelSide?: LabelSide;
+      labelAt?: number;
+    }
+  /** Shaded polygon, e.g. a surplus or a deadweight loss; the label sits at labelAt or the centre. */
+  | { kind: 'area'; points: GraphPoint[]; color?: GraphColor; label?: string; labelAt?: GraphPoint }
+  /** Dot, optionally with dashed guides to both axes. */
+  | { kind: 'point'; at: GraphPoint; label?: string; labelSide?: LabelSide; color?: GraphColor; guides?: boolean }
+  | { kind: 'text'; at: GraphPoint; text: string; color?: GraphColor }
+  | { kind: 'arrow'; from: GraphPoint; to: GraphPoint; color?: GraphColor; label?: string; labelSide?: LabelSide };
 
 /** Pick one option. `answer` is the index of the correct option. */
 export interface ChoiceExercise extends ExerciseBase {
@@ -130,7 +206,8 @@ export interface StudyTopic {
   week?: number;
   /** One or two sentences shown in the overview list. */
   summary: string;
-  sections?: { heading: string; paragraphs: string[] }[];
+  /** Graphs are shown after the paragraphs of their section. */
+  sections?: { heading: string; paragraphs: string[]; graphs?: Graph[] }[];
   keyPoints?: string[];
   keyTerms?: KeyTerm[];
   /** Literature for this topic, as short citations. */

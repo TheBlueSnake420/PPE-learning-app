@@ -1,10 +1,97 @@
-import type { WeekContent } from '../../types';
+import type { Graph, GraphElement, WeekContent } from '../../types';
 
 // Teaching week 5 - Market successes and failures; the firm and its employees
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Unit 10 and Unit 6 (sections 6.1-6.3
 // and 6.6, as set in the syllabus). No lecture slides yet. Calculus extensions are left out.
 // The Min's Music demand curve (WTP $15 for the first listener, $0 at 10,000) is derived from the
 // book's figures: the 4,000th listener's WTP of $9 and a total benefit of $75,000.
+
+// Graphs used in the study material and the exercises. The pollution graphs draw MPC and MSC as
+// straight lines through the model's numbers (MPC $295 and MSC $400 at 38,000 tons; MPC $400 and
+// MSC $675 at 80,000 tons); the book's curves are not straight, so they are labelled sketches.
+
+const BANANA_AXES = {
+  x: { label: 'Bananas (thousand tons)', max: 100, ticks: [0, 20, 38, 60, 80, 100] },
+  y: { label: '$ per ton', max: 900, ticks: [0, 200, 295, 400, 675, 800], prefix: '$' },
+};
+
+const BANANA_LINES: GraphElement[] = [
+  { kind: 'line', points: [[0, 400], [100, 400]], color: 'blue', label: 'Price $400', labelSide: 'above-right', labelAt: 0.12 },
+  { kind: 'line', points: [[20, 250], [100, 450]], color: 'orange', label: 'MPC', labelSide: 'above-left' },
+  { kind: 'line', points: [[20, 282.1], [100, 806]], color: 'red', label: 'MSC = MPC + MEC', labelSide: 'left' },
+];
+
+const POLLUTION: Graph = {
+  type: 'plot',
+  title: 'Bananas and pollution (sketch)',
+  ...BANANA_AXES,
+  elements: [
+    { kind: 'area', points: [[38, 400], [80, 400], [80, 675]], color: 'red', label: 'DWL', labelAt: [73, 560] },
+    ...BANANA_LINES,
+    { kind: 'arrow', from: [80, 410], to: [80, 665], color: 'purple', label: 'MEC $275', labelSide: 'right' },
+    { kind: 'point', at: [80, 400], label: 'Growers: 80,000 t', labelSide: 'above-left', color: 'orange' },
+    { kind: 'point', at: [38, 400], label: 'Efficient: 38,000 t', labelSide: 'below-right', color: 'red' },
+  ],
+  caption:
+    'Sketch: straight lines through the model\'s numbers. Growers produce where price = MPC (80,000 tons); the efficient output is where price = MSC (38,000 tons). The triangle is the deadweight loss of producing too much.',
+};
+
+const POLLUTION_PQ: Graph = {
+  type: 'plot',
+  title: 'Bananas and pollution (sketch)',
+  ...BANANA_AXES,
+  elements: [
+    ...BANANA_LINES,
+    { kind: 'point', at: [80, 400], label: 'P', labelSide: 'below', color: 'purple' },
+    { kind: 'point', at: [38, 400], label: 'Q', labelSide: 'above-left', color: 'purple' },
+  ],
+};
+
+const PIGOU_TAX: Graph = {
+  type: 'plot',
+  title: 'A Pigouvian tax of $105 a ton (sketch)',
+  ...BANANA_AXES,
+  elements: [
+    ...BANANA_LINES,
+    { kind: 'line', points: [[20, 355], [100, 555]], color: 'orange', dashed: true, label: 'MPC + tax', labelSide: 'above-left', labelAt: 0.6 },
+    { kind: 'arrow', from: [38, 300], to: [38, 394], color: 'purple', label: 'Tax $105', labelSide: 'left' },
+    { kind: 'point', at: [38, 400], label: 'With the tax: 38,000 t', labelSide: 'below-right', color: 'purple' },
+  ],
+  caption:
+    'Sketch. The tax equals the marginal external cost at the efficient output ($400 − $295). Growers now face MPC + tax and choose 38,000 tons.',
+};
+
+const RADIO_AXES = {
+  x: { label: 'Listeners (thousands)', max: 10.5, ticks: [0, 2, 4, 6, 8, 10] },
+  y: { label: 'Willingness to pay ($)', max: 16, ticks: [0, 3, 6, 9, 12, 15], prefix: '$' },
+};
+
+const RADIO: Graph = {
+  type: 'plot',
+  title: "Min's Music at a price of $6",
+  ...RADIO_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 15], [0, 6], [6, 6]], color: 'green', label: 'Listeners', labelAt: [1.6, 8.4] },
+    { kind: 'area', points: [[0, 6], [6, 6], [6, 0], [0, 0]], color: 'blue', label: 'Revenue' },
+    { kind: 'area', points: [[6, 6], [6, 0], [10, 0]], color: 'red', label: 'DWL', labelAt: [7.2, 1.8] },
+    { kind: 'line', points: [[0, 15], [10, 0]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.2 },
+    { kind: 'point', at: [6, 6], label: '6,000 at $6', labelSide: 'above-right', color: 'blue' },
+  ],
+  caption:
+    'Free, all 10,000 listen and their benefit is $75,000. At $6, 6,000 listen: revenue $36,000, listeners keep $27,000, and $12,000 is a deadweight loss.',
+};
+
+const RADIO_ABC: Graph = {
+  type: 'plot',
+  title: "Min's Music at a price of $6",
+  ...RADIO_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 15], [0, 6], [6, 6]], color: 'green', label: 'A', labelAt: [1.6, 8.4] },
+    { kind: 'area', points: [[0, 6], [6, 6], [6, 0], [0, 0]], color: 'blue', label: 'B' },
+    { kind: 'area', points: [[6, 6], [6, 0], [10, 0]], color: 'orange', label: 'C', labelAt: [7.2, 1.8] },
+    { kind: 'line', points: [[0, 15], [10, 0]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.2 },
+  ],
+};
 
 export const w6: WeekContent = {
   topic: {
@@ -39,6 +126,9 @@ export const w6: WeekContent = {
           'Bananas sell on a competitive world market at $400 a ton. The growers produce where MPC = $400: 80,000 tons. That is not Pareto efficient. Producing one ton less would cost the growers almost nothing (their revenue falls by $400 and their costs by nearly $400), while the fishermen would gain $275, the MEC of that ton. So a payment from the fishermen could make both better off. Such gains exist whenever MEC > P − MPC.',
           'The Pareto-efficient output is where price (the marginal social benefit) equals MSC: 38,000 tons. In general, production is Pareto efficient if and only if marginal social cost equals marginal social benefit. A single owner of both plantations and fisheries would choose 38,000 tons: joint ownership internalises the external effect. Left alone, polluters overuse the pollutant and overproduce the good.',
         ],
+        graphs: [
+          POLLUTION,
+        ],
       },
       {
         heading: 'Private bargaining and property rights',
@@ -56,6 +146,9 @@ export const w6: WeekContent = {
           'All three reach the efficient output, but they are not Pareto improvements on the starting point: growers lose. They differ in distribution: under regulation growers lose the surplus on tons 38,000 to 80,000; with the tax they also pay tax to the government; with compensation the fishermen rather than the government receive the payments.',
           'The right target matters. With chlordecone, alternatives existed, so the problem was the pesticide, not bananas. Taxing or regulating the pesticide (or requiring compensation) would push growers to find other methods, which is better than cutting banana output. In fact chlordecone\'s social cost was so high that it was eventually banned. All these remedies are limited because marginal social costs are hard to measure and governments may favour the powerful.',
         ],
+        graphs: [
+          PIGOU_TAX,
+        ],
       },
       {
         heading: 'More external effects and remedies',
@@ -71,6 +164,9 @@ export const w6: WeekContent = {
           'A public good is non-rival: if it is available to one person, it can be made available to everyone at no extra cost (weather forecasts, national defence, knowledge, a radio broadcast). Some economists also require it to be non-excludable. When a public good is costly for any individual to provide and benefits everyone, each has an incentive to free-ride, so it will not be provided efficiently by the market, if at all.',
           'Take a radio programme, Min\'s Music, with a fixed production cost C and zero marginal cost per listener. With a free broadcast, 10,000 people (everyone with a positive WTP) listen, which is Pareto efficient, and their total benefit is $75,000. If C = $40,000 the net social benefit is $35,000, but a private broadcaster gets no revenue. Solutions are public provision financed by taxes, or financing through advertising.',
           'If technology allows exclusion, a broadcaster can charge. At $6, only 6,000 listen: revenue is $36,000 but the listeners\' benefit falls to $27,000, a deadweight loss of $12,000 compared with free access. If C = $30,000 a price of $7.50 would maximise profit, so private supply happens, but with fewer listeners than is efficient; if C = $40,000 no price covers the cost. Excludability may make market provision possible, but never efficient.',
+        ],
+        graphs: [
+          RADIO,
         ],
       },
       {
@@ -320,6 +416,7 @@ export const w6: WeekContent = {
           {
             id: 'w6b2-06',
             type: 'choice',
+            graph: POLLUTION_PQ,
             prompt: 'Bananas sell for $400 a ton. At the Pareto-efficient output, the marginal private cost is $295. Which tax per ton leads growers to that output?',
             options: ['$105', '$295', '$400', '$695'],
             answer: 0,
@@ -646,6 +743,63 @@ export const w6: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w6-b6',
+        title: 'Graphs: externalities and public goods',
+        topicId: 'w6-market-failure',
+        exercises: [
+          {
+            id: 'w6b6-01',
+            type: 'choice',
+            graph: POLLUTION_PQ,
+            prompt: 'Which point is Pareto efficient?',
+            options: ['Q, where the price equals MSC', 'P, where the price equals MPC', 'Both, since the price is the same', 'Neither: output should be zero'],
+            answer: 0,
+            explanation: 'P is where the growers stop on their own (80,000 tons). Q (38,000 tons) also counts the cost to the fishermen.',
+          },
+          {
+            id: 'w6b6-02',
+            type: 'choice',
+            graph: POLLUTION,
+            prompt: 'What does the vertical gap between MSC and MPC show?',
+            options: ['The marginal external cost', 'The growers\' profit per ton', 'The world price of bananas', 'The deadweight loss in total'],
+            answer: 0,
+          },
+          {
+            id: 'w6b6-03',
+            type: 'choice',
+            graph: PIGOU_TAX,
+            prompt: 'Why does a tax of $105 a ton lead growers to 38,000 tons?',
+            options: ['It equals the MEC at the efficient output', 'It equals the world price of bananas', 'It equals the growers\' fixed costs', 'It removes the external cost at any output'],
+            answer: 0,
+          },
+          {
+            id: 'w6b6-04',
+            type: 'choice',
+            graph: RADIO_ABC,
+            prompt: 'Which area is the deadweight loss of charging $6?',
+            options: ['C', 'A', 'B', 'B and C'],
+            answer: 0,
+            explanation: 'C is the benefit the 4,000 lost listeners would have had at no extra cost.',
+          },
+          {
+            id: 'w6b6-05',
+            type: 'choice',
+            graph: RADIO_ABC,
+            prompt: 'What is area B?',
+            options: ['The broadcaster\'s revenue', 'The listeners\' remaining surplus', 'The cost of making the programme', 'The deadweight loss'],
+            answer: 0,
+          },
+          {
+            id: 'w6b6-06',
+            type: 'truefalse',
+            graph: RADIO,
+            statement: 'Because an extra listener costs nothing, letting all 10,000 listen for free is Pareto efficient.',
+            answer: true,
+            explanation: 'Every listener with a positive WTP gains and nobody loses; the question is how to pay the fixed cost.',
+          },
+        ],
+      },
     ],
   },
 
@@ -671,6 +825,7 @@ export const w6: WeekContent = {
             id: 'w6a1-02',
             type: 'choice',
             context: 'At the growers\' chosen output of 80,000 tons, the price and their marginal private cost are both $400, and each ton causes a marginal external cost of $275 to the fishermen.',
+            graph: POLLUTION_PQ,
             prompt: 'So at 80,000 tons, could the fishermen pay the growers to produce one ton less and make both better off?',
             options: [
               'Yes: a payment below $275 would suit both sides',
@@ -756,6 +911,7 @@ export const w6: WeekContent = {
             id: 'w6a2-02',
             type: 'choice',
             context: 'Demand for a radio programme is a straight line from a willingness to pay of $15 (first listener) to $0 (10,000th listener).',
+            graph: RADIO_ABC,
             prompt: 'At a price of $6, 6,000 people listen. What are the broadcaster\'s revenue and the listeners\' benefit?',
             options: ['$36,000 and $27,000', '$60,000 and $15,000', '$36,000 and $75,000', '$27,000 and $36,000'],
             answer: 0,
@@ -765,6 +921,7 @@ export const w6: WeekContent = {
             id: 'w6a2-03',
             type: 'choice',
             context: 'Demand for a radio programme is a straight line from a willingness to pay of $15 (first listener) to $0 (10,000th listener). Free, it gives listeners $75,000 of benefit; at a price of $6, 6,000 people listen.',
+            graph: RADIO_ABC,
             prompt: 'What is the deadweight loss of charging $6 instead of providing the programme free?',
             options: ['$12,000', '$48,000', '$39,000', '$36,000'],
             answer: 0,

@@ -1,7 +1,26 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 4 - Electoral Systems and Representation
 // Sources: Week 4 lecture slides.
+
+// Graphs used in the study material and the exercises (numbers as given in the lecture).
+
+const THRESHOLDS: Graph = {
+  type: 'bars',
+  title: 'Legal thresholds for parliament',
+  categories: ['Netherlands', 'Bulgaria', 'Turkey'],
+  series: [{ label: 'Threshold', values: [0.67, 4, 7], color: 'purple' }],
+  y: { label: 'Minimum vote share for any seats', max: 8, ticks: [0, 2, 4, 6, 8], suffix: '%' },
+  caption: 'The Dutch threshold is effectively the vote share for one of 150 seats. Higher thresholds mean more disproportional results and fewer parties.',
+};
+
+const DISTRICT_VOTES: Graph = {
+  type: 'bars',
+  title: 'Votes in one district',
+  categories: ['Candidate A', 'Candidate B', 'Candidate C'],
+  series: [{ label: 'Votes', values: [40, 35, 25], color: 'blue' }],
+  y: { label: 'Share of the vote', max: 50, ticks: [0, 10, 20, 30, 40, 50], suffix: '%' },
+};
 
 export const w4: WeekContent = {
   topic: {
@@ -50,6 +69,9 @@ export const w4: WeekContent = {
           'District magnitude (DM) is the number of seats per district. DM = 1 means single-member (majoritarian) districts. The higher the DM, the fewer votes needed per seat and the more proportional the result. Examples: the Netherlands has one district of 150 seats, Portugal 22 districts for 230 seats, North Macedonia 6 districts for 120 seats. DM can also vary within a country (in Belgium it averages about 15.8 in Flanders and 9.8 in Wallonia).',
           'Intra-party choice: none for voters in majoritarian systems or closed lists (so the party "selectorate" is powerful); real choice with open lists and STV.',
           'Legal thresholds: a minimum vote share before a party gets any seats. High thresholds mean more disproportional results, fewer parties and easier government formation. In the Netherlands the threshold is about 0.67%, the vote share for one seat out of 150; Bulgaria uses 4% and Turkey 7%. Had the Netherlands used a 3% threshold in 2023, seven fewer parties would have entered parliament and 18 seats would have gone to larger parties.',
+        ],
+        graphs: [
+          THRESHOLDS,
         ],
       },
       {
@@ -269,6 +291,15 @@ export const w4: WeekContent = {
             explanation:
               "If a party wins more districts than its share allows, extra seats are added to keep proportions intact. Japan's system is unlinked: the two parts are counted separately.",
           },
+          {
+            id: 'w4b2-08',
+            type: 'choice',
+            graph: THRESHOLDS,
+            prompt: 'Which of these thresholds keeps the most small parties out of parliament?',
+            options: ['Turkey\'s 7%', 'Bulgaria\'s 4%', 'The Netherlands\' 0.67%', 'They all keep out the same parties'],
+            answer: 0,
+            explanation: 'The higher the threshold, the more small parties win no seats, the fewer parties enter parliament and the more disproportional the result.',
+          },
         ],
       },
       {
@@ -434,6 +465,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a1-01',
             type: 'choice',
+            graph: DISTRICT_VOTES,
             prompt: 'In an SMP district, candidate A gets 40%, B 35% and C 25%. What happens?',
             options: [
               'A wins the seat, though 60% voted for someone else',
@@ -446,6 +478,7 @@ export const w4: WeekContent = {
           {
             id: 'w4a1-02',
             type: 'choice',
+            graph: DISTRICT_VOTES,
             prompt: 'Same votes (A 40%, B 35%, C 25%) under a top-two runoff system. What happens?',
             options: [
               "A runoff between A and B, in which C's voters can tip the result",

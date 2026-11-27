@@ -1,6 +1,7 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { GraphView } from '@/components/GraphView';
 import { NotFound } from '@/components/NotFound';
 import { getCourse } from '@/content';
 import { colors, font, radius, space, tint } from '@/theme';
@@ -49,6 +50,7 @@ export default function TopicScreen() {
                 {p}
               </Text>
             ))}
+            {section.graphs?.map((g, i) => <GraphView key={i} graph={g} />)}
           </View>
         ))}
 

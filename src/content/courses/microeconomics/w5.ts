@@ -1,8 +1,133 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Teaching week 4 - Supply and demand: markets with many buyers and sellers
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Unit 8. No lecture slides yet.
 // Calculus extensions are left out.
+
+// Graphs used in the study material and the exercises. Where the text gives only one or two
+// points, the curves are straight lines through them and the caption says it is a sketch.
+
+const BOOKS_AXES = {
+  x: { label: 'Textbooks', max: 56, ticks: [0, 8, 16, 24, 32, 40, 48, 56] },
+  y: { label: 'Price ($)', max: 16, ticks: [0, 4, 8, 12, 16], prefix: '$' },
+};
+
+const BOOKS_MARKET: Graph = {
+  type: 'plot',
+  title: 'Market for second-hand textbooks (sketch)',
+  ...BOOKS_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand (WTP)', labelSide: 'above-left', labelAt: 0.92 },
+    { kind: 'line', points: [[0, 2], [48, 14]], color: 'orange', label: 'Supply (WTA)', labelSide: 'above-left', labelAt: 0.95 },
+    { kind: 'line', points: [[16, 10], [32, 10]], color: 'gray', dashed: true, label: 'Excess supply at $10', labelSide: 'above', labelAt: 0.5 },
+    { kind: 'point', at: [24, 8], label: 'P* = $8, Q* = 24', labelSide: 'below-right', color: 'purple', guides: true },
+  ],
+  caption: 'Straight lines through the equilibrium in the text ($8, 24 books); the other numbers are only illustrative. Above $8 there is excess supply, below it excess demand.',
+};
+
+const BOOKS_AT_10: Graph = {
+  type: 'plot',
+  title: 'Market for second-hand textbooks (sketch)',
+  ...BOOKS_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left', labelAt: 0.92 },
+    { kind: 'line', points: [[0, 2], [48, 14]], color: 'orange', label: 'Supply', labelSide: 'above-left', labelAt: 0.95 },
+    { kind: 'line', points: [[0, 10], [56, 10]], color: 'gray', dashed: true, label: '$10', labelSide: 'above-left' },
+  ],
+};
+
+const BAKERY: Graph = {
+  type: 'plot',
+  title: 'A price-taking bakery',
+  x: { label: 'Loaves per day', max: 200, ticks: [0, 40, 80, 120, 160, 200] },
+  y: { label: '€ per loaf', max: 3, ticks: [0, 1, 1.5, 2, 2.35, 3], prefix: '€' },
+  elements: [
+    { kind: 'area', points: [[0, 1.5], [120, 1.5], [120, 2.35], [0, 2.35]], color: 'green', label: 'PS €102' },
+    { kind: 'line', points: [[0, 2.35], [200, 2.35]], color: 'blue', label: 'Price €2.35', labelSide: 'above', labelAt: 0.3 },
+    { kind: 'line', points: [[0, 1.5], [120, 1.5], [120, 2.6], [180, 2.6], [180, 3]], color: 'red', label: 'MC', labelSide: 'left', labelAt: 0.92 },
+    { kind: 'point', at: [120, 2.35], label: '120 loaves', labelSide: 'below-right', color: 'blue' },
+  ],
+  caption: 'The bakery can sell any number of loaves at €2.35. Up to 120 loaves cost €1.50 each, the next 60 €2.60. It bakes 120: each adds €0.85, so producer surplus is €102. Its MC curve is its supply curve.',
+};
+
+const BREAD_AXES = {
+  x: { label: 'Loaves (per day, city)', max: 8000, ticks: [0, 2000, 4000, 6000, 8000] },
+  y: { label: '€ per loaf', max: 4.5, ticks: [0, 1, 2, 3, 4], prefix: '€' },
+};
+
+const BREAD: Graph = {
+  type: 'plot',
+  title: 'The bread market in equilibrium (sketch)',
+  ...BREAD_AXES,
+  elements: [
+    { kind: 'area', points: [[0, 4], [0, 2], [5000, 2]], color: 'blue', label: 'CS', labelAt: [1400, 2.6] },
+    { kind: 'area', points: [[0, 0.89], [0, 2], [5000, 2]], color: 'orange', label: 'PS', labelAt: [1400, 1.6] },
+    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 0.89], [8000, 2.67]], color: 'orange', label: 'Supply (MC)', labelSide: 'above-left' },
+    { kind: 'point', at: [5000, 2], label: '€2, 5,000 loaves', labelSide: 'below-left', color: 'purple' },
+  ],
+  caption: 'Straight lines through the text\'s numbers: equilibrium at €2 and 5,000 loaves, and an MC of €1.11 for the 1,000th loaf; the slope of demand is illustrative. Total surplus (CS + PS) is as large as it can be.',
+};
+
+const BREAD_XY: Graph = {
+  ...BREAD,
+  elements: [
+    { kind: 'area', points: [[0, 4], [0, 2], [5000, 2]], color: 'blue', label: 'X', labelAt: [1400, 2.6] },
+    { kind: 'area', points: [[0, 0.89], [0, 2], [5000, 2]], color: 'orange', label: 'Y', labelAt: [1400, 1.6] },
+    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 0.89], [8000, 2.67]], color: 'orange', label: 'Supply', labelSide: 'above-left' },
+  ],
+  caption: undefined,
+};
+
+const HATS: Graph = {
+  type: 'plot',
+  title: 'Hats become fashionable (sketch)',
+  x: { label: 'Hats', max: 72, ticks: [0, 24, 32, 48, 72] },
+  y: { label: 'Price ($)', max: 18, ticks: [0, 4, 8, 10, 12, 16], prefix: '$' },
+  elements: [
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', dashed: true, label: 'Old demand', labelSide: 'below-left', labelAt: 0.85 },
+    { kind: 'line', points: [[0, 18], [72, 0]], color: 'blue', label: 'New demand', labelSide: 'above-left', labelAt: 0.9 },
+    { kind: 'line', points: [[0, 2], [64, 18]], color: 'orange', label: 'Supply', labelSide: 'above-left', labelAt: 0.95 },
+    { kind: 'arrow', from: [36, 5], to: [48, 6], color: 'gray' },
+    { kind: 'point', at: [24, 8], label: '$8', labelSide: 'below-right', color: 'gray' },
+    { kind: 'point', at: [32, 10], label: 'About $10', labelSide: 'above-left', color: 'purple' },
+  ],
+  caption: 'Illustrative straight lines. Demand shifts right; the price rises from $8 to about $10 and more hats are sold: a movement along the unchanged supply curve.',
+};
+
+const SALT_TAX: Graph = {
+  type: 'plot',
+  title: 'A tax paid by suppliers (sketch)',
+  x: { label: 'Quantity of salt', max: 10 },
+  y: { label: 'Price', max: 10 },
+  elements: [
+    { kind: 'area', points: [[0, 4.44], [4.06, 4.44], [4.06, 5.94], [0, 5.94]], color: 'green', label: 'A' },
+    { kind: 'area', points: [[4.06, 5.94], [4.06, 4.44], [5, 5]], color: 'red', label: 'B', labelAt: [4.4, 5.05] },
+    { kind: 'line', points: [[0, 10], [10, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 2], [10, 8]], color: 'orange', label: 'Supply', labelSide: 'below-left' },
+    { kind: 'line', points: [[0, 3.5], [10, 9.5]], color: 'orange', dashed: true, label: 'Supply + tax', labelSide: 'above-left' },
+    { kind: 'point', at: [5, 5], color: 'gray' },
+  ],
+  caption: 'Illustrative straight lines. The tax shifts supply up by the tax per unit. Consumers pay more, sellers receive less and less is sold. A is the tax revenue, B the deadweight loss.',
+};
+
+const RENT_CEILING: Graph = {
+  type: 'plot',
+  title: 'A rent ceiling of €500',
+  x: { label: 'Tenancies (thousands)', min: 6, max: 14, ticks: [6, 8, 9.8, 12, 14] },
+  y: { label: 'Monthly rent', max: 1500, ticks: [0, 500, 830, 1100, 1500], prefix: '€' },
+  elements: [
+    { kind: 'line', points: [[6, 1400], [14, 200]], color: 'blue', label: 'Demand (after the rise)', labelSide: 'above-right', labelAt: 0.15 },
+    { kind: 'line', points: [[6, 133], [11, 1050]], color: 'orange', label: 'Supply', labelSide: 'right' },
+    { kind: 'line', points: [[6, 500], [14, 500]], color: 'red', dashed: true, label: 'Ceiling €500', labelSide: 'above-left' },
+    { kind: 'point', at: [8, 500], label: '8,000 let', labelSide: 'below-left', color: 'orange' },
+    { kind: 'point', at: [12, 500], label: '12,000 wanted', labelSide: 'below-right', color: 'blue' },
+    { kind: 'point', at: [9.8, 830], label: 'Clearing: €830', labelSide: 'right', color: 'purple' },
+    { kind: 'point', at: [8, 1100], label: 'WTP €1,100', labelSide: 'left', color: 'blue' },
+  ],
+  caption: 'Lines drawn straight through the text\'s numbers. At the ceiling, landlords let 8,000 tenancies but 12,000 people want one: excess demand. Trade happens on the short side of the market.',
+};
 
 export const w5: WeekContent = {
   topic: {
@@ -35,6 +160,9 @@ export const w5: WeekContent = {
           'Take a market for second-hand copies of a textbook. Buyers differ in their willingness to pay (WTP); lining them up from highest to lowest WTP gives a downward-sloping demand curve. Sellers differ in their willingness to accept (WTA), or reservation price: the lowest price at which they would sell. Lining them up from lowest to highest gives an upward-sloping supply curve: at a higher price, more students are willing to sell.',
           'The market-clearing price is where the curves cross: here P* = $8 and Q* = 24. Exactly 24 buyers will pay $8 or more and 24 sellers will accept $8 or less. Above $8 there would be excess supply (sellers without buyers would cut prices); below $8 excess demand (buyers would offer more, sellers would ask more). Only at $8 is there no tendency to change: it is the equilibrium price.',
         ],
+        graphs: [
+          BOOKS_MARKET,
+        ],
       },
       {
         heading: 'Competitive equilibrium and price-taking',
@@ -49,12 +177,18 @@ export const w5: WeekContent = {
           'A small bakery selling baguettes identical to those of its neighbours cannot charge more than the going price of €2.35 (no one would buy), but can sell as many as it likes at that price: its demand curve is a horizontal line at the market price. It can bake up to 120 loaves at a marginal cost of €1.50, and 60 more overnight at €2.60. Each loaf up to 120 adds €0.85 to profit; beyond 120 each loses €0.25. So it produces 120 loaves, with a producer surplus of 0.85 × 120 = €102; its profit is that minus its fixed costs.',
           'If the price fell below €1.50 it would stop baking; between €1.50 and €2.60 it would bake 120; above €2.60, 180. So a price-taking firm produces where price equals marginal cost, and its marginal cost curve is its supply curve. Adding up what all bakeries supply at each price gives the market supply curve, which is the marginal cost curve for all bread produced in the city. In the example, demand and market supply cross at €2 and 5,000 loaves: there, the WTP of the last buyer and the MC of the last loaf both equal the price.',
         ],
+        graphs: [
+          BAKERY,
+        ],
       },
       {
         heading: 'Gains from trade, efficiency and distribution',
         paragraphs: [
           'At the bread equilibrium, a buyer with a WTP of €3.25 gets a surplus of €1.25; the producer of the 1,000th loaf, with an MC of €1.11, gets €0.89. Consumer plus producer surplus is the total surplus. For every loaf up to 5,000 some buyer values it above its marginal cost; producing more would add loaves that cost more than anyone will pay. So the competitive equilibrium exhausts all gains from trade: total surplus is maximised and there is no deadweight loss, unlike the differentiated-goods firm of Unit 7, which prices above MC.',
           'This makes the allocation Pareto efficient, but only if there are many buyers and sellers of identical goods, all are price-takers, trade has no external effects (such as pollution), and contracts are complete. In reality most goods are somewhat differentiated, price-taking is hard to observe, many goods have external effects such as carbon emissions, and contracts are often incomplete (a used car buyer cannot be sure it is reliable). Efficiency also says nothing about fairness. How the surplus is divided depends on the relative elasticities of demand and supply: the less elastic side gets the larger share.',
+        ],
+        graphs: [
+          BREAD,
         ],
       },
       {
@@ -63,6 +197,9 @@ export const w5: WeekContent = {
           'When hats become more fashionable, demand rises at every price: the demand curve shifts right. At the old price of $8 there is excess demand, so sellers raise prices and produce more, until a new equilibrium at about $10 with more hats sold. The supply curve has not shifted: quantity supplied rises along it, at higher marginal cost. The steeper (less elastic) the supply curve, the more the price rises and the less the quantity.',
           'A new baking technique lowers marginal costs, shifting the supply curve down (or, equivalently, to the right). At the old price there is excess supply, so the price falls and more bread is sold, a movement along the unchanged demand curve. Such shifts are called exogenous shocks: the model takes them as given and shows their consequences, not their causes. Rising world demand for quinoa, for example, trebled its price and nearly doubled production in ten years.',
           'How does the market adjust? When there is excess demand, a seller with empty shelves realises she can charge more and becomes a price-maker, earning a disequilibrium rent. Buyers can do the same when there is excess supply. This rent-seeking moves prices until the market clears again, after which everyone is a price-taker until the next shock.',
+        ],
+        graphs: [
+          HATS,
         ],
       },
       {
@@ -93,12 +230,18 @@ export const w5: WeekContent = {
           'Taxes on goods raise revenue or discourage consumption (tobacco, carbon). Suppose a 30% sales tax on salt is paid by suppliers: their effective marginal cost rises, so the supply curve shifts up. In the new equilibrium, less salt is sold, consumers pay more (but less than 30% more than before) and suppliers receive less. Tax incidence (who bears the tax) falls on both sides, whoever formally pays it.',
           'Consumer and producer surplus both fall; part of the loss becomes tax revenue, but the rest is a deadweight loss: ½ × (fall in quantity) × (tax per unit). To raise a lot of revenue with little deadweight loss, a government should tax goods with inelastic demand, but then consumers bear most of the burden (historic salt taxes provoked fierce resistance). If the aim is to cut consumption of something harmful, a tax works better when demand is elastic.',
         ],
+        graphs: [
+          SALT_TAX,
+        ],
       },
       {
         heading: 'Price controls',
         paragraphs: [
           'Governments may set prices for reasons such as fairness. A city rental market is in equilibrium with 8,000 tenancies at €500. Demand rises; because the supply of rental housing is inelastic in the short run, the market-clearing rent would jump to €830. The city imposes a rent ceiling of €500. Landlords still supply 8,000 tenancies, but 12,000 people want one: excess demand.',
           'When a controlled price does not clear the market, trade happens on the short side of the market (here the suppliers): the quantity traded is the smaller of supply and demand. Tenancies do not necessarily go to those with the highest WTP: 8,000 people would pay €1,100 or more. Scarcity creates a potential economic rent (a tenant subletting at €1,100 would gain €600), although this is usually illegal. Rent control puts fairness and affordability for existing tenants ahead of Pareto efficiency; in the long run, encouraging housebuilding shifts supply out.',
+        ],
+        graphs: [
+          RENT_CEILING,
         ],
       },
     ],
@@ -237,6 +380,7 @@ export const w5: WeekContent = {
             id: 'w5b2-02',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each. It bakes 120.',
+            graph: BAKERY,
             prompt: 'What is its producer surplus at that quantity?',
             options: ['€102', '€85', '€282', '€153'],
             answer: 0,
@@ -246,6 +390,7 @@ export const w5: WeekContent = {
             id: 'w5b2-03',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
+            graph: BAKERY,
             prompt: 'If the market price rose to €2.80, how many loaves would it bake?',
             options: ['180', '120', '60', '240'],
             answer: 0,
@@ -254,6 +399,7 @@ export const w5: WeekContent = {
             id: 'w5b2-04',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
+            graph: BAKERY,
             prompt: 'Below which price would the bakery stop baking altogether?',
             options: ['€1.50', '€2.35', '€2.60', '€1.00'],
             answer: 0,
@@ -464,6 +610,73 @@ export const w5: WeekContent = {
             ],
             answer: 0,
             explanation: 'Price differences fell to a quarter, no catches were dumped, profits rose 8% and consumer prices fell 4%.',
+          },
+        ],
+      },
+      {
+        id: 'w5-b5',
+        title: 'Graphs: markets in action',
+        topicId: 'w5-supply-demand',
+        exercises: [
+          {
+            id: 'w5b5-01',
+            type: 'choice',
+            graph: BOOKS_AT_10,
+            prompt: 'What happens if the price is $10?',
+            options: ['Excess supply: more sellers than buyers', 'Excess demand: more buyers than sellers', 'The market clears at $10', 'Sellers raise their prices further'],
+            answer: 0,
+            explanation: 'At $10 more students want to sell than to buy, so sellers without buyers cut their prices towards $8.',
+          },
+          {
+            id: 'w5b5-02',
+            type: 'choice',
+            graph: BAKERY,
+            prompt: 'Which line in the graph is the bakery\'s supply curve?',
+            options: ['Its marginal cost curve', 'The horizontal price line', 'The market demand curve', 'The edge of the green area'],
+            answer: 0,
+            explanation: 'A price-taker produces where price equals marginal cost, so at each price its MC curve shows how much it supplies.',
+          },
+          {
+            id: 'w5b5-03',
+            type: 'truefalse',
+            graph: BAKERY,
+            statement: 'If the price rose to €2.80, the bakery would bake 180 loaves.',
+            answer: true,
+            explanation: 'At €2.80 the extra 60 loaves (MC €2.60) also add to profit.',
+          },
+          {
+            id: 'w5b5-04',
+            type: 'choice',
+            graph: HATS,
+            prompt: 'Hats become more fashionable. What moves in the graph?',
+            options: ['Demand shifts; we move along supply', 'Supply shifts; we move along demand', 'Both curves shift by the same amount', 'Neither curve moves, only the price'],
+            answer: 0,
+          },
+          {
+            id: 'w5b5-05',
+            type: 'choice',
+            graph: SALT_TAX,
+            prompt: 'Which area is the deadweight loss of the tax?',
+            options: ['B', 'A', 'A and B', 'Neither'],
+            answer: 0,
+            explanation: 'A is the tax revenue, which goes to the government. B is surplus that nobody gets because less salt is traded.',
+          },
+          {
+            id: 'w5b5-06',
+            type: 'choice',
+            graph: RENT_CEILING,
+            prompt: 'At the ceiling of €500, who decides how many tenancies are let?',
+            options: ['Landlords: trade is on the short side', 'Tenants: 12,000 tenancies are let', 'The city, which also fixes the quantity', 'Nobody: the market clears at €500'],
+            answer: 0,
+          },
+          {
+            id: 'w5b5-07',
+            type: 'choice',
+            graph: BREAD_XY,
+            prompt: 'Which area is consumer surplus?',
+            options: ['X', 'Y', 'X and Y', 'Neither'],
+            answer: 0,
+            explanation: 'Consumer surplus lies between the demand curve (what buyers would pay) and the price they actually pay.',
           },
         ],
       },

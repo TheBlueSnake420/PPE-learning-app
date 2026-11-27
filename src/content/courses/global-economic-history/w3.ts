@@ -1,7 +1,61 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 3 - The British Industrial Revolution
 // Sources: Week 3 lecture + seminar (Allen ch. 4, Pomeranz 2000, Van Zanden 2009); Allen VSI ch. 2-4.
+
+// Graphs used in the study material and the exercises (numbers as given in the lecture and text).
+
+const STEAM_SHARE: Graph = {
+  type: 'plot',
+  title: 'Steam\'s share of stationary power in Britain',
+  x: { label: 'Year', min: 1750, max: 1915, ticks: [1760, 1800, 1830, 1870, 1907], years: true },
+  y: { label: 'Steam share of stationary power', max: 100, ticks: [0, 25, 50, 75, 100], suffix: '%' },
+  elements: [
+    { kind: 'line', points: [[1760, 5.9], [1800, 20.6], [1830, 47.1], [1870, 90], [1907, 98]], color: 'orange' },
+    { kind: 'point', at: [1760, 5.9], label: '6%', labelSide: 'above', color: 'orange' },
+    { kind: 'point', at: [1800, 20.6], label: '≈20%', labelSide: 'above-left', color: 'orange' },
+    { kind: 'point', at: [1830, 47.1], label: '47%: equal to water', labelSide: 'right', color: 'orange' },
+    { kind: 'point', at: [1870, 90], label: '≈90%', labelSide: 'below-right', color: 'orange' },
+    { kind: 'point', at: [1907, 98], label: '98%', labelSide: 'below', color: 'orange' },
+  ],
+  caption:
+    'The lecture\'s table (Crafts 2004, from Kanefsky): 5,000 of 85,000 horsepower in 1760, 35,000 of 170,000 in 1800, 160,000 of 340,000 in 1830. Points joined by straight lines.',
+};
+
+const ARKWRIGHT_RETURNS: Graph = {
+  type: 'bars',
+  title: 'Annual return on an Arkwright mill, 1780s',
+  categories: ['England', 'France', 'India'],
+  series: [{ label: 'Return', values: [40, 9, 1], color: 'blue' }],
+  y: { label: 'Rate of return', max: 50, ticks: [0, 10, 20, 30, 40, 50], suffix: '%' },
+  caption: 'India: under 1% (drawn as 1%). Machines that saved dear labour paid only where wages were high relative to capital and energy.',
+};
+
+const JENNIES: Graph = {
+  type: 'bars',
+  title: 'Spinning jennies installed',
+  categories: ['England', 'France', 'India'],
+  series: [{ label: 'Jennies', values: [20000, 900, 0], color: 'purple' }],
+  y: { label: 'Number of jennies', max: 25000, ticks: [0, 5000, 10000, 15000, 20000, 25000] },
+  caption: 'About 20,000 in England, 900 in France and none in India.',
+};
+
+const KUZNETS: Graph = {
+  type: 'plot',
+  title: 'The Kuznets curve (sketch)',
+  aspect: 0.6,
+  x: { label: 'Industrialisation and income per head', max: 10 },
+  y: { label: 'Inequality', max: 10 },
+  elements: [
+    { kind: 'curve', f: (x) => 2 + 6.4 * Math.sin((Math.PI * x) / 10), from: 0, to: 10, color: 'purple' },
+    { kind: 'text', at: [1.6, 2.6], text: 'Agrarian: poor,', color: 'gray' },
+    { kind: 'text', at: [1.6, 1.6], text: 'fairly equal', color: 'gray' },
+    { kind: 'text', at: [5, 9.3], text: 'Early industrialisation', color: 'gray' },
+    { kind: 'text', at: [8.4, 2.6], text: 'Industry, education,', color: 'gray' },
+    { kind: 'text', at: [8.4, 1.6], text: 'welfare spread', color: 'gray' },
+  ],
+  caption: 'Sketch of the inverted U described in the text (from student notes): inequality first rises, then falls as an economy industrialises.',
+};
 
 export const w3: WeekContent = {
   topic: {
@@ -64,6 +118,10 @@ export const w3: WeekContent = {
           'Joel Mokyr: an "enlightened economy". The Scientific Revolution and Enlightenment created a culture of growth in which useful knowledge was collected, tested and shared through scientific societies (the Royal Society, 1660), journals, a reliable postal system and patents. This connected propositional knowledge ("what is true") with prescriptive knowledge ("how to make it work"). Allen looks at proximate incentives; Mokyr at the cultural and institutional background.',
           'Kenneth Pomeranz: coal and colonies (see the debate section below).',
         ],
+        graphs: [
+          ARKWRIGHT_RETURNS,
+          JENNIES,
+        ],
       },
       {
         heading: 'Costs of industrialisation',
@@ -94,6 +152,9 @@ export const w3: WeekContent = {
         paragraphs: [
           "The lecture's table of stationary power in Britain (Crafts 2004, from Kanefsky) shows how slowly steam spread. In 1760 steam supplied about 5,000 horsepower out of 85,000 (6%); in 1800, 35,000 of 170,000 (about 20%); in 1830, 160,000 of 340,000, the same as water power; in 1870, about 90%; and in 1907, 98%. Almost a century after Newcomen, water still drove most factories: a classic general-purpose technology whose payoff came late.",
         ],
+        graphs: [
+          STEAM_SHARE,
+        ],
       },
       {
         heading: 'Extra: living standards beyond wages (from student notes)',
@@ -101,6 +162,9 @@ export const w3: WeekContent = {
           "Kuznets curve: Simon Kuznets argued that inequality first rises and then falls as an economy industrialises (an inverted U). Agrarian economies are poor but fairly equal; early industrialisation concentrates gains among capital owners and urban workers; later, as more people move into industry and education and welfare spread, inequality falls.",
           'Household allocation: living standards depend not only on what a household earns but on how resources are shared within it. Main earners had more bargaining power, so women and children could receive less food, health care and schooling than wages or GDP per head suggest.',
           'Other measures: adult height reflects nutrition and disease in childhood, so historians use heights (for example of soldiers or prisoners) to track living standards. Age heaping, the tendency of people who do not know their exact age to round it to a number ending in 0 or 5, is used to measure numeracy: the more heaping, the less numerate a population.',
+        ],
+        graphs: [
+          KUZNETS,
         ],
       },
       {
@@ -794,6 +858,53 @@ export const w3: WeekContent = {
               'A ban on copying books by hand',
             ],
             answers: [0, 1, 2, 3],
+          },
+        ],
+      },
+      {
+        id: 'w3-b8',
+        title: 'Graphs: steam and the high-wage economy',
+        topicId: 'w3-industrial-revolution',
+        exercises: [
+          {
+            id: 'w3b8-01',
+            type: 'choice',
+            graph: STEAM_SHARE,
+            prompt: 'Around which year did steam supply as much stationary power as water?',
+            options: ['1830', '1760', '1800', '1907'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-02',
+            type: 'truefalse',
+            graph: STEAM_SHARE,
+            statement: 'By 1800 steam had replaced water as the main source of power in British factories.',
+            answer: false,
+            explanation: 'In 1800 steam supplied only about a fifth of stationary power; water still drove most factories.',
+          },
+          {
+            id: 'w3b8-03',
+            type: 'choice',
+            graph: STEAM_SHARE,
+            prompt: 'What does the slow spread of steam show about general-purpose technologies?',
+            options: ['Their payoff can come decades after invention', 'They spread within a few years of invention', 'They replace older technologies at once', 'They only ever matter in mining'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-04',
+            type: 'choice',
+            graph: ARKWRIGHT_RETURNS,
+            prompt: 'Why did an Arkwright mill earn so much more in England than in France or India?',
+            options: ['Labour was dear relative to capital and energy', 'English workers were more skilled than others', 'English mills needed no energy at all', 'Cotton was cheaper in England than in India'],
+            answer: 0,
+          },
+          {
+            id: 'w3b8-05',
+            type: 'choice',
+            graph: JENNIES,
+            prompt: 'On Allen\'s view, why were so many more jennies installed in England?',
+            options: ['They paid only where labour was dear', 'Only England knew how to build them', 'France and India banned the machines', 'India had no cotton industry at all'],
+            answer: 0,
           },
         ],
       },

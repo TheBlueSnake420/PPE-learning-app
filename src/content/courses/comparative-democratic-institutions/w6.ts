@@ -1,7 +1,33 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 6 - Parties and Party Systems (week 5 was pitch week, no lecture)
 // Sources: Week 6 lecture slides (incl. median voter intermezzo); readings Pellikaan et al. (2007) and De Jonge (2021).
+
+// Graphs used in the study material and the exercises.
+
+const PARTY_MAP: Graph = {
+  type: 'plot',
+  title: 'Dutch parties in two dimensions (rough sketch)',
+  aspect: 0.9,
+  x: { label: 'Economic left – right', min: -10, max: 10, ticks: [-10, -5, 0, 5, 10] },
+  y: { label: 'Cultural GAL (−) – TAN (+)', min: -10, max: 10, ticks: [-10, -5, 0, 5, 10] },
+  elements: [
+    { kind: 'line', points: [[-10, 0], [10, 0]], color: 'gray', dashed: true },
+    { kind: 'line', points: [[0, -10], [0, 10]], color: 'gray', dashed: true },
+    { kind: 'point', at: [-7, -7], label: 'GL', labelSide: 'above', color: 'green' },
+    { kind: 'point', at: [-4, -8.5], label: 'PvdD', labelSide: 'right', color: 'green' },
+    { kind: 'point', at: [-3, -4], label: 'PvdA', labelSide: 'right', color: 'red' },
+    { kind: 'point', at: [-8, -2], label: 'SP', labelSide: 'above', color: 'red' },
+    { kind: 'point', at: [2, -5], label: 'D66', labelSide: 'right', color: 'green' },
+    { kind: 'point', at: [7, 1.5], label: 'VVD', labelSide: 'right', color: 'blue' },
+    { kind: 'point', at: [4.5, 3], label: 'CDA', labelSide: 'above', color: 'blue' },
+    { kind: 'point', at: [2.5, 4.5], label: 'CU', labelSide: 'above-left', color: 'blue' },
+    { kind: 'point', at: [-0.5, 6.5], label: 'PVV', labelSide: 'left', color: 'orange' },
+    { kind: 'point', at: [4, 9], label: 'SGP', labelSide: 'right', color: 'orange' },
+  ],
+  caption:
+    'Rough positions drawn from last year\'s map as described above (from student notes): for orientation only, not the actual scores. Each dimension runs from −10 to +10.',
+};
 
 export const w6: WeekContent = {
   topic: {
@@ -86,6 +112,9 @@ export const w6: WeekContent = {
           "Today's party competition is often mapped on two dimensions: an economic left-right axis and a cultural GAL-TAN axis. Huib Pellikaan's confrontational method places parties by scoring their positions on a limited set of policy statements that divide them: each item scores -1, 0 or +1, adding up to a position between -10 and +10 on each dimension.",
           "Last year's Dutch map placed GL, PvdA, SP and PvdD on the left and GAL side; D66 on the GAL side, slightly right of centre; the VVD on the right, slightly TAN; CDA and ChristenUnie right of centre and somewhat TAN; the PVV near the economic centre but on the TAN side; and the SGP furthest towards TAN.",
           'Kriesi et al. add the globalisation conflict as a dimension of integration (cosmopolitan) versus demarcation (nationalist). Greens and Social Democrats sit in the interventionist-cosmopolitan corner; Liberals, Christian Democrats and Conservatives (with business) in the neoliberal-cosmopolitan corner; right-wing populists mobilise the losers of globalisation on the demarcation side, increasingly combining nationalism with interventionist economic positions.',
+        ],
+        graphs: [
+          PARTY_MAP,
         ],
       },
       {
@@ -478,6 +507,15 @@ export const w6: WeekContent = {
               'In the centre, competing for the median voter',
             ],
             answer: 0,
+          },
+          {
+            id: 'w6b4-06',
+            type: 'choice',
+            graph: PARTY_MAP,
+            prompt: 'Which part of this map combines economically left and culturally GAL positions?',
+            options: ['Bottom left', 'Top right', 'Top left', 'Bottom right'],
+            answer: 0,
+            explanation: 'Left is the left half; GAL is the bottom (negative) half of the cultural dimension, where parties such as GL and PvdD are placed.',
           },
         ],
       },

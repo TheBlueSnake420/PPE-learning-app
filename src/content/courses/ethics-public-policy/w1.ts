@@ -1,8 +1,24 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 1 - Introduction to ethics; famine, affluence and morality
 // Sources: lecture "Welcome and Introduction" (16 Nov 2026), seminar A slides (arguments and
 // Singer), the course syllabus, reading Singer (1972) and the week 1 reading questions.
+
+// Graphs used in the study material and the exercises.
+
+const MARGINAL_UTILITY: Graph = {
+  type: 'plot',
+  title: 'Giving to the point of marginal utility (sketch)',
+  x: { label: 'Amount given', max: 10 },
+  y: { label: 'Suffering per extra euro given', max: 8 },
+  elements: [
+    { kind: 'line', points: [[0, 6], [10, 5]], color: 'blue', label: 'Relieved for others', labelSide: 'above-right', labelAt: 0.05 },
+    { kind: 'curve', f: (x) => 0.3 + 0.06 * x * x, from: 0, to: 10, color: 'red', label: 'Caused to yourself', labelSide: 'above-left', labelAt: 0.6 },
+    { kind: 'point', at: [8.95, 5.1], label: 'Point of marginal utility', labelSide: 'below-left', color: 'purple', guides: true },
+  ],
+  caption:
+    'A sketch of the idea, not a figure from the reading. On the strong version you should keep giving until one more euro would cause you or your dependants as much suffering as it relieves.',
+};
 
 export const w1: WeekContent = {
   topic: {
@@ -102,6 +118,9 @@ export const w1: WeekContent = {
           '"Without population control, relieving famine only postpones starvation." Reply: even if true, this does not remove the obligation. It shows that the best long-run means of preventing famine is population control, so one should support that.',
           'How much should we give? The strong version of the principle requires giving until the level of marginal utility: the point where giving more would cause as much suffering to oneself or one\'s dependants as it relieves. The essay holds the strong version to be correct; the moderate version was put forward only to show that even an almost undeniable principle demands a great change. Even the moderate version would slow down the consumer society. At the level of a whole economy there is a limit: giving away, say, 40% of GNP might shrink the economy so much that the absolute amount given is lower than with 25%. With rich countries treating 1% of GNP as acceptable, this is academic.',
           'Philosophers, finally, are competent to take a position here: the facts about suffering are not in dispute. Taking the conclusion seriously means acting on it.',
+        ],
+        graphs: [
+          MARGINAL_UTILITY,
         ],
       },
       {
@@ -503,6 +522,14 @@ export const w1: WeekContent = {
               'Large gifts always fund corrupt governments instead of the poor',
               'Citizens would stop paying taxes if aid became too generous',
             ],
+            answer: 0,
+          },
+          {
+            id: 'w1b2-09',
+            type: 'choice',
+            graph: MARGINAL_UTILITY,
+            prompt: 'In this sketch, what happens if you give beyond the point of marginal utility?',
+            options: ['You cause yourself more suffering than you relieve', 'You relieve more suffering than you cause', 'Each extra euro does the same amount of good', 'You reach the moderate version of the principle'],
             answer: 0,
           },
         ],

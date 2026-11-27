@@ -1,7 +1,70 @@
-import type { WeekContent } from '../../types';
+import type { Graph, WeekContent } from '../../types';
 
 // Week 2 - The Great Divergence in Health and Wealth
 // Sources: Week 2 lecture + seminar; Allen, Global Economic History (VSI), ch. 1-2; Deaton (2013) ch. 2.
+
+// Graphs used in the study material and the exercises (numbers as given in the lecture and text).
+
+const PPP_GAP: Graph = {
+  type: 'bars',
+  title: 'US GDP per head as a multiple of Chad\'s (2024)',
+  categories: ['Market exchange rates', 'PPP exchange rates'],
+  series: [{ label: 'Times Chad', values: [88, 31], color: 'blue' }],
+  y: { label: 'US GDP per head ÷ Chad\'s', max: 100, ticks: [0, 25, 50, 75, 100], suffix: '×' },
+  caption: 'At PPP the gap shrinks, because goods and services are much cheaper in Chad.',
+};
+
+const GDP_1820: Graph = {
+  type: 'bars',
+  title: 'GDP per head in 1820',
+  categories: ['Netherlands', 'Britain', 'Africa'],
+  series: [{ label: 'GDP per head', values: [1838, 1706, 415], color: 'green' }],
+  y: { label: 'GDP per head (1990 dollars)', max: 2000, ticks: [0, 500, 1000, 1500, 2000], prefix: '$' },
+  caption: 'Allen\'s figures as in the text: Europe was the richest continent by 1820; Africa was barely above subsistence.',
+};
+
+const MANUFACTURING_SHARES: Graph = {
+  type: 'bars',
+  title: 'Share of world manufacturing',
+  categories: ['China', 'India'],
+  series: [
+    { label: '1750', values: [33, 25], color: 'orange' },
+    { label: '1913', values: [4, 1], color: 'gray' },
+  ],
+  y: { label: 'Share of world manufacturing', max: 40, ticks: [0, 10, 20, 30, 40], suffix: '%' },
+  caption: 'Mechanised Western producers drove Chinese and Indian textile and metal industries out of business.',
+};
+
+const WELFARE_RATIOS: Graph = {
+  type: 'bars',
+  title: 'Labourers\' living standards (Allen)',
+  categories: ['London and\nAmsterdam', 'Rest of Europe\n(e.g. Florence)'],
+  series: [
+    { label: '15th century', values: [4, 4], color: 'blue' },
+    { label: '18th century', values: [4, 1], color: 'orange' },
+  ],
+  y: { label: 'Welfare ratio (× subsistence)', max: 5, ticks: [0, 1, 2, 3, 4, 5] },
+  caption: 'Approximate values from the text: "about four times subsistence" and "about subsistence".',
+};
+
+const MALTHUS: Graph = {
+  type: 'plot',
+  title: 'A Malthusian cycle (sketch)',
+  x: { label: 'Population', max: 12 },
+  y: { label: 'Real wage', max: 12 },
+  elements: [
+    { kind: 'line', points: [[1, 9], [9.5, 0.5]], color: 'blue', label: 'Old technology', labelSide: 'below-left', labelAt: 0.25 },
+    { kind: 'line', points: [[2, 11], [11.5, 1.5]], color: 'green', label: 'New technology', labelSide: 'above-right', labelAt: 0.25 },
+    { kind: 'line', points: [[0, 4], [12, 4]], color: 'gray', dashed: true, label: 'Subsistence', labelSide: 'below-left', labelAt: 0.98 },
+    { kind: 'arrow', from: [6, 4.3], to: [6, 6.7], color: 'purple' },
+    { kind: 'arrow', from: [6.4, 6.6], to: [8.7, 4.3], color: 'purple' },
+    { kind: 'point', at: [6, 4], label: 'A', labelSide: 'below', color: 'blue' },
+    { kind: 'point', at: [6, 7], label: 'B', labelSide: 'above-left', color: 'green' },
+    { kind: 'point', at: [9, 4], label: 'C', labelSide: 'below', color: 'green' },
+  ],
+  caption:
+    'Sketch of the mechanism in the text, not data. With fixed land, more people mean lower wages. A new technology raises wages (A to B), more children survive, and population grows until wages are back at subsistence (C): a larger population, not a richer one.',
+};
 
 export const w2: WeekContent = {
   topic: {
@@ -28,6 +91,9 @@ export const w2: WeekContent = {
           'To compare countries, GDP is converted with purchasing power parity (PPP) exchange rates, which correct for the fact that the same basket of goods costs different amounts in different countries. At market exchange rates the US had about 88 times the GDP per head of Chad in 2024; at PPP the gap shrinks to about 31 times, because goods and services are much cheaper in Chad.',
           'Historical GDP series are reconstructions. Simon Kuznets pioneered national accounts for the US (1870-1960); Angus Maddison, and later Bolt and van Zanden, built comparative global series. For the Netherlands there is an annual series back to 1350.',
         ],
+        graphs: [
+          PPP_GAP,
+        ],
       },
       {
         heading: 'Pitfalls of GDP',
@@ -44,6 +110,9 @@ export const w2: WeekContent = {
           'Real wages have advantages: they avoid averaging rich and poor, can be compared across cities and centuries, and wage and price records exist when GDP data do not. But they cover only urban wage earners, miss the self-employed and the incomes of women and children, ignore non-monetary exchange, and keep the basket fixed even when preferences change.',
           'Allen draws a striking conclusion: subsistence wages are a poverty trap, because cheap labour gives firms no reason to mechanise. "The Industrial Revolution was the result of high wages, and not just their cause."',
         ],
+        graphs: [
+          WELFARE_RATIOS,
+        ],
       },
       {
         heading: 'When did the divergence happen?',
@@ -51,6 +120,10 @@ export const w2: WeekContent = {
           'Allen argues that income differences in 1500 were small. By 1820 Europe was the richest continent: the Netherlands led (about $1,838 per head in 1990 dollars), followed by Britain ($1,706), while Africa was poorest ($415, barely above subsistence). Since 1820 the gaps have widened: the regions that were richest grew the most. The main exception is East Asia (Japan, then South Korea and Taiwan, and China today).',
           'Industrialisation and de-industrialisation drove much of this. In 1750 China produced about 33% and India about 25% of world manufacturing; by 1913 their shares had collapsed to 4% and 1%, as mechanised Western producers drove their textile and metal industries out of business.',
           'Today the picture also includes a "South-South divergence": since the late 20th century parts of the developing world, especially in Asia, have pulled away from others.',
+        ],
+        graphs: [
+          GDP_1820,
+          MANUFACTURING_SHARES,
         ],
       },
       {
@@ -67,6 +140,9 @@ export const w2: WeekContent = {
           'Thomas Malthus argued that population tends to grow exponentially while food supply grows only linearly. Because land is fixed, adding more workers runs into diminishing marginal returns: people farm the best land first, then poorer soils, and output per worker falls.',
           'In this world a new technology (say, iron ploughs) briefly raises incomes, more children survive and population grows, food prices rise, and living standards sink back to the old level. Technology produces a larger population, not a richer one. Population is kept in check by preventive checks that lower births (late marriage, celibacy, abstinence, contraception) and positive checks that raise deaths (famine, epidemics, war).',
           'The Black Death (1347-51), bubonic plague spread by infected fleas, killed an estimated 35-60% of Europeans. In England between 1209 and 1750, population and real wages moved in opposite directions: after the plague, the survivors earned more.',
+        ],
+        graphs: [
+          MALTHUS,
         ],
       },
       {
@@ -633,6 +709,54 @@ export const w2: WeekContent = {
             ],
             answer: 0,
             explanation: 'Mortality was falling before effective drugs existed, and food alone cannot explain the timing.',
+          },
+        ],
+      },
+      {
+        id: 'w2-b6',
+        title: 'Graphs: wealth, wages and Malthus',
+        topicId: 'w2-divergence-health-wealth',
+        exercises: [
+          {
+            id: 'w2b6-01',
+            type: 'choice',
+            graph: PPP_GAP,
+            prompt: 'Why does the gap between the US and Chad shrink from 88 to 31 times at PPP?',
+            options: ['Goods and services are much cheaper in Chad', 'Chad grew faster than the US in 2024', 'PPP leaves out government spending', 'Market rates ignore exports and imports'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-02',
+            type: 'choice',
+            graph: GDP_1820,
+            prompt: 'Roughly how many times richer per head was the Netherlands than Africa in 1820?',
+            options: ['About 4 times', 'About 2 times', 'About 10 times', 'About the same'],
+            answer: 0,
+            explanation: '$1,838 ÷ $415 ≈ 4.4.',
+          },
+          {
+            id: 'w2b6-03',
+            type: 'choice',
+            graph: MANUFACTURING_SHARES,
+            prompt: 'What does the graph show about China and India between 1750 and 1913?',
+            options: ['Their share of world manufacturing collapsed', 'Their manufacturing grew fastest in the world', 'They overtook Europe in manufacturing', 'Their shares stayed roughly the same'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-04',
+            type: 'choice',
+            graph: WELFARE_RATIOS,
+            prompt: 'What happened to labourers\' living standards between the 15th and the 18th century?',
+            options: ['High wages lasted only in London and Amsterdam', 'Wages rose across the whole of Europe', 'Wages fell most in London and Amsterdam', 'Wages stayed the same everywhere in Europe'],
+            answer: 0,
+          },
+          {
+            id: 'w2b6-05',
+            type: 'choice',
+            graph: MALTHUS,
+            prompt: 'In the Malthusian model, what does a new technology bring in the long run (from A via B to C)?',
+            options: ['More people at the old living standard', 'Higher living standards for good', 'A smaller but better-fed population', 'Lower wages and a smaller population'],
+            answer: 0,
           },
         ],
       },

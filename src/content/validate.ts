@@ -1,4 +1,4 @@
-import type { Course, Exercise } from './types';
+import type { Course, Exercise, Graph, GraphAxis, GraphPoint } from './types';
 
 /**
  * Checks content rules that the type system can't express: unique IDs, answers
@@ -18,6 +18,11 @@ export function validateCourses(courses: Course[]): string[] {
     for (const topic of course.material) {
       if (topicIds.has(topic.id)) problems.push(where(`duplicate topic id "${topic.id}"`));
       topicIds.add(topic.id);
+      for (const section of topic.sections ?? []) {
+        (section.graphs ?? []).forEach((g, i) => {
+          for (const p of checkGraph(g)) problems.push(where(`topic "${topic.id}", section "${section.heading}", graph ${i + 1}: ${p}`));
+        });
+      }
     }
 
     const unitIds = new Set<string>();
@@ -44,6 +49,7 @@ export function validateCourses(courses: Course[]): string[] {
             if (exerciseIds.has(ex.id)) problems.push(where(`duplicate exercise id "${ex.id}"`));
             exerciseIds.add(ex.id);
             for (const p of checkExercise(ex)) problems.push(where(`exercise "${ex.id}": ${p}`));
+            if (ex.graph) for (const p of checkGraph(ex.graph)) problems.push(where(`exercise "${ex.id}" graph: ${p}`));
           }
         }
       }
@@ -101,6 +107,51 @@ export function followUpWarnings(courses: Course[]): string[] {
     }
   }
   return warnings;
+}
+
+function checkAxis(axis: GraphAxis, name: string): string[] {
+  const problems: string[] = [];
+  const min = axis.min ?? 0;
+  if (!(axis.max > min)) problems.push(`${name} axis: max must be above min`);
+  for (const t of axis.ticks ?? []) if (t < min || t > axis.max) problems.push(`${name} axis: tick ${t} is outside the axis`);
+  if (!axis.label.trim()) problems.push(`${name} axis needs a label`);
+  return problems;
+}
+
+/** Graph data must be finite and fall on (or just around) the axes. */
+function checkGraph(graph: Graph): string[] {
+  const problems: string[] = [...checkAxis(graph.y, 'y')];
+  if (graph.type === 'bars') {
+    if (graph.categories.length === 0 || graph.series.length === 0) problems.push('needs categories and series');
+    for (const s of graph.series) {
+      if (s.values.length !== graph.categories.length) problems.push(`series "${s.label}" needs one value per category`);
+      for (const v of s.values) if (!Number.isFinite(v) || v > graph.y.max || v < (graph.y.min ?? 0)) problems.push(`series "${s.label}": value ${v} is off the axis`);
+    }
+    return problems;
+  }
+  problems.push(...checkAxis(graph.x, 'x'));
+  const xMin = graph.x.min ?? 0;
+  const yMin = graph.y.min ?? 0;
+  const xSpan = graph.x.max - xMin;
+  const ySpan = graph.y.max - yMin;
+  const inside = ([x, y]: GraphPoint) =>
+    Number.isFinite(x) && Number.isFinite(y) && x >= xMin - 0.05 * xSpan && x <= graph.x.max + 0.05 * xSpan && y >= yMin - 0.05 * ySpan && y <= graph.y.max + 0.05 * ySpan;
+  graph.elements.forEach((el, i) => {
+    const where = `element ${i + 1} (${el.kind})`;
+    const points: GraphPoint[] =
+      el.kind === 'line' || el.kind === 'area' ? el.points : el.kind === 'point' || el.kind === 'text' ? [el.at] : el.kind === 'arrow' ? [el.from, el.to] : [];
+    if ((el.kind === 'line' && el.points.length < 2) || (el.kind === 'area' && el.points.length < 3)) problems.push(`${where}: too few points`);
+    for (const p of points) if (!inside(p)) problems.push(`${where}: point (${p.join(', ')}) is off the axes`);
+    if (el.kind === 'curve') {
+      if (!(el.to > el.from)) problems.push(`${where}: "to" must be above "from"`);
+      if (el.from < xMin - 0.05 * xSpan || el.to > graph.x.max + 0.05 * xSpan) problems.push(`${where}: runs past the x axis`);
+      for (let k = 0; k <= 10; k++) {
+        const x = el.from + ((el.to - el.from) * k) / 10;
+        if (!Number.isFinite(el.f(x))) problems.push(`${where}: f(${x}) is not a number`);
+      }
+    }
+  });
+  return problems;
 }
 
 function checkExercise(ex: Exercise): string[] {

@@ -1,8 +1,96 @@
-import type { WeekContent } from '../../types';
+import type { Graph, GraphElement, WeekContent } from '../../types';
 
 // Teaching week 1 (intro seminar 17 Nov) - Technology and incentives
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Unit 2; course syllabus 2026-2027.
 // Unit 2 has no lecture (it is covered in the first seminar). Calculus extensions are left out.
+
+// Graphs used in the study material and the exercises.
+
+const TRADE_AXES = {
+  x: { label: 'Wheat (tons per year)', max: 52, ticks: [0, 10, 20, 30, 40, 50] },
+  y: { label: 'Apples per year', max: 1300, ticks: [0, 250, 500, 750, 1000, 1250] },
+};
+
+const TRADE_FRONTIERS: Graph = {
+  type: 'plot',
+  title: 'What Greta and Carlos can produce',
+  ...TRADE_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 1250], [50, 0]], color: 'blue', label: 'Greta', labelSide: 'above-right', labelAt: 0.2 },
+    { kind: 'line', points: [[0, 1000], [20, 0]], color: 'orange', label: 'Carlos', labelSide: 'right', labelAt: 0.4 },
+  ],
+  caption: 'Each line is a production frontier: everything one person can grow in a year. Its slope is the opportunity cost of a ton of wheat in apples.',
+};
+
+const TRADE: Graph = {
+  ...TRADE_FRONTIERS,
+  title: 'Gains from specialising and trading',
+  elements: [
+    ...TRADE_FRONTIERS.elements,
+    { kind: 'point', at: [30, 500], label: 'Greta alone', labelSide: 'left', color: 'blue' },
+    { kind: 'point', at: [35, 600], label: 'Greta after trade', labelSide: 'above-right', color: 'blue' },
+    { kind: 'point', at: [14, 300], label: 'Carlos alone', labelSide: 'below-left', color: 'orange' },
+    { kind: 'point', at: [15, 400], label: 'Carlos after trade', labelSide: 'right', color: 'orange' },
+  ],
+  caption:
+    'Greta (wheat) and Carlos (apples) specialise and trade 15 tons of wheat for 600 apples. Both then consume a combination outside their own frontier.',
+};
+
+const TECH_AXES = {
+  x: { label: 'Workers', max: 10.5, ticks: [0, 2, 4, 6, 8, 10] },
+  y: { label: 'Coal (tons)', max: 8.2, ticks: [0, 2, 4, 6, 8] },
+};
+
+const TECH_POINTS: GraphElement[] = [
+  { kind: 'point', at: [1, 6], label: 'A', color: 'purple' },
+  { kind: 'point', at: [4, 2], label: 'B', color: 'purple' },
+  { kind: 'point', at: [3, 7], label: 'C', color: 'gray' },
+  { kind: 'point', at: [5, 5], label: 'D', color: 'gray' },
+  { kind: 'point', at: [10, 1], label: 'E', color: 'purple', labelSide: 'above' },
+];
+
+const TECHNOLOGIES: Graph = {
+  type: 'plot',
+  title: 'Five technologies for 100 metres of cloth',
+  ...TECH_AXES,
+  elements: [...TECH_POINTS],
+  caption: 'A (1 worker, 6 tons of coal), B (4, 2), C (3, 7), D (5, 5), E (10, 1).',
+};
+
+const ISOCOST_COAL_20: Graph = {
+  type: 'plot',
+  title: 'Isocost line through B: wage £10, coal £20',
+  ...TECH_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 4], [8, 0]], color: 'blue', label: '£80', labelSide: 'above-right', labelAt: 0.85 },
+    ...TECH_POINTS,
+  ],
+  caption: 'All points on the line cost £80. Slope −w/p = −10/20 = −0.5.',
+};
+
+const ISOCOST_COAL_5: Graph = {
+  type: 'plot',
+  title: 'Isocost line through A: wage £10, coal £5',
+  ...TECH_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 8], [4, 0]], color: 'green', label: '£40', labelSide: 'right', labelAt: 0.75 },
+    ...TECH_POINTS,
+  ],
+  caption: 'All points on the line cost £40. Slope −w/p = −10/5 = −2.',
+};
+
+const ISOCOST: Graph = {
+  type: 'plot',
+  title: 'Isocost lines at two coal prices',
+  ...TECH_AXES,
+  elements: [
+    { kind: 'line', points: [[0, 4], [8, 0]], color: 'blue', label: 'Coal £20', labelSide: 'above-right', labelAt: 0.8 },
+    { kind: 'line', points: [[0, 8], [4, 0]], color: 'green', dashed: true, label: 'Coal £5', labelSide: 'right', labelAt: 0.12 },
+    ...TECH_POINTS,
+  ],
+  caption:
+    'With a wage of £10 and coal at £20, the £80 isocost line through B lies below A and E: B is cheapest. When coal falls to £5, the line gets steeper and the £40 line through A lies below B (now £50) and E (£105): A is cheapest. C and D are dominated.',
+};
 
 export const w1: WeekContent = {
   topic: {
@@ -47,6 +135,9 @@ export const w1: WeekContent = {
           'Self-sufficient, Greta (40% of time on apples) has 500 apples and 30 tons of wheat; Carlos (30% on apples) 300 apples and 14 tons. Together: 800 apples and 44 tons. If they specialize, they produce 1,000 apples and 50 tons. Trading 15 tons of wheat for 600 apples (40 apples per ton), Greta ends up with 600 apples and 35 tons, Carlos with 400 apples and 15 tons: both consume more of both goods. Greta buys apples she could have grown more cheaply in labour time, because Carlos is relatively better at them.',
           'The division of labour (specialization in tasks) raises a problem: how do goods get from producers to users? Historically by requisition, gifts and sharing; under capitalism mainly by markets and firms. "The division of labour is limited by the extent of the market." Markets make possible unintended cooperation among strangers on a global scale. Firms organise specialized workers to produce together, as in the pin factory or Kutesmart, where a tailor\'s job was split into over 300 operations.',
         ],
+        graphs: [
+          TRADE,
+        ],
       },
       {
         heading: 'Firms, technology and production',
@@ -63,6 +154,9 @@ export const w1: WeekContent = {
           'Cost = wN + pR (wage times workers plus coal price times tons). An isocost line joins all input combinations with the same total cost. Isocost lines are parallel, points above a line cost more, and their slope is -w/p: hiring one more worker costs w, so coal must fall by w/p tons to keep costs unchanged.',
           'With w = £10 and p = £20 (slope -0.5), the costs are A £130, B £80, E £120: B is the least-cost technology. If coal falls to £5 (slope -2), A costs £40, B £50, E £105: A becomes cheapest. Only the relative price w/p matters: if both prices doubled, the choice would not change.',
           'The first firm to switch from B to A when coal becomes cheap saves £10 per 100 metres. With the same output price, its profit rises by £10: an innovation rent (sometimes called a Schumpeterian rent). Such a first adopter is an entrepreneur. As other firms copy the technology, supply rises and the cloth price falls until no one earns innovation rents, and firms that stuck with B can no longer cover their costs. This sweeping away of old technologies and firms is creative destruction, which frees labour and capital for new uses.',
+        ],
+        graphs: [
+          ISOCOST,
         ],
       },
       {
@@ -483,6 +577,64 @@ export const w1: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w1-b5',
+        title: 'Graphs: technology and trade',
+        topicId: 'w1-technology-incentives',
+        exercises: [
+          {
+            id: 'w1b5-01',
+            type: 'choice',
+            graph: TRADE_FRONTIERS,
+            prompt: 'Who has the comparative advantage in wheat, and how can you tell from the graph?',
+            options: ['Greta: her frontier is flatter', 'Carlos: his frontier is steeper', 'Greta: her frontier lies further out', 'Neither of them has one'],
+            answer: 0,
+            explanation: 'The slope is the opportunity cost of a ton of wheat in apples: 25 for Greta, 50 for Carlos. Lying further out shows an absolute advantage, not a comparative one.',
+          },
+          {
+            id: 'w1b5-02',
+            type: 'truefalse',
+            graph: TRADE,
+            statement: 'After specialising and trading, both Greta and Carlos consume a combination outside their own frontier.',
+            answer: true,
+            explanation: 'Greta gets 600 apples and 35 tons, Carlos 400 apples and 15 tons: neither could produce that alone.',
+          },
+          {
+            id: 'w1b5-03',
+            type: 'choice',
+            graph: TECHNOLOGIES,
+            prompt: 'Which technologies are dominated, so that no firm would choose them?',
+            options: ['C and D', 'A and E', 'B and E', 'Only E'],
+            answer: 0,
+            explanation: 'A uses fewer workers and less coal than C; B uses fewer of both than D.',
+          },
+          {
+            id: 'w1b5-04',
+            type: 'choice',
+            graph: ISOCOST_COAL_20,
+            prompt: 'Which technology is cheapest at these prices?',
+            options: ['B', 'A', 'E', 'They all cost the same'],
+            answer: 0,
+            explanation: 'A and E lie above the £80 isocost line, so they cost more (A £130, E £120).',
+          },
+          {
+            id: 'w1b5-05',
+            type: 'choice',
+            graph: ISOCOST_COAL_5,
+            prompt: 'Coal has fallen to £5. Why is this isocost line steeper than the one at £20?',
+            options: ['Its slope is −w/p, and p has fallen', 'Coal is now used in every technology', 'The wage has risen relative to output', 'Technology A has become more productive'],
+            answer: 0,
+          },
+          {
+            id: 'w1b5-06',
+            type: 'choice',
+            graph: ISOCOST,
+            prompt: 'What is true of every point above an isocost line?',
+            options: ['It costs more than the line\'s total', 'It costs less than the line\'s total', 'It produces more cloth', 'It uses less coal'],
+            answer: 0,
+          },
+        ],
+      },
     ],
   },
 
@@ -507,6 +659,7 @@ export const w1: WeekContent = {
           {
             id: 'w1a1-02',
             type: 'choice',
+            graph: TECHNOLOGIES,
             prompt: 'At w = £10 and p = £20, technologies cost: A (1 worker, 6 tons) £130, B £80, E (10 workers, 1 ton) £120. Coal falls to £5. Which technology is now cheapest?',
             options: ['A, at £40', 'B, at £50', 'E, at £105', 'B, still at £80'],
             answer: 0,
