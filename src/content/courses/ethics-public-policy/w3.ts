@@ -1,9 +1,9 @@
 import type { WeekContent } from '../../types';
 
 // Week 3 - Kantian ethics
-// Sources: readings Kant, Groundwork of the Metaphysics of Morals, section II (4:406-4:424) and
+// Sources: lecture "Kantian Ethics" (26 Nov 2026; given in week 2 as the preview of week 3),
+// readings Kant, Groundwork of the Metaphysics of Morals, section II (4:406-4:424) and
 // O'Neill (1993) "Kantian approaches to some famine problems"; the week 3 reading questions.
-// No lecture slides yet (the reading questions refer to a slide on the test procedure).
 
 export const w3: WeekContent = {
   topic: {
@@ -13,6 +13,10 @@ export const w3: WeekContent = {
     summary:
       'Why morality must come from reason rather than experience, how hypothetical and categorical imperatives differ, the universal law test, and what treating people never merely as means implies for famine and poverty.',
     keyPoints: [
+      'Lecture: Kant asks what the supreme principle of morality is and answers through reason alone. Moral knowledge is synthetic a priori: known through reason, yet not contained in the concepts themselves.',
+      'Lecture: only a good will is unconditionally good. An act has moral worth only if done from duty, not merely in conformity with duty out of self-love or the pleasure of helping.',
+      'Lecture: under the Formula of Universal Law, a contradiction in conception (the false promise) gives a perfect duty; a contradiction in the will (never helping) gives an imperfect duty. The test picks out making yourself the exception.',
+      'Lecture: the Formula of Humanity forbids using people as mere means (deception, coercion, offers you cannot refuse) and asks us to further others\' ends. Policy implications: human rights, no paternalism, empowerment, consent.',
       'Moral concepts have their origin a priori in reason: experience can never show that an act was done from duty, and moral laws must hold necessarily for all rational beings.',
       'Imperatives ("ought") apply to imperfect rational wills like ours, which can be swayed by inclination; a perfectly good (holy) will needs none.',
       'Hypothetical imperatives command an action as a means to an end you have (skill: any possible end; prudence: happiness). The categorical imperative commands an action as necessary in itself.',
@@ -23,6 +27,50 @@ export const w3: WeekContent = {
       'Treating people as ends also requires beneficence: supporting their capacity for autonomous action. Faced with hunger, Kantians cannot do everything, but may not do nothing.',
     ],
     sections: [
+      {
+        heading: 'Lecture: Kant and the aim of the Groundwork',
+        paragraphs: [
+          'Immanuel Kant (Königsberg, 1724–1804) was an Enlightenment thinker, who described Enlightenment as emerging from self-imposed immaturity. He took part in the debate between rationalists and empiricists and contributed to every field of philosophy; his central theme is the role of reason.',
+          'The Groundwork asks one question: what is the supreme principle of morality? Its approach is reasoning alone. The later Metaphysics of Morals describes obligations and virtues in detail; the Groundwork looks for the principle beneath all of morality, and specifically beneath all obligations.',
+          'Two distinctions about knowledge. Analytic versus synthetic is about what makes something true: analytic truths are part of the concept itself, synthetic ones are not. A priori versus a posteriori is about how we know: a priori independently of experience, through reason; a posteriori through experience. "A bachelor is an unmarried person" is analytic and a priori; "the sky is blue" is synthetic and a posteriori; causality, and the principles of morality, are synthetic a priori. Moral knowledge must be a priori, and since it is not obvious, it is synthetic.',
+          'What is there to go on? If morality exists, its principles are normative, universally binding, unconditionally good and overriding. These features are part of the very idea of morality, and Kant reasons from this form to the content of the moral law.',
+        ],
+      },
+      {
+        heading: 'Lecture: the good will',
+        paragraphs: [
+          'Kant starts from the claim that only a good will is unconditionally good. The will is our ability to reason about what we do (practical reason), including the capacity to act on principles. Everything in nature is governed by laws, but humans can act on laws of their own making.',
+          'More precisely, the will can act on maxims. A maxim is a principle of action: an act plus a reason, such as "I will read all the papers, to get good at philosophy." Reason does not fully determine the human will, which is also exposed to drives. A will determined by such drives is heteronomous; a person who legislates for themselves is autonomous.',
+          'Why is only the good will unconditionally good? Talents and gifts are good or bad depending on the will that uses them; happiness is only good when the will is good; and results can be beyond our control. A good will acts according to the right reasons.',
+          'A good will acts from duty, not merely in conformity with duty: not for self-love, and not for love of others or the enjoyment of helping. Kant tells three stories of a shopkeeper who gives correct change, and only acting from duty has moral worth. What matters is why we do something, not only the result: the reason must be that it is our duty.',
+        ],
+      },
+      {
+        heading: 'Lecture: the Formula of Universal Law',
+        paragraphs: [
+          'Duties are imperatives: they tell you what you must do. Hypothetical imperatives depend on a goal: imperatives of skill (to pull a molar cleanly, first wrench it from side to side) and of prudence (to be happy, live life to the full). A moral imperative must be unconditional, so it is categorical: unconditional and universally binding. It tells us to act only on principles that could be universal, and it serves as a test for all maxims. Kant gives four formulations; the lecture covered two.',
+          'The Formula of Universal Law (FUL): act only on a maxim that you can at the same time will to become a universal law (4:421). If you cannot do this without contradicting yourself, the action is against duty; if you can, it is permissible.',
+          'Example 1: borrowing money with a false promise to repay. Maxim: because I need money, I will falsely promise to repay. Universalised, nobody would believe such promises, so you could not get a loan in that world: a contradiction in conception. This is not an argument about consequences.',
+          'Example 2: never helping anyone in need. Maxim: I do not help others, because everyone should look after themselves. A world like that can be conceived, but you cannot will it, because at some point you will want help yourself: a contradiction in the will. The FUL captures making yourself the exception. Willing presupposes things about what we want: our independence is limited, we pursue happiness, and we will everything implied in the maxim.',
+          'The test as a procedure: (1) formulate a maxim that states your reason for acting; (2) imagine it as a universal law of nature that all rational agents follow; (3) ask whether you can rationally think and will it as a universal law. A contradiction in conception gives a perfect duty not to act on the maxim; a contradiction in the will gives an imperfect duty not to act on it. A maxim that passes is universalisable, and the action is permissible.',
+        ],
+      },
+      {
+        heading: 'Lecture: the Formula of Humanity',
+        paragraphs: [
+          'The Formula of Humanity (FoH): act so that you treat humanity, in your own person and in every other, always at the same time as an end and never merely as a means (4:429).',
+          'Using someone as a means is permissible when you both pursue your own, possibly different, ends at the same time, such as using your professor to improve your skills. Using someone as a mere means is not: treating a person as a thing or a tool, which on O\'Neill\'s reading means they could not consent. Standard ways are deception (false promising), coercion (rape) and offers you cannot refuse. There is a perfect duty to refrain from these.',
+          'Beyond preserving humanity, the FoH asks us to further it: to make other people\'s ends our own and to support their capacity for autonomous action. That is an imperfect duty, and O\'Neill draws its consequences for dealing with famines.',
+          'Policy implications the lecture drew: human rights, opposition to paternalism, support for empowerment and the importance of consent.',
+        ],
+      },
+      {
+        heading: 'Lecture: objections and the outline of section II',
+        paragraphs: [
+          'Objections to the Formula of Universal Law. It picks out selfishness and making yourself the exception, but Korsgaard argues it deals less well with genuine evil: there it is either too rigid or gives the wrong result. Hegel objected that the principle is empty: it is indeterminate, because it does not say at what level of generality a maxim should be stated.',
+          'Section II of the Groundwork aims to establish the supreme principle of morality, assuming that morality is possible, in three steps. (1) Defending the method, through reason and not experience: moral worth cannot be seen; it can exist in reason even if there is no actual example; it has unconditional value; examples do not work without a standard; and reason can be a pure motive. (2) Establishing the principle, from form to content: the will, imperatives and the derivation of the categorical imperative. (3) Explaining it with examples: perfect duties come from a contradiction in conception, imperfect duties from a contradiction in the will.',
+        ],
+      },
       {
         heading: 'Reading: why morality must come from reason (Kant)',
         paragraphs: [
@@ -94,6 +142,13 @@ export const w3: WeekContent = {
       },
     ],
     keyTerms: [
+      { term: 'Analytic vs synthetic', definition: 'Analytic: true because it is part of the concept ("a bachelor is unmarried"). Synthetic: true for reasons outside the concept.' },
+      { term: 'A priori vs a posteriori', definition: 'Known independently of experience, through reason, versus known through experience.' },
+      { term: 'Good will', definition: 'The only thing good without condition: a will that acts on the right reasons, from duty.' },
+      { term: 'Autonomy vs heteronomy', definition: 'A will that gives itself the law, versus a will determined by drives or other outside influences.' },
+      { term: 'From duty vs in conformity with duty', definition: 'Doing the right thing because it is your duty (moral worth), versus doing it for another reason, such as self-interest or the joy of helping.' },
+      { term: 'Contradiction in conception vs in the will', definition: 'A maxim that cannot even be thought as a universal law (perfect duty), versus one that can be thought but not willed (imperfect duty).' },
+      { term: 'Formula of Humanity', definition: 'Treat humanity, in yourself and others, always also as an end and never merely as a means.' },
       { term: 'A priori', definition: 'Known independently of experience, from reason alone.' },
       { term: 'Will', definition: 'The capacity to act according to the representation of laws, i.e. on principles: practical reason.' },
       { term: 'Imperative', definition: 'The formula of a command of reason, expressed by an "ought", addressed to a will not automatically guided by reason.' },
@@ -122,6 +177,148 @@ export const w3: WeekContent = {
     title: 'Kantian ethics',
     description: 'Week 3 · Reason, imperatives and respect for persons',
     lessons: [
+      {
+        id: 'w3-b5',
+        title: 'Lecture: Kant\'s project and the good will',
+        topicId: 'w3-kantian-ethics',
+        exercises: [
+          {
+            id: 'w3b5-01',
+            type: 'choice',
+            prompt: 'What is the driving question of the Groundwork?',
+            options: ['What is the supreme principle of morality?', 'How can we maximise total happiness?', 'Which virtues make a person good?', 'Which laws should a just state pass?'],
+            answer: 0,
+          },
+          {
+            id: 'w3b5-02',
+            type: 'match',
+            prompt: 'Match the statement to its kind of knowledge',
+            pairs: [
+              ['A bachelor is an unmarried person', 'Analytic and a priori'],
+              ['The sky is blue', 'Synthetic and a posteriori'],
+              ['The principles of morality', 'Synthetic and a priori'],
+            ],
+          },
+          {
+            id: 'w3b5-03',
+            type: 'multi',
+            prompt: 'Which features do the principles of morality have, if morality exists?',
+            options: ['Normative', 'Universally binding', 'Unconditionally good', 'Overriding', 'Learned from experience', 'Based on feelings'],
+            answers: [0, 1, 2, 3],
+          },
+          {
+            id: 'w3b5-04',
+            type: 'fill',
+            text: 'A principle of action that combines an act with a reason is called a ___.',
+            options: ['maxim', 'duty', 'law', 'motive'],
+            answer: 'maxim',
+          },
+          {
+            id: 'w3b5-05',
+            type: 'choice',
+            prompt: 'A person whose will is determined by drives rather than by laws they give themselves is...',
+            options: ['Heteronomous', 'Autonomous', 'Acting from duty', 'Holy'],
+            answer: 0,
+          },
+          {
+            id: 'w3b5-06',
+            type: 'truefalse',
+            statement: 'For Kant, happiness is good without any condition.',
+            answer: false,
+            explanation: 'Only a good will is unconditionally good. Happiness is only good when the will is good, and talents depend on the will that uses them.',
+          },
+          {
+            id: 'w3b5-07',
+            type: 'choice',
+            prompt: 'A shopkeeper gives correct change because he enjoys making customers happy. On Kant\'s view, his act...',
+            options: ['Conforms to duty but has no moral worth', 'Has moral worth, since it helps others', 'Is against duty, since it is selfish', 'Is a perfect duty done from love'],
+            answer: 0,
+            explanation: 'Only acting from duty has moral worth. Acting for love of others or for enjoyment only conforms to duty.',
+          },
+          {
+            id: 'w3b5-08',
+            type: 'choice',
+            prompt: 'Why can the results of an action not be what makes a will good, on Kant\'s view?',
+            options: ['Results can be beyond our control', 'Results never affect anyone else', 'Results are always known in advance', 'Results only matter in law'],
+            answer: 0,
+          },
+        ],
+      },
+      {
+        id: 'w3-b6',
+        title: 'Lecture: the two formulas',
+        topicId: 'w3-kantian-ethics',
+        exercises: [
+          {
+            id: 'w3b6-01',
+            type: 'match',
+            prompt: 'Match the imperative to its kind',
+            pairs: [
+              ['To pull a molar cleanly, wrench it from side to side', 'Imperative of skill'],
+              ['To be happy, live life to the full', 'Imperative of prudence'],
+              ['Act only on a maxim you can will as universal law', 'Categorical imperative'],
+            ],
+          },
+          {
+            id: 'w3b6-02',
+            type: 'choice',
+            prompt: 'Universalising the maxim of the false promise leads to what?',
+            options: ['A contradiction in conception', 'A contradiction in the will', 'Bad consequences for lenders', 'No contradiction at all'],
+            answer: 0,
+            explanation: 'If everyone made false promises, nobody would believe a promise, so the maxim cannot even be thought as a universal law. The point is not about consequences.',
+          },
+          {
+            id: 'w3b6-03',
+            type: 'choice',
+            prompt: 'The maxim "I never help others, since everyone should look after themselves" fails the test because...',
+            options: ['You cannot will it, as you will want help yourself', 'A world without help cannot even be imagined', 'It would lower total happiness', 'Nobody would ever believe it'],
+            answer: 0,
+            explanation: 'It can be conceived as a universal law, but not willed: a contradiction in the will, so there is an imperfect duty not to act on it.',
+          },
+          {
+            id: 'w3b6-04',
+            type: 'match',
+            prompt: 'Match the result of the test to the duty',
+            pairs: [
+              ['Contradiction in conception', 'Perfect duty to refrain'],
+              ['Contradiction in the will', 'Imperfect duty to refrain'],
+              ['No contradiction', 'Action is permissible'],
+            ],
+          },
+          {
+            id: 'w3b6-05',
+            type: 'order',
+            prompt: 'Put the steps of testing a maxim in order',
+            items: [
+              'Formulate a maxim that states your reason for acting',
+              'Imagine it as a universal law that all rational agents follow',
+              'Ask whether you can think and will it as a universal law',
+            ],
+          },
+          {
+            id: 'w3b6-06',
+            type: 'choice',
+            prompt: 'You ask your professor for feedback to improve your skills. On the Formula of Humanity, this is...',
+            options: ['Permissible: using as a means, not a mere means', 'Wrong: using a person as a mere means', 'Wrong unless you pay for the feedback', 'Irrelevant, since no duty is involved'],
+            answer: 0,
+            explanation: 'You both pursue your own ends at the same time, and the professor can consent.',
+          },
+          {
+            id: 'w3b6-07',
+            type: 'multi',
+            prompt: 'Which are standard ways of using someone as a mere means?',
+            options: ['Deception', 'Coercion', 'Offers one cannot refuse', 'Paying for a service', 'Asking for advice', 'Competing fairly for a job'],
+            answers: [0, 1, 2],
+          },
+          {
+            id: 'w3b6-08',
+            type: 'multi',
+            prompt: 'Which policy implications did the lecture draw from the Formula of Humanity?',
+            options: ['Human rights', 'Opposition to paternalism', 'Empowerment', 'The importance of consent', 'Maximising total welfare', 'Strict equality of income'],
+            answers: [0, 1, 2, 3],
+          },
+        ],
+      },
       {
         id: 'w3-b1',
         title: 'Reading: reason and imperatives',
@@ -458,6 +655,70 @@ export const w3: WeekContent = {
     title: 'Kantian ethics: analysis',
     description: 'Week 3 · Testing maxims, comparing theories',
     lessons: [
+      {
+        id: 'w3-a4',
+        title: 'Lecture: applying and criticising Kant',
+        topicId: 'w3-kantian-ethics',
+        exercises: [
+          {
+            id: 'w3a4-01',
+            type: 'choice',
+            prompt: 'Why does Kant say moral knowledge must be synthetic a priori?',
+            options: ['It is known through reason, yet not obvious from the concepts', 'It is learned from experience, like the colour of the sky', 'It is true by definition, like "a bachelor is unmarried"', 'It follows from the consequences of our actions'],
+            answer: 0,
+          },
+          {
+            id: 'w3a4-02',
+            type: 'choice',
+            prompt: 'Three shopkeepers give correct change: one for his reputation, one out of love for customers, one because it is his duty. Who acts with moral worth, on Kant\'s view?',
+            options: ['Only the third', 'Only the second', 'The second and the third', 'All three'],
+            answer: 0,
+            explanation: 'All three act in conformity with duty, but only acting from duty has moral worth.',
+          },
+          {
+            id: 'w3a4-03',
+            type: 'choice',
+            prompt: 'Which objection says the Formula of Universal Law is empty?',
+            options: ['It does not fix how general a maxim should be', 'It only looks at the consequences of acts', 'It is too demanding for ordinary people', 'It cannot explain why lying is wrong'],
+            answer: 0,
+            explanation: 'Hegel\'s objection: depending on how you describe the maxim, almost anything can pass or fail, so the test is indeterminate.',
+          },
+          {
+            id: 'w3a4-04',
+            type: 'choice',
+            prompt: 'What does Korsgaard\'s objection say the Formula of Universal Law handles badly?',
+            options: ['Genuine evil, where it is too rigid or wrong', 'Selfishness and making yourself the exception', 'Promises made to friends', 'Duties to ourselves'],
+            answer: 0,
+            explanation: 'The FUL is good at picking out exception-making; with genuine evil it is either too rigid or gives the wrong result.',
+          },
+          {
+            id: 'w3a4-05',
+            type: 'choice',
+            prompt: 'A government nudges people into a savings plan without telling them. Which implication of the Formula of Humanity does this most clearly test?',
+            options: [
+              'Opposition to paternalism and the need for consent',
+              'The duty to maximise the total welfare of citizens',
+              'The imperfect duty to develop one\'s own talents',
+              'The rule that results never matter morally at all',
+            ],
+            answer: 0,
+          },
+          {
+            id: 'w3a4-06',
+            type: 'open',
+            prompt: 'Test the maxim "When I need money, I will borrow it with a promise to repay that I know I will not keep" with the Formula of Universal Law and with the Formula of Humanity. Do they give the same verdict?',
+            keyPoints: [
+              'FUL: universalised, promises would no longer be believed, so no loans could be had',
+              'This is a contradiction in conception, so a perfect duty not to act on the maxim',
+              'The argument is not about bad consequences',
+              'FoH: deceiving the lender uses them as a mere means, since they cannot consent',
+              'Both formulas give the same verdict: the false promise is forbidden',
+            ],
+            modelAnswer:
+              'Under the FUL, imagine everyone in need making false promises. Promises would no longer be believed, so nobody could borrow on a promise: the maxim cannot even be conceived as a universal law. That is a contradiction in conception, giving a perfect duty not to make false promises; the point is the self-defeating maxim, not bad outcomes. Under the FoH, deceiving the lender treats them merely as a means: they could not consent to a deal whose real terms are hidden from them. Deception is a standard case of using someone as a mere means. Both formulas therefore forbid the false promise.',
+          },
+        ],
+      },
       {
         id: 'w3-a1',
         title: 'Reading: testing maxims',

@@ -3,7 +3,8 @@ import type { WeekContent } from '../../types';
 // Week 2 - Utilitarianism
 // Sources: lecture "Classical Utilitarianism" (19 Nov 2026; given in week 1 as the preview of
 // week 2), readings Mill, Utilitarianism ch. 2 "What Utilitarianism Is" (excerpt) and
-// Goodin (1995) "Government house utilitarianism"; the week 2 reading questions.
+// Goodin (1995) "Government house utilitarianism"; the week 2 reading questions; seminar A
+// (Mill) and seminar B (Goodin, the right to protest, essay instructions) slides.
 
 export const w2: WeekContent = {
   topic: {
@@ -122,6 +123,18 @@ export const w2: WeekContent = {
           'Two replies to critics. Should we then leave as much as possible to markets? Markets use information better, but externalities, public goods and scale effects still require central coordination. Could officials secretly break rules when that pays? Keeping secret a practice of keeping secrets is hard, and discovery would badly damage expectations, so there is a strong presumption against it.',
         ],
       },
+      {
+        heading: 'Seminar: Mill and Goodin in discussion',
+        paragraphs: [
+          'Seminar A read Mill closely. On qualitative hedonism it asked why critics called utilitarianism a "doctrine of swine", how Mill answers, how one can tell higher from lower pleasures and which he counts as which, and whether Mill needs qualitative hedonism to answer the swine objection. A policy test: do views based on quantitative and qualitative hedonism judge a sugar tax differently? A possible line of argument (not on the slides): a qualitative hedonist may count the pleasure of sweet food, a bodily pleasure, for less against the health that makes higher pleasures possible.',
+          'Nozick\'s experience machine gives you any experiences you want, and once plugged in you do not know they are not real. Would you plug in, and what does that mean for hedonism as a theory of value? The usual reading (not on the slides): if you would refuse, something besides pleasant experience matters to you, which challenges hedonism.',
+          'On demandingness the seminar compared Mill\'s reply (par. 19) with Singer\'s. Mill separates the rule of action from the motive: duty need not be our only motive, and most good actions benefit particular people, so only a rare public benefactor has to think about society as a whole. Singer instead accepts that morality asks a great deal of us.',
+          'Seminar B turned to Goodin. Section I explains why government house utilitarianism (GHU) must be based on general rules rather than acts; section II argues that strong objections to utilitarianism at the individual level lose their force against GHU. A discussion question: is GHU\'s reason for making policies general, rather than targeted at particular citizens, the right one (pp. 64-65)? A study tip: write down the section headings with a short summary of each for an argumentative summary.',
+          'Case: the right to protest. Under the European Convention on Human Rights, the right of peaceful assembly means an effective opportunity to protest politically and the safeguarding of protesters; a protest may be banned only in extreme circumstances, and a risk of unrest is not enough. Critics say act utilitarianism takes the wrong position on rights, because a right would give way whenever breaking it produced more utility. Goodin replies that at the policy level the problem hardly arises: rules that maximise utility in the long run largely match what rights demand, and policies are public, so people adjust their expectations. The seminar asked whether the right to protest would be sufficiently protected under GHU.',
+          'Essay instructions: the assignment combines ethical theory with a policy issue, and the task is to evaluate whether the theory has a normatively plausible perspective on it. For an example question such as "to what extent can animal rights be justified from a utilitarian perspective, and is that perspective plausible?", the sub-questions are: what are animal rights; what are the general principles of utilitarianism; to what extent can animal rights be justified from that perspective; and is that perspective normatively plausible? "To what extent" is not a yes-or-no question, utilitarianism is not one single view, and a question this general must be narrowed down.',
+          'Research steps practised in class: (1) define the key term; (2) narrow the main question to a specific policy area; (3) formulate sub-questions; (4) establish which aspects of the theory are relevant; (5) analyse the policy issue from the theory\'s perspective; (6) formulate an argument that answers the question.',
+        ],
+      },
     ],
     keyTerms: [
       { term: 'Greatest happiness principle', definition: 'Actions are right as they tend to promote happiness and wrong as they tend to produce its reverse.' },
@@ -148,6 +161,8 @@ export const w2: WeekContent = {
       { term: 'Argument from desirability', definition: 'General rules are better: they make life predictable and can be internalised, cutting enforcement costs.' },
       { term: 'Agent-relative duty', definition: 'A duty whose content depends on who the agent is, such as a parent\'s duty to their own child.' },
       { term: 'First- vs second-order duty', definition: 'A duty to do something yourself versus a duty to see to it that it is done.' },
+      { term: 'Experience machine', definition: 'Nozick\'s thought experiment: a machine gives you any experiences you want, without your knowing they are not real. Refusing to plug in suggests more than pleasure matters.' },
+      { term: 'Right of peaceful assembly', definition: 'ECHR right: an effective opportunity to protest politically, protection for protesters, and a ban only in extreme circumstances.' },
     ],
     readings: [
       'Mill, J.S. (1861). Utilitarianism, ch. 2: What Utilitarianism Is (excerpt).',
@@ -709,6 +724,76 @@ export const w2: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w2-b7',
+        title: 'Seminar: pleasures, rights and the essay',
+        topicId: 'w2-utilitarianism',
+        exercises: [
+          {
+            id: 'w2b7-01',
+            type: 'choice',
+            prompt: 'What does Nozick\'s experience machine offer?',
+            options: ['Any experiences you want, without knowing they are unreal', 'Real achievements, but without any pleasure at all', 'A guarantee that all your preferences come true', 'A way to measure pleasure in exact units'],
+            answer: 0,
+          },
+          {
+            id: 'w2b7-02',
+            type: 'choice',
+            prompt: 'If you would refuse to plug into the experience machine, what does that suggest for hedonism as a theory of value?',
+            options: ['Something besides pleasant experience matters', 'Pleasure matters more than anything else', 'Lower pleasures are worth more than higher ones', 'Utilitarianism asks too much of individuals'],
+            answer: 0,
+            explanation: 'The usual reading (not on the slides): if pleasant experiences were all that mattered, plugging in would be best.',
+          },
+          {
+            id: 'w2b7-03',
+            type: 'choice',
+            prompt: 'Under the European Convention on Human Rights, when may a peaceful protest be banned?',
+            options: ['Only in extreme circumstances', 'Whenever there is a risk of unrest', 'Whenever a majority objects to it', 'Whenever it lowers total utility'],
+            answer: 0,
+          },
+          {
+            id: 'w2b7-04',
+            type: 'multi',
+            prompt: 'What does the right of peaceful assembly include, according to the seminar?',
+            options: ['An effective opportunity to protest politically', 'Safeguarding protesters', 'A ban only in extreme circumstances', 'A ban whenever unrest is possible', 'Protest only with government approval'],
+            answers: [0, 1, 2],
+          },
+          {
+            id: 'w2b7-05',
+            type: 'choice',
+            prompt: 'Why do critics say act utilitarianism takes the wrong position on rights?',
+            options: ['A right gives way whenever breaking it adds utility', 'It gives rights more weight than any other value', 'It protects only the rights written into law', 'It ignores the happiness of the right-holder'],
+            answer: 0,
+          },
+          {
+            id: 'w2b7-06',
+            type: 'truefalse',
+            statement: 'An essay question starting with "to what extent" calls for a simple yes or no.',
+            answer: false,
+            explanation: 'It asks for a graded answer: how far, and on which interpretation, the theory supports the position.',
+          },
+          {
+            id: 'w2b7-07',
+            type: 'order',
+            prompt: 'Put the research steps for an essay question in order',
+            items: [
+              'Define the key term, such as animal rights',
+              'Narrow the question to a specific policy area',
+              'Formulate sub-questions',
+              'Establish which aspects of the theory are relevant',
+              'Analyse the policy issue from the theory\'s perspective',
+              'Formulate an argument that answers the question',
+            ],
+          },
+          {
+            id: 'w2b7-08',
+            type: 'choice',
+            prompt: 'What is the task in the course essay?',
+            options: ['Evaluate whether a theory gives a plausible view of a policy', 'Describe a policy issue without taking any position', 'Summarise one week\'s readings in your own words', 'Compare two policies only by their costs and benefits'],
+            answer: 0,
+          },
+        ],
+      },
     ],
   },
 
@@ -907,6 +992,64 @@ export const w2: WeekContent = {
               'Individuals have unlimited resources to give',
             ],
             answer: 0,
+          },
+        ],
+      },
+      {
+        id: 'w2-a4',
+        title: 'Seminar: utilitarianism and policy',
+        topicId: 'w2-utilitarianism',
+        exercises: [
+          {
+            id: 'w2a4-01',
+            type: 'choice',
+            prompt: 'How might quantitative and qualitative hedonism judge a sugar tax differently?',
+            options: ['Qualitative hedonism may count sweet pleasures for less', 'Quantitative hedonism cannot count health effects', 'Only qualitative hedonism counts the pain of illness', 'They cannot differ, since both maximise pleasure'],
+            answer: 0,
+            explanation: 'A possible line of argument (not on the slides): the pleasure of sugary food is a bodily, lower pleasure, so a qualitative hedonist weighs it less against health; a quantitative hedonist only compares amounts.',
+          },
+          {
+            id: 'w2a4-02',
+            type: 'choice',
+            prompt: 'How does Mill\'s reply to the demandingness objection differ from Singer\'s?',
+            options: ['Mill separates the rule from the motive; Singer accepts high demands', 'Mill accepts high demands; Singer separates rule and motive', 'Both deny that morality asks anything of individuals', 'Both say only governments have moral duties'],
+            answer: 0,
+            explanation: 'Mill: duty need not be our only motive, and most good acts benefit particular people. Singer: we really ought to give far more than we do.',
+          },
+          {
+            id: 'w2a4-03',
+            type: 'choice',
+            prompt: 'Why does Goodin think the charge that utilitarianism asks too much loses force against government house utilitarianism?',
+            options: ['Officials can coordinate so everyone carries a small share', 'Governments are not bound by any moral demands at all', 'Officials only count the happiness of their own citizens', 'Rules make every sacrifice voluntary for each person'],
+            answer: 0,
+          },
+          {
+            id: 'w2a4-04',
+            type: 'open',
+            prompt: 'Would the right to protest be sufficiently protected under government house utilitarianism? Use what the right includes and Goodin\'s reply to the rights objection.',
+            keyPoints: [
+              'The right includes an effective opportunity to protest, protection of protesters, and a ban only in extreme cases',
+              'Against act utilitarianism: a right gives way whenever breaking it adds utility',
+              'Goodin: at the policy level, rules that maximise long-run utility largely match what rights demand',
+              'Policies are public, so people form expectations around a reliable right to protest',
+              'A judgement on whether utility-based protection is firm enough, for example when unrest threatens',
+            ],
+            modelAnswer:
+              'The ECHR right of peaceful assembly gives an effective opportunity to protest politically, protects protesters and allows a ban only in extreme circumstances; a risk of unrest is not enough. Act utilitarianism seems to protect this poorly, since a protest would be banned whenever banning it produced more utility. Goodin argues that government house utilitarianism works with general, public rules: a rule that reliably protects protest lets people plan and voice dissent, and banning protests whenever it seemed useful would undermine those expectations, so long-run utility supports a firm right. Whether that is enough is debatable: the protection still rests on its usefulness, so in a case where unrest is likely and banning seems to pay, a utilitarian official may be tempted to make an exception, whereas the ECHR rules that out.',
+          },
+          {
+            id: 'w2a4-05',
+            type: 'open',
+            prompt: 'Break the essay question "To what extent can animal rights be justified from a utilitarian perspective?" into steps, as practised in the seminar.',
+            keyPoints: [
+              'Define what animal rights are',
+              'Narrow the question to a specific policy area',
+              'Sub-questions: animal rights, utilitarian principles, how far they justify the rights, plausibility',
+              'Establish which aspects of utilitarianism are relevant, as it is not one view',
+              '"To what extent" needs a graded answer, ending in an argument',
+            ],
+            modelAnswer:
+              'First define animal rights and narrow the question to one policy area, since the question is very general. Then split it into sub-questions: what animal rights are; what the general principles of utilitarianism are; to what extent animal rights can be justified from that perspective; and whether that perspective is normatively plausible. Establish which aspects of utilitarianism matter for this issue, remembering that utilitarianism is not one single view, analyse the policy issue from that perspective and end with an argument. Because the question asks "to what extent", the answer should be graded rather than a simple yes or no.',
           },
         ],
       },

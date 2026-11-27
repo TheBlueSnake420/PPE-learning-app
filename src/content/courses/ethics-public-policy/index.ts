@@ -10,7 +10,8 @@ import { w7 } from './w7';
 // Block 2. Every week is built from the assigned readings and reading questions. Lecture and
 // seminar slides are added as they arrive: each lecture previews the next week, so the lecture
 // given in week N goes into week N + 1 (the introduction lecture is in week 1). So far: the
-// introduction lecture and seminar A slides (w1) and the utilitarianism lecture (w2).
+// introduction lecture and seminar A slides (w1), the utilitarianism lecture and seminars A and B
+// (w2), and the Kantian ethics lecture (w3).
 export const ethicsPublicPolicy = courseFromWeeks(
   {
     id: 'ethics-public-policy',

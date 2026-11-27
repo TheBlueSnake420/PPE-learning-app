@@ -1,7 +1,9 @@
 import type { WeekContent } from '../../types';
 
 // Teaching week 2 - Strategic interactions, social dilemmas, and the rules of the game
-// Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Units 4 and 5. No lecture slides yet.
+// Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Units 4 and 5, and the lecture slides
+// "Week 2" (Units 4-5). The lecture's Angela and Bruno figures use the older, smaller-scale numbers
+// (up to 12 bushels); the textbook sections use the book's numbers.
 // Calculus extensions are left out. Pay-off numbers are taken from the book's running examples.
 
 export const w3: WeekContent = {
@@ -20,6 +22,8 @@ export const w3: WeekContent = {
       'Institutions are the rules of the game. Structural power is the value of one\'s next best alternative; bargaining power decides how the surplus between the two reservation options is shared.',
       'In the Angela and Bruno model, a better reservation option raises Angela\'s share; a take-it-or-leave-it offer gives Bruno the whole surplus; legislation plus bargaining can be both fairer and Pareto efficient.',
       'Pareto-efficient allocations have MRS = MRT and no waste. Fairness can be judged by outcomes (substantive) or by process (procedural). The Gini coefficient measures inequality from 0 to 1.',
+      'Lecture: in a sequential game a strategy is a complete plan. Subgame perfection (backward induction) rules out Nash equilibria that rest on threats that are not credible: in the ultimatum game the only subgame perfect equilibrium is (propose 80-20; accept all).',
+      'Lecture: bad outcomes in social dilemmas arise because players care only about their own pay-offs, nobody makes them pay for the consequences, and they cannot commit in advance. Remedies: social preferences, repeated play with norms and peer punishment, and institutions such as binding contracts.',
     ],
     sections: [
       {
@@ -85,6 +89,32 @@ export const w3: WeekContent = {
         ],
       },
       {
+        heading: 'Lecture: games and solution concepts',
+        paragraphs: [
+          'The lecture opened with a game: everyone guesses a number from 0 to 100, and whoever comes closest to two-thirds of the average guess wins. There is no dominant strategy equilibrium, and the only Nash equilibrium is that everyone guesses 0 (or 1 if only whole numbers count). In class it is rarely played: it pays to think ahead (do not guess 50), not to assume that only you think ahead (do not guess 33, two-thirds of 50) and not to assume that everyone is fully rational (do not guess 0). Nash equilibria are not always played in reality, which is lucky in social dilemmas.',
+          'A game has four elements: the players, their feasible strategies, the information each has when choosing, and the pay-offs for every combination of actions. Solution concepts predict what strategic players will do: the dominant strategy equilibrium, the Nash equilibrium and, for sequential games, subgame perfection. Equilibria in mixed strategies and further concepts are not exam material.',
+          'A dominant strategy equilibrium needs every player to have a dominant strategy, and such a strategy does not always exist. In the lecture\'s second crop game (pay-offs Anil, Bala): both rice (0, 1); Anil rice, Bala cassava (2, 2); Anil cassava, Bala rice (4, 4); both cassava (1, 0). Neither player has a dominant strategy, but there are two Nash equilibria: (Rice, Cassava) and (Cassava, Rice).',
+          'In a Nash equilibrium each strategy is a best response to the others, so no player gains by deviating alone. Every dominant strategy equilibrium is a Nash equilibrium, but not the other way round. A game can have several Nash equilibria, or none in pure strategies: if player 1 wins (1, −1) when the two choices match and player 2 wins (−1, 1) when they differ, there is only an equilibrium in mixed strategies. Write a Nash equilibrium as the strategies played, such as (s1, t1), not as the resulting pay-offs, such as (4, 10).',
+        ],
+      },
+      {
+        heading: 'Lecture: sequential games and subgame perfection',
+        paragraphs: [
+          'In the ultimatum game the Responder moves after the Proposer, so it is a sequential game. It is solved by subgame perfection, also called backward induction: first work out what the last mover will do, then what the earlier mover should do given that. Real offers may be driven by altruism, fairness (a 50-50 split), inequality aversion, social norms or reciprocity.',
+          'In a sequential game a strategy is a complete plan: for the Responder, what to do after every possible proposal. With two possible splits, 50-50 and 80-20, the Responder has four strategies: accept all; accept 50 but reject 20; reject 50 but accept 20; reject all. Accepting always beats getting nothing, so the only subgame perfect strategy is to accept all, and the only subgame perfect Nash equilibrium is (propose 80-20; accept all).',
+          'Other Nash equilibria exist, such as (propose 50-50; accept 50 but reject 20). They rest on threats that are not credible: once 80-20 has been offered, rejecting it would leave the Responder with nothing instead of 20.',
+        ],
+      },
+      {
+        heading: 'Lecture: resolving social dilemmas',
+        paragraphs: [
+          'A prisoners\' dilemma has a dominant strategy equilibrium with lower individual and total pay-offs than possible, so the socially best outcome is not reached: in the pesticide example both farmers use the more harmful pest control. A public goods game, such as farmers deciding whether to contribute to an irrigation project, is a prisoners\' dilemma with more than two players: contributing costs the contributor, everyone benefits, and free-riding is a dominant strategy.',
+          'With more than one Nash equilibrium, society can get stuck in a worse one, because nobody gains by deviating alone. Communication helps, but it is only enough in pure coordination games; otherwise binding agreements may be needed. The lecture\'s examples (pay-offs Frenchman, Englishman). A dinner buffet: both early (−2, −1); Frenchman early, Englishman late (0, 0); Frenchman late, Englishman early (1, 1); both late (−1, −2). Walking in a hall: both left (1, 3); different sides (−1, −1); both right (2, 1).',
+          'Why did game theory predict bad outcomes? (1) Players care only about their own pay-offs, which social preferences such as altruism can change. (2) Nobody can make players pay for the consequences of their actions, which repeated games, social norms and peer punishment can change. (3) Players cannot coordinate or commit in advance, which institutions and policies such as binding contracts can change.',
+          'Postscript on equilibrium effects. Compare a prisoners\' dilemma with pay-offs (C, C) (9, 9), (C, D) (3, 11), (D, C) (11, 3), (D, D) (5, 5) and a harmony game with (8, 8), (2, 7), (7, 2), (1, 1). Every outcome pays more in the dilemma, but its equilibrium gives 5 each, against 8 in the harmony game, where cooperating is dominant. Research by Dal Bó and others links underappreciating such equilibrium effects to a demand for bad policy; the lecture\'s example was building more roads instead of a congestion tax.',
+        ],
+      },
+      {
         heading: 'Institutions and power',
         paragraphs: [
           'Institutions are the laws and informal rules that regulate social interactions: the rules of the game. They provide constraints and incentives, and determine how the game is played, the size of the total pay-off and how it is divided. The 18th-century pirate ship Royal Rover had a written constitution with an elected captain, compensation for injuries and equal shares.',
@@ -107,6 +137,24 @@ export const w3: WeekContent = {
           'Case 2, a take-it-or-leave-it contract: the law protects Angela from coercion and enforces Bruno\'s property and contracts; she can work elsewhere, so her reservation curve is higher. Bruno still chooses 8 hours but pays 23 bushels and keeps 23. The joint surplus (the sum of rents, the vertical distance between the frontier and her reservation curve) is 23 bushels; with all the bargaining power, Bruno takes all of it. A tenancy contract with a land rent of 23 bushels gives exactly the same outcome. Again Pareto efficient; the Pareto criterion cannot rank Cases 1 and 2.',
           'Case 3, bargaining in a democracy: as voters, workers win a law of at most 4.5 working hours and at least 23 bushels. Bruno offers that minimum (contract N): output falls to 35 bushels, Angela gets 23 with more free time (+7 bushels in utility), Bruno 12. N is not Pareto efficient, since MRS < MRT. If longer hours are allowed by agreement, they can negotiate back to 8 hours, where the surplus is 16 bushels instead of 12; splitting the gain, Angela gets 32 bushels and Bruno 14, both better off than at N.',
           'Pareto-efficient allocations need MRS = MRT and no wasted grain. Here they all have 16 hours of free time: the Pareto efficiency curve is a vertical line. Lessons: whoever can dictate terms captures the whole surplus, which is efficient but unlikely to seem fair; political power can bring fairer but inefficient outcomes; institutions that let people deliberate and bargain can achieve both. Angela\'s share ranges from 33% under forced labour to 70% with legislation and bargaining.',
+        ],
+      },
+      {
+        heading: 'Lecture: evaluating outcomes',
+        paragraphs: [
+          'The lecture named two criteria for evaluating allocations: Pareto efficiency (objective) and fairness (subjective). In the pesticide game (I, I) Pareto-dominates (T, T), and (I, I), (I, T) and (T, I) are all Pareto efficient. Two caveats: Pareto efficiency is unrelated to fairness, so unfair allocations can be efficient, and there is often more than one efficient allocation, between which the criterion cannot choose.',
+          'An allocation can be called unfair because of inequality in the final outcome, such as wealth or well-being (a substantive judgement), or because of how it came about, such as force instead of fair play (a procedural judgement). Rawls\'s veil of ignorance gives an impartial perspective for such judgements.',
+        ],
+      },
+      {
+        heading: 'Lecture: Angela and Bruno in the lecture',
+        paragraphs: [
+          'The lecture\'s figures use a smaller scale than the textbook unit: grain up to 12 bushels a day and Angela\'s free time up to 24 hours. Farming alone, Angela chooses where MRS = MRT, at 16 hours of free time and 9 bushels. When Bruno arrives, three institutions are compared: (1) coercion; (2) the rule of law (property rights) plus bargaining; (3) the rule of law with labour standards, plus bargaining. Under all three the allocation must lie in the combined feasible set, which shows every possible split of production between the two.',
+          'Feasible allocations lie both below the feasible frontier (what is technically possible) and above Angela\'s biological survival constraint (what she needs to survive). Under coercion Bruno can impose any allocation, and his economic rent is greatest where the slope of the survival constraint (MRS) equals the slope of the frontier (MRT). In the lecture\'s figure that is at 13 hours of free time: output is about 10 bushels, of which Angela gets about 4 and Bruno about 6.',
+          'Without coercion Angela must agree to the deal, so a take-it-or-leave-it offer must keep her on her reservation indifference curve, where its slope equals the slope of the frontier, and Bruno\'s surplus is lower than under coercion. If they bargain, how they divide the joint surplus depends on each party\'s reservation option and their relative bargaining power.',
+          'The Pareto efficiency curve, also called the contract curve, joins all points in the feasible set where MRS = MRT: joint surplus is maximised, but its distribution differs from point to point. In the lecture it is the vertical line CD at 16 hours of free time. At C (9 bushels for Angela) she gets the whole surplus; at D (4.5 bushels) Bruno gets it; at points in between, such as G, both receive a rent.',
+          'Institutions change the size and the split of the surplus. In the lecture\'s example a new law sets a maximum of 4 working hours and a minimum wage of 4.5 bushels, so Angela\'s new reservation option is point F (20 hours of free time, 4.5 bushels). Any new allocation must give both at least their new reservation option. Angela can offer Bruno at least what he gets at F (the distance EF) in return for working more, so they are expected to end up between G and H on the Pareto efficiency curve. The textbook makes the same point with its own numbers (at most 4.5 working hours, at least 23 bushels).',
+          'Lessons: technology and biology determine which allocations are feasible; institutions determine which are economically feasible (better for both than their reservation options); the allocation chosen depends on preferences (what the parties want) and bargaining power (their ability to get it). Operation Barga in West Bengal: before 1973 land was very unequally distributed, sharecroppers usually gave half their crop to the landowner and 73% of the rural population was poor. The reform let sharecroppers keep a larger share. It was not a Pareto improvement, but it reduced inequality and agricultural productivity rose; the lecture asked whether compensating the landowners could have made it one.',
         ],
       },
       {
@@ -147,6 +195,11 @@ export const w3: WeekContent = {
       { term: 'Reservation indifference curve', definition: 'Combinations as good as one\'s reservation option; below it, one walks away.' },
       { term: 'Joint surplus', definition: 'The sum of the economic rents of all parties to an interaction.' },
       { term: 'Pareto efficiency curve', definition: 'The set of all Pareto-efficient allocations (also called the contract curve).' },
+      { term: 'Subgame perfect equilibrium', definition: 'A Nash equilibrium of a sequential game found by backward induction: every move is a best response at the point it is made, so no threat in it is empty.' },
+      { term: 'Credible threat', definition: 'A threat the player would actually want to carry out when the moment comes. "I will reject anything below 50" is not credible in the ultimatum game.' },
+      { term: 'Strategy (sequential game)', definition: 'A complete plan saying what a player will do at every point where they may have to move.' },
+      { term: 'Biological survival constraint', definition: 'The least grain Angela needs, for each amount of work, to survive. Under coercion it takes the place of her reservation curve.' },
+      { term: 'Combined feasible set', definition: 'All the ways the output Angela can produce could be split between Angela and Bruno.' },
       { term: 'Endowments', definition: 'What people own, have or are that lets them earn income, including human capital.' },
       { term: 'Gini coefficient', definition: 'Inequality measure from 0 (equality) to 1: half the average pairwise difference divided by the mean.' },
     ],
@@ -595,6 +648,148 @@ export const w3: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w3-b6',
+        title: 'Lecture: solving games',
+        topicId: 'w3-games-institutions',
+        exercises: [
+          {
+            id: 'w3b6-01',
+            type: 'choice',
+            prompt: 'Everyone guesses a number from 0 to 100; the guess closest to two-thirds of the average wins. What is the Nash equilibrium?',
+            options: ['Everyone guesses 0', 'Everyone guesses 33', 'Everyone guesses 50', 'There is none'],
+            answer: 0,
+            explanation: 'If everyone guesses the same number, the best reply is two-thirds of it, so only 0 is a best response to itself (1 if only whole numbers count).',
+          },
+          {
+            id: 'w3b6-02',
+            type: 'multi',
+            prompt: 'Which are elements of a game?',
+            options: ['Players', 'Feasible strategies', 'Information', 'Pay-offs for each combination of actions', 'A binding agreement', 'A fair outcome'],
+            answers: [0, 1, 2, 3],
+          },
+          {
+            id: 'w3b6-03',
+            type: 'truefalse',
+            statement: 'Every Nash equilibrium is a dominant strategy equilibrium.',
+            answer: false,
+            explanation: 'It is the other way round: every dominant strategy equilibrium is a Nash equilibrium, but many games have Nash equilibria without dominant strategies.',
+          },
+          {
+            id: 'w3b6-04',
+            type: 'choice',
+            context: 'The lecture\'s second crop game, pay-offs (Anil, Bala): both rice (0, 1); Anil rice, Bala cassava (2, 2); Anil cassava, Bala rice (4, 4); both cassava (1, 0).',
+            prompt: 'How many Nash equilibria does this game have?',
+            options: ['Two', 'One', 'None', 'Four'],
+            answer: 0,
+            explanation: '(Rice, Cassava) and (Cassava, Rice) are mutual best responses. Neither player has a dominant strategy, so there is no dominant strategy equilibrium.',
+          },
+          {
+            id: 'w3b6-05',
+            type: 'choice',
+            prompt: 'How should a Nash equilibrium be written down?',
+            options: ['As a set of strategies, e.g. (s1, t1)', 'As the pay-offs, e.g. (4, 10)', 'As the highest total pay-off', 'As each player\'s best pay-off'],
+            answer: 0,
+          },
+          {
+            id: 'w3b6-06',
+            type: 'choice',
+            prompt: 'In a sequential game, what is a strategy?',
+            options: ['A full plan covering every possible move', 'Only the first move a player makes', 'The single move with the best pay-off', 'An agreement made between the players'],
+            answer: 0,
+          },
+          {
+            id: 'w3b6-07',
+            type: 'choice',
+            prompt: 'In an ultimatum game where the Proposer offers 50-50 or 80-20, what is the only subgame perfect Nash equilibrium?',
+            options: ['Propose 80-20; accept all', 'Propose 50-50; accept all', 'Propose 50-50; accept only 50', 'Propose 80-20; reject all'],
+            answer: 0,
+            explanation: 'Working backwards: accepting any offer beats getting nothing, so the Responder accepts all; knowing that, the Proposer offers 80-20.',
+          },
+          {
+            id: 'w3b6-08',
+            type: 'fill',
+            text: 'A Nash equilibrium that relies on a threat the player would not carry out rests on a threat that is not ___.',
+            options: ['credible', 'dominant', 'efficient', 'binding'],
+            answer: 'credible',
+          },
+        ],
+      },
+      {
+        id: 'w3-b7',
+        title: 'Lecture: dilemmas, efficiency and power',
+        topicId: 'w3-games-institutions',
+        exercises: [
+          {
+            id: 'w3b7-01',
+            type: 'match',
+            prompt: 'Match the reason for a bad outcome to its remedy',
+            pairs: [
+              ['Players care only about their own pay-offs', 'Social preferences such as altruism'],
+              ['Nobody makes players pay for the consequences', 'Repeated games, norms and peer punishment'],
+              ['Players cannot commit beforehand', 'Institutions such as binding contracts'],
+            ],
+          },
+          {
+            id: 'w3b7-02',
+            type: 'choice',
+            prompt: 'When is communication alone enough to escape a bad equilibrium?',
+            options: ['In a pure coordination game', 'In a prisoners\' dilemma', 'In a public goods game', 'Whenever there is one equilibrium'],
+            answer: 0,
+            explanation: 'If players only need to agree on which equilibrium to play, talking helps. When interests conflict, binding agreements may be needed.',
+          },
+          {
+            id: 'w3b7-03',
+            type: 'truefalse',
+            statement: 'A public goods game is a prisoners\' dilemma with more than two players.',
+            answer: true,
+            explanation: 'Contributing costs the contributor but benefits everyone, so free-riding is a dominant strategy, and all would be better off if all contributed.',
+          },
+          {
+            id: 'w3b7-04',
+            type: 'choice',
+            context: 'Walking in a hall, pay-offs (Frenchman, Englishman): both left (1, 3); different sides (−1, −1); both right (2, 1).',
+            prompt: 'What does this game show?',
+            options: ['Two equilibria, and the players disagree on the best', 'One dominant strategy equilibrium that is inefficient', 'No Nash equilibrium in pure strategies', 'Two equilibria that both players rank the same'],
+            answer: 0,
+            explanation: 'Both left and both right are Nash equilibria. The Englishman prefers left (3 > 1), the Frenchman right (2 > 1): coordination with a conflict of interest.',
+          },
+          {
+            id: 'w3b7-05',
+            type: 'choice',
+            prompt: 'A wealth gap is criticised because the wealth was gained by force. What kind of fairness judgement is this?',
+            options: ['Procedural', 'Substantive', 'Pareto', 'Utilitarian'],
+            answer: 0,
+            explanation: 'It concerns how the allocation came about, not the inequality of the outcome itself.',
+          },
+          {
+            id: 'w3b7-06',
+            type: 'choice',
+            prompt: 'Which allocations are feasible in the Angela and Bruno model?',
+            options: [
+              'Below the frontier and above the survival constraint',
+              'Only those on Angela\'s reservation indifference curve',
+              'Only those where Bruno gets at least half the grain',
+              'Only those where Angela works exactly 8 hours',
+            ],
+            answer: 0,
+          },
+          {
+            id: 'w3b7-07',
+            type: 'choice',
+            prompt: 'What does the Pareto efficiency curve (contract curve) join together?',
+            options: ['All feasible points where MRS = MRT', 'All points on Angela\'s survival constraint', 'All points where the surplus is split equally', 'All points Bruno can impose by force'],
+            answer: 0,
+          },
+          {
+            id: 'w3b7-08',
+            type: 'truefalse',
+            statement: 'Operation Barga was a Pareto improvement.',
+            answer: false,
+            explanation: 'Landowners lost part of their share, so it was not; but it reduced inequality and agricultural productivity rose.',
+          },
+        ],
+      },
     ],
   },
 
@@ -743,6 +938,80 @@ export const w3: WeekContent = {
             ],
             answer: 0,
             explanation: 'Comparing places on either side of a boundary that are otherwise similar isolates the effect: a discontinuity design.',
+          },
+        ],
+      },
+      {
+        id: 'w3-a4',
+        title: 'Lecture: equilibria and bargaining',
+        topicId: 'w3-games-institutions',
+        exercises: [
+          {
+            id: 'w3a4-01',
+            type: 'choice',
+            context: 'Prisoners\' dilemma pay-offs: (C, C) (9, 9); (C, D) (3, 11); (D, C) (11, 3); (D, D) (5, 5). Harmony game: (C, C) (8, 8); (C, D) (2, 7); (D, C) (7, 2); (D, D) (1, 1).',
+            prompt: 'What does each player get in the equilibrium of each game?',
+            options: ['5 in the dilemma, 8 in the harmony game', '9 in the dilemma, 8 in the harmony game', '5 in the dilemma, 1 in the harmony game', '11 in the dilemma, 7 in the harmony game'],
+            answer: 0,
+            explanation: 'In the dilemma D is dominant (11 > 9 and 5 > 3), giving (5, 5). In the harmony game C is dominant (8 > 7 and 2 > 1), giving (8, 8).',
+          },
+          {
+            id: 'w3a4-02',
+            type: 'choice',
+            context: 'Prisoners\' dilemma pay-offs: (C, C) (9, 9); (C, D) (3, 11); (D, C) (11, 3); (D, D) (5, 5). Harmony game: (C, C) (8, 8); (C, D) (2, 7); (D, C) (7, 2); (D, D) (1, 1).',
+            prompt: 'Why might people still choose to play the dilemma?',
+            options: ['Each outcome in it pays more', 'Its equilibrium gives more to both', 'It has no dominant strategies', 'Cooperating is dominant in it'],
+            answer: 0,
+            explanation: 'Cell by cell the dilemma looks better, but its equilibrium is worse. Overlooking such equilibrium effects can create a demand for bad policy.',
+          },
+          {
+            id: 'w3a4-03',
+            type: 'choice',
+            context: 'Dinner buffet, pay-offs (Frenchman, Englishman): both early (−2, −1); Frenchman early, Englishman late (0, 0); Frenchman late, Englishman early (1, 1); both late (−1, −2).',
+            prompt: 'Which statement about this game is correct?',
+            options: ['Two equilibria, and one is better for both players', 'Going early is a dominant strategy for both', 'The only equilibrium is that both arrive late', 'The game has no Nash equilibrium at all'],
+            answer: 0,
+            explanation: 'One early and one late is an equilibrium either way round, but (late, early) gives (1, 1) and Pareto-dominates (0, 0). Society can get stuck in the worse one.',
+          },
+          {
+            id: 'w3a4-04',
+            type: 'choice',
+            context: 'Ultimatum game with offers 50-50 or 80-20. One Nash equilibrium is (propose 50-50; accept 50 but reject 20).',
+            prompt: 'Why is this equilibrium not subgame perfect?',
+            options: ['Rejecting 20 leaves nothing, so the threat is not credible', 'The Proposer does better offering 80-20 anyway', 'The Responder would prefer 20 to 50', 'Because the Proposer moves first'],
+            answer: 0,
+            explanation: 'Given that the threat works, 50-50 is the Proposer\'s best response. But if 80-20 were offered, the Responder would accept 20 rather than get nothing.',
+          },
+          {
+            id: 'w3a4-05',
+            type: 'choice',
+            context: 'In the lecture\'s coercion figure, at 13 hours of free time output is about 10 bushels and Angela\'s survival constraint is about 4 bushels.',
+            prompt: 'About how much does Bruno get there, and why does he pick this point?',
+            options: ['About 6: there MRS on the survival constraint equals MRT', 'About 10: he takes all the grain that Angela produces', 'About 4: he matches what Angela gets', 'About 6: there Angela\'s free time is at its lowest'],
+            answer: 0,
+          },
+          {
+            id: 'w3a4-06',
+            type: 'choice',
+            context: 'On the lecture\'s Pareto efficiency curve at 16 hours of free time, Angela gets 9 bushels at C and 4.5 at D.',
+            prompt: 'What happens at a point between C and D, such as G?',
+            options: ['Both receive part of the surplus as a rent', 'Angela receives the whole surplus', 'Bruno receives the whole surplus', 'The surplus is smaller than at C or D'],
+            answer: 0,
+            explanation: 'All points on the curve maximise the joint surplus; they differ only in how it is split.',
+          },
+          {
+            id: 'w3a4-07',
+            type: 'open',
+            prompt: 'Explain how a law limiting working hours and setting a minimum wage changes the outcome in the Angela and Bruno model. Use reservation options, bargaining and Pareto efficiency.',
+            keyPoints: [
+              'The law raises Angela\'s reservation option (point F)',
+              'Any new allocation must give both at least their new reservation option',
+              'F itself is not Pareto efficient: MRS < MRT there',
+              'Angela can offer Bruno at least his share at F in return for working more',
+              'Bargaining can reach the Pareto efficiency curve (between G and H), fairer than D',
+            ],
+            modelAnswer:
+              'In the lecture\'s example, the law allows at most 4 hours of work and at least 4.5 bushels, so Angela\'s reservation option rises to F (20 hours of free time, 4.5 bushels). Bruno can no longer push her to D; any deal must give both at least what they get at F. F is not Pareto efficient, because there MRS < MRT: one more hour of work produces more grain than Angela needs to be compensated. So she can offer Bruno at least his share at F (the distance EF) in return for working longer, and bargaining moves them to the Pareto efficiency curve somewhere between G and H. The result is both efficient and fairer to Angela than D; where exactly they end up depends on bargaining power.',
           },
         ],
       },
