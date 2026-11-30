@@ -3,6 +3,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
+// Must load before the router starts listening to the browser's back button; see the module.
+import '@/lib/browserBack';
+
 import { contentKeys } from '@/content';
 import { useReminderSync } from '@/lib/notifications';
 import { useOnlineSync } from '@/store/online';

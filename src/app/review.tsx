@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { CompleteView } from '@/components/CompleteView';
 import { LessonRunner, type QueueItem, type RunResult } from '@/components/LessonRunner';
 import { findExercise, getCourse } from '@/content';
+import { leaveScreen } from '@/lib/leaveScreen';
 import { shuffle } from '@/lib/shuffle';
 import { dueActiveReviews, dueReviews, useProgress, type ReviewItem, type SessionResult } from '@/store/progress';
 import { colors, font, space } from '@/theme';
@@ -49,7 +50,7 @@ export default function ReviewScreen() {
         title="Review complete!"
         result={finished.session}
         accuracy={finished.accuracy}
-        onContinue={() => router.back()}
+        onContinue={leaveScreen}
       />
     );
   }
@@ -60,7 +61,7 @@ export default function ReviewScreen() {
         <Ionicons name="checkmark-done-circle" size={80} color={colors.green} />
         <Text style={styles.title}>Nothing to review</Text>
         <Text style={styles.muted}>Mistakes you make in lessons show up here so you can practise them again.</Text>
-        <Button title="Back" onPress={() => router.back()} style={styles.button} />
+        <Button title="Back" onPress={leaveScreen} style={styles.button} />
       </SafeAreaView>
     );
   }
@@ -73,7 +74,7 @@ export default function ReviewScreen() {
     <LessonRunner
       items={items}
       isReview
-      onClose={() => router.back()}
+      onClose={leaveScreen}
       onFinish={onFinish}
       label={courseId ? undefined : (item) => getCourse(item.courseId)?.shortTitle}
     />

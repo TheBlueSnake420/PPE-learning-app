@@ -1,10 +1,11 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 
 import { CompleteView } from '@/components/CompleteView';
 import { LessonRunner, type QueueItem, type RunResult } from '@/components/LessonRunner';
 import { NotFound } from '@/components/NotFound';
 import { findLesson, getCourse } from '@/content';
+import { leaveScreen } from '@/lib/leaveScreen';
 import { useProgress, type SessionResult } from '@/store/progress';
 
 export default function LessonScreen() {
@@ -27,7 +28,7 @@ export default function LessonScreen() {
         title="Lesson complete!"
         result={finished.session}
         accuracy={finished.accuracy}
-        onContinue={() => router.back()}
+        onContinue={leaveScreen}
       />
     );
   }
@@ -37,7 +38,7 @@ export default function LessonScreen() {
     setFinished({ session: completeLesson(course.id, location.lesson.id, location.tier, accuracy), accuracy });
   };
 
-  return <LessonRunner items={items} isReview={false} onClose={() => router.back()} onFinish={onFinish} />;
+  return <LessonRunner items={items} isReview={false} onClose={leaveScreen} onFinish={onFinish} />;
 }
 
 // Web export: pre-render a page for each of these (see src/lib/staticParams.ts).

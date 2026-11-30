@@ -46,6 +46,8 @@ The app icon (owl, sun, shield, "PPE" banner) is drawn in code by `scripts/make-
 
 Streak reminders are local notifications (expo-notifications): `src/lib/reminders.ts` plans them (pure, no native calls), `src/lib/notifications.ts` schedules them and re-syncs on app start, on foreground and when the streak changes.
 
+Leaving a started lesson or review asks first (`src/lib/useLeaveGuard.ts`, `LeaveDialog`). Navigation inside the app is held back by `usePreventRemove` from `expo-router/react-navigation` (SDK 58 moves it to `expo-router`). The browser's back button bypasses that hook, so `src/lib/browserBack.ts` stops it; it must stay imported at the top of the root layout, because its listener has to be added before the router's. Close screens with `leaveScreen()`, not `router.back()`, which does nothing after a reload on the web.
+
 ## Progress and rewards
 
 Progress is saved by zustand `persist` in `src/store/progress.ts` (storage version 1, no migrate function). Add new fields with defaults in `initialData` and `partialize`; never bump the version without writing a migration, or saved progress is lost.

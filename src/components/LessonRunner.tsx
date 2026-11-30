@@ -5,10 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { Exercise } from '@/content';
 import { feedback } from '@/lib/haptics';
+import { useLeaveGuard } from '@/lib/useLeaveGuard';
 import { useProgress } from '@/store/progress';
 import { colors, font, radius, space } from '@/theme';
 import { Button } from './Button';
 import { GraphView } from './GraphView';
+import { LeaveDialog } from './LeaveDialog';
 import { type Answer, correctAnswerText, instruction, isCorrect } from './exercises/answers';
 import { ChoiceView } from './exercises/ChoiceView';
 import { FillView } from './exercises/FillView';
@@ -55,6 +57,9 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [status, setStatus] = useState<Status>('answering');
   const [praise, setPraise] = useState(PRAISE[0]);
+  // Touched any exercise: from then on there is work to lose, so leaving asks first.
+  const [started, setStarted] = useState(false);
+  const { asking, requestLeave, stay, leave } = useLeaveGuard(started, onClose);
   const firstTry = useRef(new Map<string, boolean>());
   const done = useRef(new Set<string>());
   const scrollRef = useRef<ScrollView>(null);
@@ -131,7 +136,7 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close lesson">
+        <Pressable onPress={requestLeave} hitSlop={12} accessibilityLabel="Close lesson">
           <Ionicons name="close" size={30} color={colors.faint} />
         </Pressable>
         <ProgressBar value={progress} />
@@ -154,7 +159,16 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
         ) : null}
         {exercise.graph ? <GraphView graph={exercise.graph} /> : null}
         {/* Keyed by position so a repeated exercise starts fresh and reshuffles. */}
-        <View key={`${pos}-${key}`}>{body}</View>
+        <View
+          key={`${pos}-${key}`}
+          // Only notes the touch (text typed or pairs matched count too); never takes it from the exercise.
+          onStartShouldSetResponderCapture={() => {
+            setStarted(true);
+            return false;
+          }}
+        >
+          {body}
+        </View>
       </ScrollView>
 
       {status === 'answering' ? (
@@ -193,6 +207,15 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
           <Button title="Continue" variant={status === 'correct' ? 'green' : 'red'} onPress={next} />
         </View>
       )}
+
+      <LeaveDialog
+        visible={asking}
+        isReview={isReview}
+        done={done.current.size}
+        total={total}
+        onStay={stay}
+        onLeave={leave}
+      />
     </SafeAreaView>
   );
 }
