@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, ClipPath, Defs, G, Line, Polygon, Polyline, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, G, Line, Polygon, Polyline, Rect, Text as SvgText, type TextProps } from 'react-native-svg';
 
 import type { BarGraph, Graph, GraphAxis, GraphColor, GraphElement, GraphPoint, LabelSide, PlotGraph } from '@/content';
 import { colors, font, radius, space } from '@/theme';
@@ -39,9 +39,11 @@ const FILL: Record<GraphColor, string> = {
   gray: colors.faint,
 };
 
-export function GraphView({ graph }: { graph: Graph }) {
+/** `hideCaption`: while a question is open, since a caption explains what the graph shows. */
+export function GraphView({ graph, hideCaption = false }: { graph: Graph; hideCaption?: boolean }) {
+  const caption = hideCaption ? undefined : graph.caption;
   return (
-    <View style={styles.wrap} accessible accessibilityRole="image" accessibilityLabel={describe(graph)}>
+    <View style={styles.wrap} accessible accessibilityRole="image" accessibilityLabel={describe(graph, caption)}>
       {graph.title ? <Text style={styles.title}>{graph.title}</Text> : null}
       {graph.type === 'bars' ? <Bars graph={graph} /> : <Plot graph={graph} />}
       {graph.type === 'bars' && graph.series.length > 1 ? (
@@ -54,15 +56,15 @@ export function GraphView({ graph }: { graph: Graph }) {
           ))}
         </View>
       ) : null}
-      {graph.caption ? <Text style={styles.caption}>{graph.caption}</Text> : null}
+      {caption ? <Text style={styles.caption}>{caption}</Text> : null}
     </View>
   );
 }
 
-function describe(graph: Graph): string {
+function describe(graph: Graph, caption: string | undefined): string {
   const parts = [graph.title ?? 'Graph'];
   if (graph.type === 'plot') parts.push(`${graph.y.label} against ${graph.x.label}`);
-  if (graph.caption) parts.push(graph.caption);
+  if (caption) parts.push(caption);
   return parts.join('. ');
 }
 
@@ -101,6 +103,24 @@ function labelOffset(side: LabelSide): { dx: number; dy: number; anchor: 'start'
   }
 }
 
+function elementColor(el: GraphElement): GraphColor {
+  return el.color ?? (el.kind === 'text' ? 'gray' : 'blue');
+}
+
+/** Text with a white outline behind it, so it stays readable where it crosses a line. */
+function HaloText({ text, fill, ...at }: { text: string; fill: string } & Pick<TextProps, 'x' | 'y' | 'textAnchor' | 'fontSize' | 'fontWeight'>) {
+  return (
+    <G>
+      <SvgText fontFamily={FONT} {...at} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={3.5} strokeLinejoin="round">
+        {text}
+      </SvgText>
+      <SvgText fontFamily={FONT} {...at} fill={fill}>
+        {text}
+      </SvgText>
+    </G>
+  );
+}
+
 function Plot({ graph }: { graph: PlotGraph }) {
   const clipId = `clip${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const H = Math.round(W * (graph.aspect ?? 0.75));
@@ -116,21 +136,11 @@ function Plot({ graph }: { graph: PlotGraph }) {
   const label = (text: string, [x, y]: GraphPoint, side: LabelSide, color: GraphColor, key: string) => {
     const o = labelOffset(side);
     const at = { x: sx(x) + o.dx, y: sy(y) + o.dy, textAnchor: o.anchor, fontSize: 11.5, fontWeight: '700' } as const;
-    // A white outline first, so the label stays readable where it crosses a line.
-    return (
-      <G key={key}>
-        <SvgText fontFamily={FONT} {...at} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={3.5} strokeLinejoin="round">
-          {text}
-        </SvgText>
-        <SvgText fontFamily={FONT} {...at} fill={STROKE[color]}>
-          {text}
-        </SvgText>
-      </G>
-    );
+    return <HaloText key={key} {...at} fill={STROKE[color]} text={text} />;
   };
 
   const draw = (el: GraphElement, i: number) => {
-    const color = el.color ?? (el.kind === 'area' ? 'blue' : el.kind === 'text' ? 'gray' : 'blue');
+    const color = elementColor(el);
     switch (el.kind) {
       case 'line':
       case 'curve': {
@@ -141,45 +151,22 @@ function Plot({ graph }: { graph: PlotGraph }) {
                 const x = el.from + ((el.to - el.from) * k) / SAMPLES;
                 return [x, el.f(x)] as GraphPoint;
               }).filter(([, y]) => Number.isFinite(y));
-        const t = Math.min(1, Math.max(0, el.labelAt ?? 1));
-        const end: GraphPoint | undefined =
-          el.kind === 'curve' ? [el.from + (el.to - el.from) * t, el.f(el.from + (el.to - el.from) * t)] : alongLine(points, t);
         return (
-          <G key={i}>
-            <Polyline
-              points={pts(points)}
-              fill="none"
-              stroke={STROKE[color]}
-              strokeWidth={2.5}
-              strokeDasharray={el.dashed ? '6 4' : undefined}
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              clipPath={`url(#${clipId})`}
-            />
-            {el.label && end ? label(el.label, clampPoint(end, graph), el.labelSide ?? 'above', color, `l${i}`) : null}
-          </G>
+          <Polyline
+            key={i}
+            points={pts(points)}
+            fill="none"
+            stroke={STROKE[color]}
+            strokeWidth={2.5}
+            strokeDasharray={el.dashed ? '6 4' : undefined}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            clipPath={`url(#${clipId})`}
+          />
         );
       }
-      case 'area': {
-        const at = el.labelAt ?? centre(el.points);
-        return (
-          <G key={i}>
-            <Polygon points={pts(el.points)} fill={FILL[color]} fillOpacity={0.28} clipPath={`url(#${clipId})`} />
-            {el.label ? (
-              <SvgText fontFamily={FONT}
-                x={sx(at[0])}
-                y={sy(at[1]) + 4}
-                textAnchor="middle"
-                fontSize={12}
-                fontWeight="800"
-                fill={STROKE[color]}
-              >
-                {el.label}
-              </SvgText>
-            ) : null}
-          </G>
-        );
-      }
+      case 'area':
+        return <Polygon key={i} points={pts(el.points)} fill={FILL[color]} fillOpacity={0.28} clipPath={`url(#${clipId})`} />;
       case 'point':
         return (
           <G key={i}>
@@ -190,15 +177,10 @@ function Plot({ graph }: { graph: PlotGraph }) {
               </>
             ) : null}
             <Circle cx={sx(el.at[0])} cy={sy(el.at[1])} r={4.8} fill={STROKE[color]} stroke="#FFFFFF" strokeWidth={1.5} />
-            {el.label ? label(el.label, el.at, el.labelSide ?? 'above-right', color, `p${i}`) : null}
           </G>
         );
       case 'text':
-        return (
-          <SvgText fontFamily={FONT} key={i} x={sx(el.at[0])} y={sy(el.at[1])} textAnchor="middle" fontSize={11} fontWeight="600" fill={STROKE[color]}>
-            {el.text}
-          </SvgText>
-        );
+        return null;
       case 'arrow': {
         const [x1, y1, x2, y2] = [sx(el.from[0]), sy(el.from[1]), sx(el.to[0]), sy(el.to[1])];
         const angle = Math.atan2(y2 - y1, x2 - x1);
@@ -207,10 +189,38 @@ function Plot({ graph }: { graph: PlotGraph }) {
           <G key={i}>
             <Line x1={x1} y1={y1} x2={x2} y2={y2} stroke={STROKE[color]} strokeWidth={2} />
             <Polygon points={`${x2.toFixed(1)},${y2.toFixed(1)} ${head(0.45)} ${head(-0.45)}`} fill={STROKE[color]} />
-            {el.label ? label(el.label, el.to, el.labelSide ?? 'right', color, `a${i}`) : null}
           </G>
         );
       }
+    }
+  };
+
+  const drawLabel = (el: GraphElement, i: number) => {
+    const color = elementColor(el);
+    if (el.kind === 'text') {
+      return <HaloText key={i} x={sx(el.at[0])} y={sy(el.at[1])} textAnchor="middle" fontSize={11} fontWeight="600" fill={STROKE[color]} text={el.text} />;
+    }
+    if (!el.label) return null;
+    switch (el.kind) {
+      case 'line':
+      case 'curve': {
+        const t = Math.min(1, Math.max(0, el.labelAt ?? 1));
+        const x = el.kind === 'curve' ? el.from + (el.to - el.from) * t : 0;
+        const at: GraphPoint | undefined = el.kind === 'curve' ? [x, el.f(x)] : alongLine(el.points, t);
+        return at ? label(el.label, clampPoint(at, graph), el.labelSide ?? 'above', color, `l${i}`) : null;
+      }
+      case 'area': {
+        const at = el.labelAt ?? centre(el.points);
+        return (
+          <SvgText fontFamily={FONT} key={i} x={sx(at[0])} y={sy(at[1]) + 4} textAnchor="middle" fontSize={12} fontWeight="800" fill={STROKE[color]}>
+            {el.label}
+          </SvgText>
+        );
+      }
+      case 'point':
+        return label(el.label, el.at, el.labelSide ?? 'above-right', color, `p${i}`);
+      case 'arrow':
+        return label(el.label, el.to, el.labelSide ?? 'right', color, `a${i}`);
     }
   };
 
@@ -249,7 +259,9 @@ function Plot({ graph }: { graph: PlotGraph }) {
           {graph.y.label}
         </SvgText>
 
+        {/* Labels last, so no line runs over them. */}
         {graph.elements.map(draw)}
+        {graph.elements.map(drawLabel)}
       </Svg>
     </View>
   );
@@ -317,16 +329,15 @@ function Bars({ graph }: { graph: BarGraph }) {
                 return (
                   <G key={s.label}>
                     <Rect x={groupX + barW * si} y={top} width={barW - 3} height={Math.max(0, bottom - top)} rx={3} fill={FILL[color]} />
-                    <SvgText fontFamily={FONT}
+                    <HaloText
                       x={groupX + barW * si + (barW - 3) / 2}
                       y={top - 4}
                       textAnchor="middle"
                       fontSize={10}
                       fontWeight="700"
                       fill={STROKE[color]}
-                    >
-                      {formatTick(v, graph.y)}
-                    </SvgText>
+                      text={formatTick(v, graph.y)}
+                    />
                   </G>
                 );
               })}

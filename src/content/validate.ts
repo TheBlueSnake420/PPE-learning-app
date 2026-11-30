@@ -109,6 +109,35 @@ export function followUpWarnings(courses: Course[]): string[] {
   return warnings;
 }
 
+/**
+ * Soft check: a question's graph must not spell out its answer in the title or
+ * a label. Captions do not matter: they only appear after answering.
+ */
+export function graphGiveawayWarnings(courses: Course[]): string[] {
+  const warnings: string[] = [];
+  for (const course of courses) {
+    for (const units of Object.values(course.tracks)) {
+      for (const unit of units ?? []) {
+        for (const lesson of unit.lessons) {
+          for (const ex of lesson.exercises) {
+            if (!ex.graph || (ex.type !== 'choice' && ex.type !== 'fill')) continue;
+            const answer = (ex.type === 'choice' ? ex.options[ex.answer] : ex.answer).toLowerCase();
+            if (answer.length < 3) continue; // "A", "P": reading such a label is the question
+            const texts = [ex.graph.title ?? ''];
+            if (ex.graph.type === 'plot') {
+              for (const el of ex.graph.elements) texts.push(el.kind === 'text' ? el.text : (el.label ?? ''));
+            }
+            if (texts.some((text) => text.toLowerCase().includes(answer))) {
+              warnings.push(`[${course.id}] exercise "${ex.id}": its graph spells out the answer`);
+            }
+          }
+        }
+      }
+    }
+  }
+  return warnings;
+}
+
 function checkAxis(axis: GraphAxis, name: string): string[] {
   const problems: string[] = [];
   const min = axis.min ?? 0;

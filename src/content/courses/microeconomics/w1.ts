@@ -59,7 +59,7 @@ const TECHNOLOGIES: Graph = {
 
 const ISOCOST_COAL_20: Graph = {
   type: 'plot',
-  title: 'Isocost line through B: wage £10, coal £20',
+  title: 'Isocost line: wage £10, coal £20',
   ...TECH_AXES,
   elements: [
     { kind: 'line', points: [[0, 4], [8, 0]], color: 'blue', label: '£80', labelSide: 'above-right', labelAt: 0.85 },
@@ -70,10 +70,10 @@ const ISOCOST_COAL_20: Graph = {
 
 const ISOCOST_COAL_5: Graph = {
   type: 'plot',
-  title: 'Isocost line through A: wage £10, coal £5',
+  title: 'Isocost line: wage £10, coal £5',
   ...TECH_AXES,
   elements: [
-    { kind: 'line', points: [[0, 8], [4, 0]], color: 'green', label: '£40', labelSide: 'right', labelAt: 0.75 },
+    { kind: 'line', points: [[0, 8], [4, 0]], color: 'green', label: '£40', labelSide: 'right', labelAt: 0.5 },
     ...TECH_POINTS,
   ],
   caption: 'All points on the line cost £40. Slope −w/p = −10/5 = −2.',

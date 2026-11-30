@@ -14,7 +14,8 @@ const MARGINAL_UTILITY: Graph = {
   elements: [
     { kind: 'line', points: [[0, 6], [10, 5]], color: 'blue', label: 'Relieved for others', labelSide: 'above-right', labelAt: 0.05 },
     { kind: 'curve', f: (x) => 0.3 + 0.06 * x * x, from: 0, to: 10, color: 'red', label: 'Caused to yourself', labelSide: 'above-left', labelAt: 0.6 },
-    { kind: 'point', at: [8.95, 5.1], label: 'Point of marginal utility', labelSide: 'below-left', color: 'purple', guides: true },
+    { kind: 'point', at: [8.95, 5.1], color: 'purple', guides: true },
+    { kind: 'text', at: [7.3, 6.1], text: 'Point of marginal utility', color: 'purple' },
   ],
   caption:
     'A sketch of the idea, not a figure from the reading. On the strong version you should keep giving until one more euro would cause you or your dependants as much suffering as it relieves.',

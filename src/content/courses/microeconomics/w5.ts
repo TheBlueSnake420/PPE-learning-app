@@ -17,10 +17,11 @@ const BOOKS_MARKET: Graph = {
   title: 'Market for second-hand textbooks (sketch)',
   ...BOOKS_AXES,
   elements: [
-    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand (WTP)', labelSide: 'above-left', labelAt: 0.92 },
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand (WTP)', labelSide: 'above-right', labelAt: 0.62 },
     { kind: 'line', points: [[0, 2], [48, 14]], color: 'orange', label: 'Supply (WTA)', labelSide: 'above-left', labelAt: 0.95 },
     { kind: 'line', points: [[16, 10], [32, 10]], color: 'gray', dashed: true, label: 'Excess supply at $10', labelSide: 'above', labelAt: 0.5 },
-    { kind: 'point', at: [24, 8], label: 'P* = $8, Q* = 24', labelSide: 'below-right', color: 'purple', guides: true },
+    { kind: 'point', at: [24, 8], color: 'purple', guides: true },
+    { kind: 'text', at: [36, 7.68], text: 'P* = $8, Q* = 24', color: 'purple' },
   ],
   caption: 'Straight lines through the equilibrium in the text ($8, 24 books); the other numbers are only illustrative. Above $8 there is excess supply, below it excess demand.',
 };
@@ -30,7 +31,7 @@ const BOOKS_AT_10: Graph = {
   title: 'Market for second-hand textbooks (sketch)',
   ...BOOKS_AXES,
   elements: [
-    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left', labelAt: 0.92 },
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.75 },
     { kind: 'line', points: [[0, 2], [48, 14]], color: 'orange', label: 'Supply', labelSide: 'above-left', labelAt: 0.95 },
     { kind: 'line', points: [[0, 10], [56, 10]], color: 'gray', dashed: true, label: '$10', labelSide: 'above-left' },
   ],
@@ -50,6 +51,17 @@ const BAKERY: Graph = {
   caption: 'The bakery can sell any number of loaves at €2.35. Up to 120 loaves cost €1.50 each, the next 60 €2.60. It bakes 120: each adds €0.85, so producer surplus is €102. Its MC curve is its supply curve.',
 };
 
+/** For questions: the producer surplus without its size. */
+const BAKERY_QUESTION: Graph = {
+  ...BAKERY,
+  elements: [
+    { kind: 'area', points: [[0, 1.5], [120, 1.5], [120, 2.35], [0, 2.35]], color: 'green', label: 'PS' },
+    { kind: 'line', points: [[0, 2.35], [200, 2.35]], color: 'blue', label: 'Price €2.35', labelSide: 'above', labelAt: 0.3 },
+    { kind: 'line', points: [[0, 1.5], [120, 1.5], [120, 2.6], [180, 2.6], [180, 3]], color: 'red', label: 'MC', labelSide: 'left', labelAt: 0.92 },
+    { kind: 'point', at: [120, 2.35], label: '120 loaves', labelSide: 'below-right', color: 'blue' },
+  ],
+};
+
 const BREAD_AXES = {
   x: { label: 'Loaves (per day, city)', max: 8000, ticks: [0, 2000, 4000, 6000, 8000] },
   y: { label: '€ per loaf', max: 4.5, ticks: [0, 1, 2, 3, 4], prefix: '€' },
@@ -62,9 +74,10 @@ const BREAD: Graph = {
   elements: [
     { kind: 'area', points: [[0, 4], [0, 2], [5000, 2]], color: 'blue', label: 'CS', labelAt: [1400, 2.6] },
     { kind: 'area', points: [[0, 0.89], [0, 2], [5000, 2]], color: 'orange', label: 'PS', labelAt: [1400, 1.6] },
-    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.25 },
     { kind: 'line', points: [[0, 0.89], [8000, 2.67]], color: 'orange', label: 'Supply (MC)', labelSide: 'above-left' },
-    { kind: 'point', at: [5000, 2], label: '€2, 5,000 loaves', labelSide: 'below-left', color: 'purple' },
+    { kind: 'point', at: [5000, 2], color: 'purple' },
+    { kind: 'text', at: [6700, 1.89], text: '€2, 5,000 loaves', color: 'purple' },
   ],
   caption: 'Straight lines through the text\'s numbers: equilibrium at €2 and 5,000 loaves, and an MC of €1.11 for the 1,000th loaf; the slope of demand is illustrative. Total surplus (CS + PS) is as large as it can be.',
 };
@@ -74,7 +87,7 @@ const BREAD_XY: Graph = {
   elements: [
     { kind: 'area', points: [[0, 4], [0, 2], [5000, 2]], color: 'blue', label: 'X', labelAt: [1400, 2.6] },
     { kind: 'area', points: [[0, 0.89], [0, 2], [5000, 2]], color: 'orange', label: 'Y', labelAt: [1400, 1.6] },
-    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
+    { kind: 'line', points: [[0, 4], [8000, 0.8]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.25 },
     { kind: 'line', points: [[0, 0.89], [8000, 2.67]], color: 'orange', label: 'Supply', labelSide: 'above-left' },
   ],
   caption: undefined,
@@ -87,13 +100,25 @@ const HATS: Graph = {
   y: { label: 'Price ($)', max: 18, ticks: [0, 4, 8, 10, 12, 16], prefix: '$' },
   elements: [
     { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', dashed: true, label: 'Old demand', labelSide: 'below-left', labelAt: 0.85 },
-    { kind: 'line', points: [[0, 18], [72, 0]], color: 'blue', label: 'New demand', labelSide: 'above-left', labelAt: 0.9 },
+    { kind: 'line', points: [[0, 18], [72, 0]], color: 'blue', label: 'New demand', labelSide: 'above-right', labelAt: 0.7 },
     { kind: 'line', points: [[0, 2], [64, 18]], color: 'orange', label: 'Supply', labelSide: 'above-left', labelAt: 0.95 },
     { kind: 'arrow', from: [36, 5], to: [48, 6], color: 'gray' },
-    { kind: 'point', at: [24, 8], label: '$8', labelSide: 'below-right', color: 'gray' },
-    { kind: 'point', at: [32, 10], label: 'About $10', labelSide: 'above-left', color: 'purple' },
+    { kind: 'point', at: [24, 8], label: '$8', labelSide: 'left', color: 'gray' },
+    { kind: 'point', at: [32, 10], label: 'About $10', labelSide: 'right', color: 'purple' },
   ],
   caption: 'Illustrative straight lines. Demand shifts right; the price rises from $8 to about $10 and more hats are sold: a movement along the unchanged supply curve.',
+};
+
+/** For the question what moves: the market before hats become fashionable. */
+const HATS_BEFORE: Graph = {
+  ...HATS,
+  title: 'The market for hats (sketch)',
+  elements: [
+    { kind: 'line', points: [[0, 14], [56, 0]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.8 },
+    { kind: 'line', points: [[0, 2], [64, 18]], color: 'orange', label: 'Supply', labelSide: 'above-left', labelAt: 0.95 },
+    { kind: 'point', at: [24, 8], label: '$8', labelSide: 'above', color: 'purple' },
+  ],
+  caption: 'Illustrative straight lines. Demand shifts right: at every price people now want more hats. The price rises from $8 to about $10, a movement along the unchanged supply curve.',
 };
 
 const SALT_TAX: Graph = {
@@ -104,8 +129,8 @@ const SALT_TAX: Graph = {
   elements: [
     { kind: 'area', points: [[0, 4.44], [4.06, 4.44], [4.06, 5.94], [0, 5.94]], color: 'green', label: 'A' },
     { kind: 'area', points: [[4.06, 5.94], [4.06, 4.44], [5, 5]], color: 'red', label: 'B', labelAt: [4.4, 5.05] },
-    { kind: 'line', points: [[0, 10], [10, 0]], color: 'blue', label: 'Demand', labelSide: 'above-left' },
-    { kind: 'line', points: [[0, 2], [10, 8]], color: 'orange', label: 'Supply', labelSide: 'below-left' },
+    { kind: 'line', points: [[0, 10], [10, 0]], color: 'blue', label: 'Demand', labelSide: 'above-right', labelAt: 0.75 },
+    { kind: 'line', points: [[0, 2], [10, 8]], color: 'orange', label: 'Supply', labelSide: 'below-right', labelAt: 0.8 },
     { kind: 'line', points: [[0, 3.5], [10, 9.5]], color: 'orange', dashed: true, label: 'Supply + tax', labelSide: 'above-left' },
     { kind: 'point', at: [5, 5], color: 'gray' },
   ],
@@ -121,12 +146,24 @@ const RENT_CEILING: Graph = {
     { kind: 'line', points: [[6, 1400], [14, 200]], color: 'blue', label: 'Demand (after the rise)', labelSide: 'above-right', labelAt: 0.15 },
     { kind: 'line', points: [[6, 133], [11, 1050]], color: 'orange', label: 'Supply', labelSide: 'right' },
     { kind: 'line', points: [[6, 500], [14, 500]], color: 'red', dashed: true, label: 'Ceiling €500', labelSide: 'above-left' },
-    { kind: 'point', at: [8, 500], label: '8,000 let', labelSide: 'below-left', color: 'orange' },
-    { kind: 'point', at: [12, 500], label: '12,000 wanted', labelSide: 'below-right', color: 'blue' },
+    { kind: 'point', at: [8, 500], label: '8,000 let', labelSide: 'below-right', color: 'orange' },
+    { kind: 'point', at: [12, 500], label: '12,000 wanted', labelSide: 'below-left', color: 'blue' },
     { kind: 'point', at: [9.8, 830], label: 'Clearing: €830', labelSide: 'right', color: 'purple' },
-    { kind: 'point', at: [8, 1100], label: 'WTP €1,100', labelSide: 'left', color: 'blue' },
+    { kind: 'point', at: [8, 1100], label: 'WTP €1,100', labelSide: 'above-right', color: 'blue' },
   ],
   caption: 'Lines drawn straight through the text\'s numbers. At the ceiling, landlords let 8,000 tenancies but 12,000 people want one: excess demand. Trade happens on the short side of the market.',
+};
+
+/** For questions: without saying which quantity is let and which is wanted. */
+const RENT_QUESTION: Graph = {
+  ...RENT_CEILING,
+  elements: [
+    { kind: 'line', points: [[6, 1400], [14, 200]], color: 'blue', label: 'Demand (after the rise)', labelSide: 'above-right', labelAt: 0.15 },
+    { kind: 'line', points: [[6, 133], [11, 1050]], color: 'orange', label: 'Supply', labelSide: 'right' },
+    { kind: 'line', points: [[6, 500], [14, 500]], color: 'red', dashed: true, label: 'Ceiling €500', labelSide: 'above-left' },
+    { kind: 'point', at: [8, 500], label: '8,000', labelSide: 'below-right', color: 'orange' },
+    { kind: 'point', at: [12, 500], label: '12,000', labelSide: 'below-left', color: 'blue' },
+  ],
 };
 
 export const w5: WeekContent = {
@@ -380,7 +417,7 @@ export const w5: WeekContent = {
             id: 'w5b2-02',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each. It bakes 120.',
-            graph: BAKERY,
+            graph: BAKERY_QUESTION,
             prompt: 'What is its producer surplus at that quantity?',
             options: ['€102', '€85', '€282', '€153'],
             answer: 0,
@@ -390,7 +427,7 @@ export const w5: WeekContent = {
             id: 'w5b2-03',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
-            graph: BAKERY,
+            graph: BAKERY_QUESTION,
             prompt: 'If the market price rose to €2.80, how many loaves would it bake?',
             options: ['180', '120', '60', '240'],
             answer: 0,
@@ -399,7 +436,7 @@ export const w5: WeekContent = {
             id: 'w5b2-04',
             type: 'choice',
             context: 'A bakery can sell any number of loaves at €2.35. It can bake up to 120 loaves at a marginal cost of €1.50 each and 60 more at €2.60 each.',
-            graph: BAKERY,
+            graph: BAKERY_QUESTION,
             prompt: 'Below which price would the bakery stop baking altogether?',
             options: ['€1.50', '€2.35', '€2.60', '€1.00'],
             answer: 0,
@@ -630,7 +667,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b5-02',
             type: 'choice',
-            graph: BAKERY,
+            graph: BAKERY_QUESTION,
             prompt: 'Which line in the graph is the bakery\'s supply curve?',
             options: ['Its marginal cost curve', 'The horizontal price line', 'The market demand curve', 'The edge of the green area'],
             answer: 0,
@@ -639,7 +676,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b5-03',
             type: 'truefalse',
-            graph: BAKERY,
+            graph: BAKERY_QUESTION,
             statement: 'If the price rose to €2.80, the bakery would bake 180 loaves.',
             answer: true,
             explanation: 'At €2.80 the extra 60 loaves (MC €2.60) also add to profit.',
@@ -647,7 +684,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b5-04',
             type: 'choice',
-            graph: HATS,
+            graph: HATS_BEFORE,
             prompt: 'Hats become more fashionable. What moves in the graph?',
             options: ['Demand shifts; we move along supply', 'Supply shifts; we move along demand', 'Both curves shift by the same amount', 'Neither curve moves, only the price'],
             answer: 0,
@@ -664,7 +701,7 @@ export const w5: WeekContent = {
           {
             id: 'w5b5-06',
             type: 'choice',
-            graph: RENT_CEILING,
+            graph: RENT_QUESTION,
             prompt: 'At the ceiling of €500, who decides how many tenancies are let?',
             options: ['Landlords: trade is on the short side', 'Tenants: 12,000 tenancies are let', 'The city, which also fixes the quantity', 'Nobody: the market clears at €500'],
             answer: 0,

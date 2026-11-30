@@ -157,7 +157,7 @@ export function LessonRunner({ items, isReview, onClose, onFinish, label }: Prop
             <Text style={styles.contextText}>{exercise.context}</Text>
           </View>
         ) : null}
-        {exercise.graph ? <GraphView graph={exercise.graph} /> : null}
+        {exercise.graph ? <GraphView graph={exercise.graph} hideCaption={status === 'answering'} /> : null}
         {/* Keyed by position so a repeated exercise starts fresh and reshuffles. */}
         <View
           key={`${pos}-${key}`}

@@ -88,7 +88,7 @@ export interface GraphAxis {
 
 interface GraphBase {
   title?: string;
-  /** Shown below the graph: what it shows, and whether it is a sketch. */
+  /** Shown below the graph: what it shows, and whether it is a sketch. In a question only after answering. */
   caption?: string;
 }
 

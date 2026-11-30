@@ -10,7 +10,7 @@ const SPINNING_HOURS: Graph = {
   title: 'Hours to spin 100 lbs of cotton',
   categories: ['By hand\n(India)', "Crompton's mule\n(1780)", "Roberts' mule\n(1825)"],
   series: [{ label: 'Hours', values: [10000, 2000, 125], color: 'orange' }],
-  y: { label: 'Hours of work', max: 10000, ticks: [0, 2500, 5000, 7500, 10000] },
+  y: { label: 'Hours of work', max: 12000, ticks: [0, 3000, 6000, 9000, 12000] },
   caption: 'As British machines improved and transport got cheaper, British yarn undercut Indian producers even in India.',
 };
 

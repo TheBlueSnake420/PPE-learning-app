@@ -16,9 +16,15 @@ const BANANA_AXES = {
 };
 
 const BANANA_LINES: GraphElement[] = [
-  { kind: 'line', points: [[0, 400], [100, 400]], color: 'blue', label: 'Price $400', labelSide: 'above-right', labelAt: 0.12 },
+  { kind: 'line', points: [[0, 400], [100, 400]], color: 'blue', label: 'Price $400', labelSide: 'below-right', labelAt: 0.02 },
   { kind: 'line', points: [[20, 250], [100, 450]], color: 'orange', label: 'MPC', labelSide: 'above-left' },
-  { kind: 'line', points: [[20, 282.1], [100, 806]], color: 'red', label: 'MSC = MPC + MEC', labelSide: 'left' },
+  { kind: 'line', points: [[20, 282.1], [100, 806]], color: 'red', label: 'MSC = MPC + MEC', labelSide: 'above-left' },
+];
+
+/** For questions: without what MSC is made of. */
+const BANANA_LINES_QUESTION: GraphElement[] = [
+  ...BANANA_LINES.slice(0, 2),
+  { kind: 'line', points: [[20, 282.1], [100, 806]], color: 'red', label: 'MSC', labelSide: 'above-left' },
 ];
 
 const POLLUTION: Graph = {
@@ -26,11 +32,12 @@ const POLLUTION: Graph = {
   title: 'Bananas and pollution (sketch)',
   ...BANANA_AXES,
   elements: [
-    { kind: 'area', points: [[38, 400], [80, 400], [80, 675]], color: 'red', label: 'DWL', labelAt: [73, 560] },
+    { kind: 'area', points: [[38, 400], [80, 400], [80, 675]], color: 'red', label: 'DWL', labelAt: [74, 500] },
     ...BANANA_LINES,
     { kind: 'arrow', from: [80, 410], to: [80, 665], color: 'purple', label: 'MEC $275', labelSide: 'right' },
-    { kind: 'point', at: [80, 400], label: 'Growers: 80,000 t', labelSide: 'above-left', color: 'orange' },
-    { kind: 'point', at: [38, 400], label: 'Efficient: 38,000 t', labelSide: 'below-right', color: 'red' },
+    { kind: 'point', at: [80, 400], color: 'orange' },
+    { kind: 'text', at: [82, 300], text: 'Growers: 80,000', color: 'orange' },
+    { kind: 'point', at: [38, 400], label: 'Efficient: 38,000', labelSide: 'above-left', color: 'red' },
   ],
   caption:
     'Sketch: straight lines through the model\'s numbers. Growers produce where price = MPC (80,000 tons); the efficient output is where price = MSC (38,000 tons). The triangle is the deadweight loss of producing too much.',
@@ -41,7 +48,7 @@ const POLLUTION_PQ: Graph = {
   title: 'Bananas and pollution (sketch)',
   ...BANANA_AXES,
   elements: [
-    ...BANANA_LINES,
+    ...BANANA_LINES_QUESTION,
     { kind: 'point', at: [80, 400], label: 'P', labelSide: 'below', color: 'purple' },
     { kind: 'point', at: [38, 400], label: 'Q', labelSide: 'above-left', color: 'purple' },
   ],
@@ -53,12 +60,22 @@ const PIGOU_TAX: Graph = {
   ...BANANA_AXES,
   elements: [
     ...BANANA_LINES,
-    { kind: 'line', points: [[20, 355], [100, 555]], color: 'orange', dashed: true, label: 'MPC + tax', labelSide: 'above-left', labelAt: 0.6 },
-    { kind: 'arrow', from: [38, 300], to: [38, 394], color: 'purple', label: 'Tax $105', labelSide: 'left' },
-    { kind: 'point', at: [38, 400], label: 'With the tax: 38,000 t', labelSide: 'below-right', color: 'purple' },
+    { kind: 'line', points: [[24, 365], [100, 555]], color: 'orange', dashed: true, label: 'MPC + tax', labelSide: 'above-left' },
+    { kind: 'arrow', from: [38, 300], to: [38, 394], color: 'purple' },
+    { kind: 'text', at: [39, 215], text: 'Tax $105', color: 'purple' },
+    { kind: 'point', at: [38, 400], label: 'Growers: 38,000', labelSide: 'above-left', color: 'purple' },
   ],
   caption:
     'Sketch. The tax equals the marginal external cost at the efficient output ($400 − $295). Growers now face MPC + tax and choose 38,000 tons.',
+};
+
+const PIGOU_QUESTION: Graph = {
+  ...PIGOU_TAX,
+  elements: [
+    ...BANANA_LINES_QUESTION,
+    { kind: 'line', points: [[24, 365], [100, 555]], color: 'orange', dashed: true, label: 'MPC + tax', labelSide: 'above-left' },
+    { kind: 'point', at: [38, 400], label: '38,000 t', labelSide: 'above-left', color: 'purple' },
+  ],
 };
 
 const RADIO_AXES = {
@@ -760,15 +777,16 @@ export const w6: WeekContent = {
           {
             id: 'w6b6-02',
             type: 'choice',
-            graph: POLLUTION,
+            graph: POLLUTION_PQ,
             prompt: 'What does the vertical gap between MSC and MPC show?',
             options: ['The marginal external cost', 'The growers\' profit per ton', 'The world price of bananas', 'The deadweight loss in total'],
             answer: 0,
+            explanation: 'MSC = MPC + MEC, so the gap is the MEC: $275 a ton at P.',
           },
           {
             id: 'w6b6-03',
             type: 'choice',
-            graph: PIGOU_TAX,
+            graph: PIGOU_QUESTION,
             prompt: 'Why does a tax of $105 a ton lead growers to 38,000 tons?',
             options: ['It equals the MEC at the efficient output', 'It equals the world price of bananas', 'It equals the growers\' fixed costs', 'It removes the external cost at any output'],
             answer: 0,
@@ -789,11 +807,12 @@ export const w6: WeekContent = {
             prompt: 'What is area B?',
             options: ['The broadcaster\'s revenue', 'The listeners\' remaining surplus', 'The cost of making the programme', 'The deadweight loss'],
             answer: 0,
+            explanation: '6,000 listeners pay $6 each: $36,000.',
           },
           {
             id: 'w6b6-06',
             type: 'truefalse',
-            graph: RADIO,
+            graph: RADIO_ABC,
             statement: 'Because an extra listener costs nothing, letting all 10,000 listen for free is Pareto efficient.',
             answer: true,
             explanation: 'Every listener with a positive WTP gains and nobody loses; the question is how to pay the fixed cost.',

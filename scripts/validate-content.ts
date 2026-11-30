@@ -1,9 +1,10 @@
 import { courses } from '../src/content';
-import { followUpWarnings, lengthCueWarnings, validateCourses } from '../src/content/validate';
+import { followUpWarnings, graphGiveawayWarnings, lengthCueWarnings, validateCourses } from '../src/content/validate';
 
 const problems = validateCourses(courses);
 const warnings = lengthCueWarnings(courses);
 const followUps = followUpWarnings(courses);
+const giveaways = graphGiveawayWarnings(courses);
 
 let lessons = 0;
 let exercises = 0;
@@ -24,6 +25,11 @@ if (warnings.length > 0) {
 if (followUps.length > 0) {
   console.warn(`${followUps.length} warning(s) - follow-up question without a context:`);
   for (const w of followUps) console.warn(`  - ${w}`);
+}
+
+if (giveaways.length > 0) {
+  console.warn(`${giveaways.length} warning(s) - graph shows the answer:`);
+  for (const w of giveaways) console.warn(`  - ${w}`);
 }
 
 if (problems.length > 0) {

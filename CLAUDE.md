@@ -32,8 +32,8 @@ Student notes: `source-material/` also holds revision notes by last year's stude
 
 Graphs are data, drawn by `src/components/GraphView.tsx` with react-native-svg (`Graph` in `src/content/types.ts`): `plot` graphs (lines, curves `y = f(x)`, shaded areas, points with guides, arrows, text) and `bars`. A study section shows its `graphs` after its paragraphs; an exercise's `graph` sits above the question. Week files define their graphs as constants at the top and reuse them in sections and exercises (often a labelled version for the summary and an A/B/C or P/Q version for questions). Rules:
 - Use the course's own numbers. Where the material gives only a point or two, draw straight lines through them and say "sketch" in the title or caption; never present invented data as real. Illustrative numbers (e.g. the funfair scores) must be called illustrative.
-- Do not attach a graph to a question if it shows the answer; use an unlabelled version or a separate graph question.
-- Keep line labels short (put formulas in the caption) and check new graphs in the web preview for overlapping labels; `labelSide` and `labelAt` (0-1 along a line) move labels.
+- Do not attach a graph to a question if it shows the answer in its title, a label or a marked point; use a neutral version (named `..._QUESTION`, `..._PQ`, `..._ABC`) or a separate graph question. Captions are safe: a question shows its graph's caption only after answering, so a question must not need its caption either. `npm run check` warns when a title or label spells out the answer, but it only catches literal matches.
+- Keep line labels short (put formulas in the caption) and look at every new graph in the web preview for labels that overlap or sit on a line; `labelSide` and `labelAt` (0-1 along a line) move labels. Next to a falling line use `above-right` or `below-left`, next to a rising line `above-left` or `below-right`; where two lines cross at a point, use a separate `text` element.
 - `npm run check` validates graphs (axes, ticks, points on the axes, curves finite). Each Microeconomics week has a "Graphs: ..." Basics lesson built around reading graphs.
 
 ## Delivery

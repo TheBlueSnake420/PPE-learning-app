@@ -22,10 +22,23 @@ const STEAM_SHARE: Graph = {
     'The lecture\'s table (Crafts 2004, from Kanefsky): 5,000 of 85,000 horsepower in 1760, 35,000 of 170,000 in 1800, 160,000 of 340,000 in 1830. Points joined by straight lines.',
 };
 
+/** For questions: without the comparison with water. */
+const STEAM_QUESTION: Graph = {
+  ...STEAM_SHARE,
+  elements: [
+    { kind: 'line', points: [[1760, 5.9], [1800, 20.6], [1830, 47.1], [1870, 90], [1907, 98]], color: 'orange' },
+    { kind: 'point', at: [1760, 5.9], label: '6%', labelSide: 'above', color: 'orange' },
+    { kind: 'point', at: [1800, 20.6], label: '≈20%', labelSide: 'above-left', color: 'orange' },
+    { kind: 'point', at: [1830, 47.1], label: '47%', labelSide: 'right', color: 'orange' },
+    { kind: 'point', at: [1870, 90], label: '≈90%', labelSide: 'below-right', color: 'orange' },
+    { kind: 'point', at: [1907, 98], label: '98%', labelSide: 'below', color: 'orange' },
+  ],
+};
+
 const ARKWRIGHT_RETURNS: Graph = {
   type: 'bars',
   title: 'Annual return on an Arkwright mill, 1780s',
-  categories: ['England', 'France', 'India'],
+  categories: ['England', 'France', 'India\n(under 1%)'],
   series: [{ label: 'Return', values: [40, 9, 1], color: 'blue' }],
   y: { label: 'Rate of return', max: 50, ticks: [0, 10, 20, 30, 40, 50], suffix: '%' },
   caption: 'India: under 1% (drawn as 1%). Machines that saved dear labour paid only where wages were high relative to capital and energy.',
@@ -48,11 +61,11 @@ const KUZNETS: Graph = {
   y: { label: 'Inequality', max: 10 },
   elements: [
     { kind: 'curve', f: (x) => 2 + 6.4 * Math.sin((Math.PI * x) / 10), from: 0, to: 10, color: 'purple' },
-    { kind: 'text', at: [1.6, 2.6], text: 'Agrarian: poor,', color: 'gray' },
-    { kind: 'text', at: [1.6, 1.6], text: 'fairly equal', color: 'gray' },
+    { kind: 'text', at: [2.4, 1.6], text: 'Agrarian: poor,', color: 'gray' },
+    { kind: 'text', at: [2.4, 0.7], text: 'fairly equal', color: 'gray' },
     { kind: 'text', at: [5, 9.3], text: 'Early industrialisation', color: 'gray' },
-    { kind: 'text', at: [8.4, 2.6], text: 'Industry, education,', color: 'gray' },
-    { kind: 'text', at: [8.4, 1.6], text: 'welfare spread', color: 'gray' },
+    { kind: 'text', at: [7.6, 1.6], text: 'Industry, education,', color: 'gray' },
+    { kind: 'text', at: [7.6, 0.7], text: 'welfare spread', color: 'gray' },
   ],
   caption: 'Sketch of the inverted U described in the text (from student notes): inequality first rises, then falls as an economy industrialises.',
 };
@@ -869,7 +882,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b8-01',
             type: 'choice',
-            graph: STEAM_SHARE,
+            graph: STEAM_QUESTION,
             prompt: 'Around which year did steam supply as much stationary power as water?',
             options: ['1830', '1760', '1800', '1907'],
             answer: 0,
@@ -877,7 +890,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b8-02',
             type: 'truefalse',
-            graph: STEAM_SHARE,
+            graph: STEAM_QUESTION,
             statement: 'By 1800 steam had replaced water as the main source of power in British factories.',
             answer: false,
             explanation: 'In 1800 steam supplied only about a fifth of stationary power; water still drove most factories.',
@@ -885,7 +898,7 @@ export const w3: WeekContent = {
           {
             id: 'w3b8-03',
             type: 'choice',
-            graph: STEAM_SHARE,
+            graph: STEAM_QUESTION,
             prompt: 'What does the slow spread of steam show about general-purpose technologies?',
             options: ['Their payoff can come decades after invention', 'They spread within a few years of invention', 'They replace older technologies at once', 'They only ever matter in mining'],
             answer: 0,

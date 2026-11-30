@@ -37,7 +37,7 @@ const MANUFACTURING_SHARES: Graph = {
 
 const WELFARE_RATIOS: Graph = {
   type: 'bars',
-  title: 'Labourers\' living standards (Allen)',
+  title: 'Labourers\' living standards (Allen, approximate)',
   categories: ['London and\nAmsterdam', 'Rest of Europe\n(e.g. Florence)'],
   series: [
     { label: '15th century', values: [4, 4], color: 'blue' },
@@ -53,9 +53,9 @@ const MALTHUS: Graph = {
   x: { label: 'Population', max: 12 },
   y: { label: 'Real wage', max: 12 },
   elements: [
-    { kind: 'line', points: [[1, 9], [9.5, 0.5]], color: 'blue', label: 'Old technology', labelSide: 'below-left', labelAt: 0.25 },
+    { kind: 'line', points: [[1, 9], [9.5, 0.5]], color: 'blue', label: 'Old technology', labelSide: 'below-left', labelAt: 0.9 },
     { kind: 'line', points: [[2, 11], [11.5, 1.5]], color: 'green', label: 'New technology', labelSide: 'above-right', labelAt: 0.25 },
-    { kind: 'line', points: [[0, 4], [12, 4]], color: 'gray', dashed: true, label: 'Subsistence', labelSide: 'below-left', labelAt: 0.98 },
+    { kind: 'line', points: [[0, 4], [12, 4]], color: 'gray', dashed: true, label: 'Subsistence', labelSide: 'below-right', labelAt: 0.02 },
     { kind: 'arrow', from: [6, 4.3], to: [6, 6.7], color: 'purple' },
     { kind: 'arrow', from: [6.4, 6.6], to: [8.7, 4.3], color: 'purple' },
     { kind: 'point', at: [6, 4], label: 'A', labelSide: 'below', color: 'blue' },

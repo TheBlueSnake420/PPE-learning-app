@@ -48,12 +48,15 @@ const KARIM_CHOICE: Graph = {
   title: "Karim's best choice",
   ...KARIM_AXES,
   elements: [
-    { kind: 'line', points: [[0, 720], [24, 0]], color: 'blue', label: 'Budget constraint', labelSide: 'above-right', labelAt: 0.22 },
-    { kind: 'curve', f: karimCurve(19965), from: 11.3, to: 24, color: 'purple', label: 'Indifference curve', labelSide: 'above-left', labelAt: 0.97 },
+    { kind: 'line', points: [[0, 720], [24, 0]], color: 'blue', label: 'Budget constraint', labelSide: 'below-left', labelAt: 0.42 },
+    { kind: 'curve', f: karimCurve(19965), from: 11.3, to: 24, color: 'purple', label: 'Indifference curve', labelSide: 'right', labelAt: 0.09 },
     { kind: 'point', at: [17, 210], label: 'E: 17 h, €210', labelSide: 'above-right', color: 'purple', guides: true },
   ],
   caption: 'At E the indifference curve touches the budget constraint: MRS = MRT = 30. Higher curves are not feasible; lower ones are worse.',
 };
+
+/** For questions: the title does not say that E is the best choice. */
+const KARIM_CHOICE_QUESTION: Graph = { ...KARIM_CHOICE, title: 'A budget constraint and an indifference curve' };
 
 const WAGE_RISE: Graph = {
   type: 'plot',
@@ -78,7 +81,7 @@ const SUMMER_JOB: Graph = {
   x: { label: 'Free days (of 70)', max: 70, ticks: [0, 10, 20, 30, 40, 50, 60, 70] },
   y: { label: 'Consumption ($)', max: 9200, ticks: [0, 2000, 4000, 6000, 8000], prefix: '$' },
   elements: [
-    { kind: 'line', points: [[0, 6300], [70, 0]], color: 'blue', label: '$90 a day', labelSide: 'below', labelAt: 0.62 },
+    { kind: 'line', points: [[0, 6300], [70, 0]], color: 'blue', label: '$90 a day', labelSide: 'below-left', labelAt: 0.75 },
     { kind: 'line', points: [[0, 7300], [70, 1000]], color: 'orange', dashed: true, label: '+ $1,000 gift', labelSide: 'above-right', labelAt: 0.75 },
     { kind: 'line', points: [[0, 9100], [70, 0]], color: 'green', label: '$130 a day', labelSide: 'above-right', labelAt: 0.12 },
     { kind: 'point', at: [34, 3240], label: '34 days', labelSide: 'below-left', color: 'blue' },
@@ -98,9 +101,22 @@ const TWO_GOODS: Graph = {
     { kind: 'area', points: [[0, 0], [0, 10], [20, 0]], color: 'gray', label: 'Feasible set', labelAt: [5, 2.5] },
     { kind: 'line', points: [[0, 10], [20, 0]], color: 'blue', label: 'y = 10 − ½x', labelSide: 'above-right', labelAt: 0.45 },
     { kind: 'point', at: [0, 10], label: 'All on y: 10', labelSide: 'right', color: 'blue' },
-    { kind: 'point', at: [20, 0], label: 'All on x: 20', labelSide: 'above-left', color: 'blue' },
+    { kind: 'point', at: [20, 0], color: 'blue' },
+    { kind: 'text', at: [15.2, 0.45], text: 'All on x: 20', color: 'blue' },
   ],
   caption: 'The slope, −p_x / p_y = −½, is minus the MRT: giving up one unit of y buys two units of x.',
+};
+
+/** For questions: without the equation on the line. */
+const TWO_GOODS_QUESTION: Graph = {
+  ...TWO_GOODS,
+  elements: [
+    { kind: 'area', points: [[0, 0], [0, 10], [20, 0]], color: 'gray', label: 'Feasible set', labelAt: [5, 2.5] },
+    { kind: 'line', points: [[0, 10], [20, 0]], color: 'blue' },
+    { kind: 'point', at: [0, 10], label: 'All on y: 10', labelSide: 'right', color: 'blue' },
+    { kind: 'point', at: [20, 0], color: 'blue' },
+    { kind: 'text', at: [15.2, 0.45], text: 'All on x: 20', color: 'blue' },
+  ],
 };
 
 const SUBSTITUTES: Graph = {
@@ -117,6 +133,9 @@ const SUBSTITUTES: Graph = {
   caption: 'With one-to-one substitutes, indifference curves are straight lines, and the best choice is often a corner: all on the cheaper good.',
 };
 
+/** For questions: without naming the kind of preferences. */
+const SUBSTITUTES_QUESTION: Graph = { ...SUBSTITUTES, title: 'Indifference curves (sketch)' };
+
 const COMPLEMENTS: Graph = {
   type: 'plot',
   title: 'Perfect complements (sketch)',
@@ -130,6 +149,15 @@ const COMPLEMENTS: Graph = {
     { kind: 'line', points: [[3, 4.4], [3, 3], [4.4, 3]], color: 'purple' },
   ],
   caption: 'L-shaped indifference curves: an extra right shoe on its own adds nothing. The corners lie on the line where the goods come in pairs.',
+};
+
+/** For questions: without naming the kind of preferences or the goods. */
+const COMPLEMENTS_QUESTION: Graph = {
+  ...COMPLEMENTS,
+  title: 'Indifference curves (sketch)',
+  x: { label: 'Good x', max: 4.5, ticks: [0, 1, 2, 3, 4] },
+  y: { label: 'Good y', max: 4.5, ticks: [0, 1, 2, 3, 4] },
+  caption: 'Perfect complements, such as left and right shoes: an extra unit of one good alone adds nothing. The corners lie on the line where the goods come in pairs.',
 };
 
 export const w2: WeekContent = {
@@ -706,7 +734,7 @@ export const w2: WeekContent = {
             id: 'w2b5-07',
             type: 'choice',
             context: 'Income is €100, p_x = €5 and p_y = €10, so the budget constraint is y = 10 − ½x.',
-            graph: TWO_GOODS,
+            graph: TWO_GOODS_QUESTION,
             prompt: 'What is the MRT in that example?',
             options: ['½, the price ratio p_x / p_y', '2, the price ratio p_y / p_x', '10, income divided by p_y', '20, income divided by p_x'],
             answer: 0,
@@ -738,7 +766,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b6-02',
             type: 'choice',
-            graph: KARIM_CHOICE,
+            graph: KARIM_CHOICE_QUESTION,
             prompt: 'What is true at point E?',
             options: ['MRS = MRT: the curve just touches the line', 'MRS > MRT: he would like more free time', 'MRS < MRT: he would like to work more', 'E lies inside the feasible set'],
             answer: 0,
@@ -764,7 +792,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b6-05',
             type: 'choice',
-            graph: TWO_GOODS,
+            graph: TWO_GOODS_QUESTION,
             prompt: 'What is the slope of this budget constraint, and what does it mean?',
             options: ['−½: one unit of y buys two of x', '−2: one unit of x buys two of y', '−10: income divided by p_y', '−20: income divided by p_x'],
             answer: 0,
@@ -772,7 +800,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b6-06',
             type: 'choice',
-            graph: COMPLEMENTS,
+            graph: COMPLEMENTS_QUESTION,
             prompt: 'What kind of preferences do these L-shaped indifference curves show?',
             options: ['Perfect complements', 'Perfect substitutes', 'Quasi-linear preferences', 'Diminishing MRS'],
             answer: 0,
@@ -780,7 +808,7 @@ export const w2: WeekContent = {
           {
             id: 'w2b6-07',
             type: 'truefalse',
-            graph: SUBSTITUTES,
+            graph: SUBSTITUTES_QUESTION,
             statement: 'With straight-line indifference curves like these, the best choice is often a corner solution.',
             answer: true,
             explanation: 'If the goods are perfect substitutes, you spend everything on the cheaper one.',

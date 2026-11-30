@@ -1,4 +1,4 @@
-import type { Graph, WeekContent } from '../../types';
+import type { Graph, GraphElement, WeekContent } from '../../types';
 
 // Teaching week 2 - Strategic interactions, social dilemmas, and the rules of the game
 // Sources: The Economy 2.0: Microeconomics (CORE Econ 2023), Units 4 and 5, and the lecture slides
@@ -20,11 +20,14 @@ const ANGELA_BOOK: Graph = {
     { kind: 'point', at: [16, 32], label: 'Bargaining: 32', labelSide: 'left', color: 'green' },
     { kind: 'point', at: [16, 23], label: 'Contract: 23', labelSide: 'left', color: 'orange' },
     { kind: 'point', at: [16, 15], label: 'Forced: 15', labelSide: 'left', color: 'red' },
-    { kind: 'point', at: [19.5, 23], label: 'N: 23', labelSide: 'right', color: 'purple' },
+    { kind: 'point', at: [19.5, 23], label: 'N: 23', labelSide: 'left', color: 'purple' },
   ],
   caption:
     "At 8 hours of work (16 hours of free time) output is 46 bushels. Angela gets 15 under forced labour, 23 under a take-it-or-leave-it contract and 32 with legislation plus bargaining; Bruno gets the rest. Contract N: 4.5 hours of work, output 35, 23 for Angela. The frontier is drawn straight between the book's production numbers.",
 };
+
+/** Feasible allocations in the coercion figure: between the frontier and the survival constraint. */
+const COERCION_AREA: GraphElement = { kind: 'area', points: [[1, 10.6], [1.5, 10.6], [2, 10.6], [2.5, 10.6], [3, 10.6], [3.5, 10.6], [4, 10.6], [4.5, 10.6], [5, 10.59], [5.5, 10.59], [6, 10.59], [6.5, 10.58], [7, 10.57], [7.5, 10.56], [8, 10.55], [8.5, 10.53], [9, 10.51], [9.5, 10.48], [10, 10.45], [10.5, 10.41], [11, 10.36], [11.5, 10.3], [12, 10.23], [12.5, 10.15], [13, 10.06], [13.5, 9.95], [14, 9.82], [14.5, 9.68], [15, 9.52], [15.5, 9.33], [16, 9.12], [16.5, 8.88], [17, 8.61], [17.5, 8.31], [18, 7.97], [18.5, 7.6], [19, 7.19], [19.5, 6.73], [20, 6.22], [20.5, 5.66], [21, 5.05], [21.5, 4.38], [22, 3.65], [22, 3.15], [21.5, 3.15], [21, 3.15], [20.5, 3.16], [20, 3.17], [19.5, 3.19], [19, 3.22], [18.5, 3.25], [18, 3.29], [17.5, 3.33], [17, 3.38], [16.5, 3.44], [16, 3.5], [15.5, 3.57], [15, 3.64], [14.5, 3.72], [14, 3.81], [13.5, 3.9], [13, 4], [12.5, 4.1], [12, 4.21], [11.5, 4.33], [11, 4.45], [10.5, 4.58], [10, 4.72], [9.5, 4.86], [9, 5], [8.5, 5.15], [8, 5.31], [7.5, 5.48], [7, 5.65], [6.5, 5.82], [6, 6.01], [5.5, 6.19], [5, 6.39], [4.5, 6.59], [4, 6.79], [3.5, 7.01], [3, 7.23], [2.5, 7.45], [2, 7.68], [1.5, 7.92], [1, 8.16]], color: 'blue', label: 'Feasible', labelAt: [6, 8.2] };
 
 const LECTURE_COERCION: Graph = {
   type: 'plot',
@@ -32,15 +35,56 @@ const LECTURE_COERCION: Graph = {
   x: { label: "Angela's free time (hours)", max: 24, ticks: [0, 4, 8, 13, 16, 20, 24] },
   y: { label: 'Bushels of grain', max: 12, ticks: [0, 2, 4, 6, 8, 10, 12] },
   elements: [
-    { kind: 'area', points: [[1, 10.6], [1.5, 10.6], [2, 10.6], [2.5, 10.6], [3, 10.6], [3.5, 10.6], [4, 10.6], [4.5, 10.6], [5, 10.59], [5.5, 10.59], [6, 10.59], [6.5, 10.58], [7, 10.57], [7.5, 10.56], [8, 10.55], [8.5, 10.53], [9, 10.51], [9.5, 10.48], [10, 10.45], [10.5, 10.41], [11, 10.36], [11.5, 10.3], [12, 10.23], [12.5, 10.15], [13, 10.06], [13.5, 9.95], [14, 9.82], [14.5, 9.68], [15, 9.52], [15.5, 9.33], [16, 9.12], [16.5, 8.88], [17, 8.61], [17.5, 8.31], [18, 7.97], [18.5, 7.6], [19, 7.19], [19.5, 6.73], [20, 6.22], [20.5, 5.66], [21, 5.05], [21.5, 4.38], [22, 3.65], [22, 3.15], [21.5, 3.15], [21, 3.15], [20.5, 3.16], [20, 3.17], [19.5, 3.19], [19, 3.22], [18.5, 3.25], [18, 3.29], [17.5, 3.33], [17, 3.38], [16.5, 3.44], [16, 3.5], [15.5, 3.57], [15, 3.64], [14.5, 3.72], [14, 3.81], [13.5, 3.9], [13, 4], [12.5, 4.1], [12, 4.21], [11.5, 4.33], [11, 4.45], [10.5, 4.58], [10, 4.72], [9.5, 4.86], [9, 5], [8.5, 5.15], [8, 5.31], [7.5, 5.48], [7, 5.65], [6.5, 5.82], [6, 6.01], [5.5, 6.19], [5, 6.39], [4.5, 6.59], [4, 6.79], [3.5, 7.01], [3, 7.23], [2.5, 7.45], [2, 7.68], [1.5, 7.92], [1, 8.16]], color: 'blue', label: 'Feasible', labelAt: [6, 8.2] },
+    COERCION_AREA,
     { kind: 'curve', f: (x) => 10.6 * (1 - (x / 24) ** 4.85), from: 0, to: 24, color: 'blue', label: 'Feasible frontier', labelSide: 'above', labelAt: 0.35 },
-    { kind: 'curve', f: (x) => 4 - 0.2025 * (x - 13) + 0.012 * (x - 13) ** 2, from: 1, to: 24, color: 'red', dashed: true, label: 'Survival constraint', labelSide: 'below-right', labelAt: 0.12 },
+    { kind: 'curve', f: (x) => 4 - 0.2025 * (x - 13) + 0.012 * (x - 13) ** 2, from: 1, to: 24, color: 'red', dashed: true, label: 'Survival constraint', labelSide: 'below-left', labelAt: 0.45 },
     { kind: 'point', at: [13, 10.06], label: 'A', labelSide: 'above-right', color: 'blue' },
-    { kind: 'point', at: [13, 4], label: 'B', labelSide: 'below-left', color: 'red' },
-    { kind: 'arrow', from: [13, 4.3], to: [13, 9.7], color: 'purple', label: 'Bruno ≈ 6', labelSide: 'right' },
+    { kind: 'point', at: [13, 4], label: 'B', labelSide: 'below-right', color: 'red' },
+    { kind: 'arrow', from: [13, 4.3], to: [13, 9.7], color: 'purple' },
+    { kind: 'text', at: [15.9, 6], text: 'Bruno ≈ 6', color: 'purple' },
   ],
   caption:
     "Sketch of the lecture's figure (shapes approximate). Feasible allocations lie below the frontier and above Angela's survival constraint. Bruno takes the most where both curves have the same slope (MRS = MRT): at 13 hours of free time output is about 10 bushels, of which Angela gets about 4.",
+};
+
+const COERCION_FRONTIER: GraphElement = {
+  kind: 'curve',
+  f: (x) => 10.6 * (1 - (x / 24) ** 4.85),
+  from: 0,
+  to: 24,
+  color: 'blue',
+  label: 'Feasible frontier',
+  labelSide: 'above',
+  labelAt: 0.35,
+};
+
+const survival = (x: number) => 4 - 0.2025 * (x - 13) + 0.012 * (x - 13) ** 2;
+
+/** For questions: without the size of Bruno's share. */
+const COERCION_QUESTION: Graph = {
+  ...LECTURE_COERCION,
+  title: 'Coercion (sketch)',
+  elements: [
+    COERCION_AREA,
+    COERCION_FRONTIER,
+    { kind: 'curve', f: survival, from: 1, to: 24, color: 'red', dashed: true, label: 'Survival constraint', labelSide: 'below-left', labelAt: 0.45 },
+    { kind: 'point', at: [13, 10.06], label: 'A', labelSide: 'above-right', color: 'blue' },
+    { kind: 'point', at: [13, 4], label: 'B', labelSide: 'below-right', color: 'red' },
+    { kind: 'arrow', from: [13, 4.3], to: [13, 9.7], color: 'purple' },
+    { kind: 'text', at: [15.2, 6], text: 'Bruno', color: 'purple' },
+  ],
+};
+
+/** For the question which constraint the dashed curve is. */
+const COERCION_UNNAMED: Graph = {
+  ...COERCION_QUESTION,
+  elements: [
+    COERCION_AREA,
+    COERCION_FRONTIER,
+    { kind: 'curve', f: survival, from: 1, to: 24, color: 'red', dashed: true },
+    { kind: 'point', at: [13, 10.06], label: 'A', labelSide: 'above-right', color: 'blue' },
+    { kind: 'point', at: [13, 4], label: 'B', labelSide: 'below-left', color: 'red' },
+  ],
 };
 
 const LECTURE_BARGAIN: Graph = {
@@ -905,8 +949,8 @@ export const w3: WeekContent = {
           {
             id: 'w3b8-04',
             type: 'choice',
-            graph: LECTURE_COERCION,
-            prompt: 'Under coercion, which constraint takes the place of Angela\'s reservation indifference curve?',
+            graph: COERCION_UNNAMED,
+            prompt: 'Under coercion, the dashed curve takes the place of Angela\'s reservation indifference curve. Which constraint is it?',
             options: ['Her biological survival constraint', 'The feasible frontier', 'Bruno\'s budget constraint', 'The Pareto efficiency curve'],
             answer: 0,
           },
@@ -1132,7 +1176,7 @@ export const w3: WeekContent = {
             id: 'w3a4-05',
             type: 'choice',
             context: 'In the lecture\'s coercion figure, at 13 hours of free time output is about 10 bushels and Angela\'s survival constraint is about 4 bushels.',
-            graph: LECTURE_COERCION,
+            graph: COERCION_QUESTION,
             prompt: 'About how much does Bruno get there, and why does he pick this point?',
             options: ['About 6: there MRS on the survival constraint equals MRT', 'About 10: he takes all the grain that Angela produces', 'About 4: he matches what Angela gets', 'About 6: there Angela\'s free time is at its lowest'],
             answer: 0,
