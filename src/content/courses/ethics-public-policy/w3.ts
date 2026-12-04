@@ -3,7 +3,8 @@ import type { WeekContent } from '../../types';
 // Week 3 - Kantian ethics
 // Sources: lecture "Kantian Ethics" (26 Nov 2026; given in week 2 as the preview of week 3),
 // readings Kant, Groundwork of the Metaphysics of Morals, section II (4:406-4:424) and
-// O'Neill (1993) "Kantian approaches to some famine problems"; the week 3 reading questions.
+// O'Neill (1993) "Kantian approaches to some famine problems"; the week 3 reading questions;
+// week 3 seminars A (Kant) and B (O'Neill, essay structure).
 
 export const w3: WeekContent = {
   topic: {
@@ -25,6 +26,8 @@ export const w3: WeekContent = {
       'Formula of the end in itself: treat humanity, in yourself and others, never merely as a means but always also as an end.',
       'Using someone as a mere means: acting on a maxim they could not in principle consent to, as in deception and coercion. That is unjust.',
       'Treating people as ends also requires beneficence: supporting their capacity for autonomous action. Faced with hunger, Kantians cannot do everything, but may not do nothing.',
+      'Seminar: the categorical imperative follows from its form. A law without any condition leaves only one content: your maxims must be fit to be universal laws.',
+      'Seminar: an argumentative essay states its main argument in the introduction, with a section-by-section overview, and defends it step by step. An argumentative outline lists the argument and its steps in order.',
     ],
     sections: [
       {
@@ -97,7 +100,6 @@ export const w3: WeekContent = {
           'A maxim is the subjective principle on which someone acts, as opposed to the objective principle (the practical law) on which everyone ought to act.',
           'Four examples. (1) Suicide from self-love when life promises more trouble than pleasure: a nature whose law destroyed life through the very feeling meant to preserve it would contradict itself. (2) A lying promise to borrow money you cannot repay: if everyone did this, nobody would believe promises, so promising, and the maxim itself, would become impossible. (3) Letting your talents rust in favour of pleasure: a world like that could exist, but a rational being cannot will it, since it necessarily wills its capacities to be developed. (4) Refusing to help others in need: humanity could survive like that, but you cannot will it, because you would rob yourself of the help you will one day need.',
           'The canon of moral judgement: we must be able to will that our maxim become a universal law. Some maxims cannot even be thought as a universal law without contradiction; they violate strict (perfect) duties, which allow no exception in favour of inclination. Others can be thought but not willed without the will contradicting itself; they violate wide (imperfect, meritorious) duties. When we break a duty, we do not really will our maxim to be universal: we want an exception for ourselves.',
-          'The test as a procedure (a common way to set it out; the course\'s own slide is not yet available): state your maxim; imagine it as a universal law that everyone follows; check whether it can even be thought without contradiction (if not, it breaks a perfect duty); if it can, check whether you can will it without your will contradicting itself (if not, it breaks an imperfect duty); only a maxim that passes both is permissible.',
         ],
       },
       {
@@ -140,6 +142,28 @@ export const w3: WeekContent = {
           'Hunger nearby. Welfare states owe much to utilitarian thinking. Some rights theorists object that welfare is unjust to taxpayers and creates dependence. Reply: fair taxes leave the rich great liberty while securing a decent minimum for the poor, and nothing creates dependence like hunger and homelessness. Kantians want welfare designed to leave recipients in charge of their lives, plus beneficence: charity alone is too capricious, justice alone too little. There is no social justice in one country: our activism may be local, but our thinking may not be.',
         ],
       },
+      {
+        heading: 'Seminar: the will, imperatives and testing maxims (Kant)',
+        paragraphs: [
+          'Seminar A practised close reading of the Groundwork. A warm-up question was why Kant does not base his theory on empirical investigation (see "why morality must come from reason" above). Tips for close reading: read the passage on your own first; for each sentence, work out what it means and how it relates to the sentences before and after it; mark where a new point or a new step begins; pin down the concepts and distinctions together; and write the argument down in your own words, as bullet points.',
+          'The passage studied was the one on the will and imperatives (pp. 24-25). The concepts to pin down: the will, the distinction between subjective and objective principles, necessitation and the imperative. Then the categories of imperatives: hypothetical imperatives of skill and of prudence, and what it means for an imperative to be categorical.',
+          'The derivation of the categorical imperative (p. 31) goes from its form to its content. The categorical imperative contains a law. Since an action is morally right or wrong depending on the principle the agent acts on, maxims must conform to this law, so the imperative also contains the necessity that the maxim conform. The law must hold always and for everyone, so it can contain no condition. What is left as its content? Only that your principles of action must themselves be like laws: always and universally applicable. Hence: act only in accordance with that maxim through which you can at the same time will that it become a universal law.',
+          'The seminar\'s recap of the test: (1) formulate a maxim that states your reason for acting; (2) imagine it as a universal law of nature that governs all rational agents; (3a) ask whether the maxim can even be conceived as a universal law. If not, you have a perfect duty not to act on it ("never keep a promise when that benefits my self-interest"). (3b) If it can, ask whether you could rationally will it as a universal law. If not, you have an imperfect duty not to act on it ("never help others with their ends, only pursue my own goals"). A maxim that passes both is universalisable, and acting on it is permissible.',
+          'Practice: in groups, formulate and test maxims for four policies: refusing asylum to refugees; low tax rates for foreign (non-domestic) companies; not complying with judgments of the International Court of Justice; and a pharmaceutical company hiring former politicians to gain influence ("revolving door" politics). Does the maxim lead to a contradiction, and of which kind? The seminar added a caution: a complete Kantian view of such political questions also needs Kant\'s political philosophy, not only the Groundwork.',
+        ],
+      },
+      {
+        heading: 'Seminar: humanity, aid and essay structure (O\'Neill)',
+        paragraphs: [
+          'Seminar B applied the Formula of Humanity. Questions: what it means to treat someone as a mere means; an example of an action and of a policy that does this (not one from the text or lecture); what treating someone as an end involves, with a concrete example; and why duties of beneficence are selective (see "treating others as ends" above).',
+          'Sweatshop labour: is it a practice of treating people as mere means, and is it therefore wrong? The reading\'s test applies: could the workers in principle consent to the terms, or does the deal only work because they have no real alternative?',
+          'Aid and autonomy: some development aid focuses on family planning or population control to reduce poverty. When would that be problematic, and when desirable, from a Kantian view? Points to weigh: incentives for sterilisation; the type of contraceptive (how long it works, how easily it can be stopped); access to reliable information; and whether people can raise the families they want. A Kantian line of thought (not on the slides): reliable information and methods people can stop when they choose support autonomy, while incentives that play on poverty come close to "an offer you can\'t refuse", and the reading rejects imposed population control.',
+          'A contest in groups listed the similarities and differences between Kantian and utilitarian approaches to famine (see "Kantian versus utilitarian reasoning" above).',
+          'Essay structure. The course essay is argumentative: it does not merely report what others think, and it does not save your own point for the very end. Be clear about your argument from the start and defend it, using other theories as building blocks. The introduction states the main argument and gives a substantive, section-by-section overview; the main body defends the argument step by step; the conclusion repeats the main argument. There are no formal "methods", "results" or "discussion" sections, and no cliffhangers: it is not a novel.',
+          'In the main body, sections have substantive titles. Every section makes one point and every paragraph makes one point, all contributing to the main argument. A paragraph states its point, explains it and, if necessary, illustrates it. The first sentence of a section or paragraph shows what it is about, and signal words connect the paragraphs.',
+          'An argumentative outline clarifies the structure of the paper for yourself: in bullet points, in a logical order, the main argument and the argumentative steps, optionally with section headings. In the skills practice, pairs outlined an essay on whether the Kantian view of obligations in times of famine is right, compared with the utilitarian view, and then swapped outlines with another pair.',
+        ],
+      },
     ],
     keyTerms: [
       { term: 'Analytic vs synthetic', definition: 'Analytic: true because it is part of the concept ("a bachelor is unmarried"). Synthetic: true for reasons outside the concept.' },
@@ -165,6 +189,10 @@ export const w3: WeekContent = {
       { term: 'Justice vs beneficence (Kantian)', definition: 'Justice: never deceive or coerce (perfect duty). Beneficence: selectively support others\' autonomy (imperfect duty).' },
       { term: 'Biological vs biographical life', definition: 'Being alive versus having a life to lead, with the means for autonomous action.' },
       { term: 'Top-down vs bottom-up development', definition: 'Projects imposed on the poor versus projects that build on local capacities for self-help.' },
+      { term: 'Close reading', definition: 'Working through a passage sentence by sentence, marking where each new point starts, and restating the argument in your own words.' },
+      { term: 'Revolving door politics', definition: 'Former politicians moving into jobs at companies that want influence over policy.' },
+      { term: 'Argumentative essay', definition: 'An essay that states its own main argument from the start and defends it step by step, using other theories as building blocks.' },
+      { term: 'Argumentative outline', definition: 'Bullet points, in logical order, giving the main argument and the steps that support it, optionally with section headings.' },
     ],
     readings: [
       'Kant, I. (1785). Groundwork of the Metaphysics of Morals, section II (4:406-4:424), trans. M. Gregor. Cambridge University Press.',
@@ -647,6 +675,107 @@ export const w3: WeekContent = {
           },
         ],
       },
+      {
+        id: 'w3-b7',
+        title: 'Seminar: maxims, humanity and the essay',
+        topicId: 'w3-kantian-ethics',
+        exercises: [
+          {
+            id: 'w3b7-01',
+            type: 'choice',
+            prompt: 'In the derivation of the categorical imperative, why can its law contain no condition?',
+            options: [
+              'It must hold always and for everyone',
+              'It must leave room for each person\'s goals',
+              'It is learned from experience, case by case',
+              'It binds only those who want to be moral',
+            ],
+            answer: 0,
+            explanation: 'A condition would make it hypothetical. With no condition left, the only content is that maxims must be fit to be universal laws.',
+          },
+          {
+            id: 'w3b7-02',
+            type: 'order',
+            prompt: 'Put the derivation of the categorical imperative from its form in order',
+            items: [
+              'The categorical imperative contains a law',
+              'Maxims must conform to that law',
+              'The law holds for everyone, so it has no condition',
+              'Only the universality of law is left as its content',
+              'Act only on maxims you can will as universal laws',
+            ],
+          },
+          {
+            id: 'w3b7-03',
+            type: 'match',
+            prompt: 'Match the maxim to its verdict under the universal law test',
+            pairs: [
+              ['Never keep a promise when breaking it suits me', 'Cannot be conceived: perfect duty'],
+              ['Never help others, only pursue my own goals', 'Cannot be willed: imperfect duty'],
+              ['A maxim that passes both questions', 'Universalisable: permissible'],
+            ],
+          },
+          {
+            id: 'w3b7-04',
+            type: 'multi',
+            prompt: 'Which close-reading steps did the seminar recommend?',
+            options: [
+              'Read the passage on your own first',
+              'Work out each sentence and how it links to the others',
+              'Mark where a new point or step begins',
+              'Write the argument down in your own words',
+              'Skip the sentences that seem obscure',
+              'Start from a summary of the passage found online',
+            ],
+            answers: [0, 1, 2, 3],
+          },
+          {
+            id: 'w3b7-05',
+            type: 'multi',
+            prompt: 'Which points did the seminar raise for judging family planning in development aid from a Kantian view?',
+            options: [
+              'Incentives for sterilisation',
+              'How long a contraceptive works and how easily it is stopped',
+              'Access to reliable information',
+              'Whether people can raise the families they want',
+              'The total number of births prevented',
+              'The cost of the programme per person reached',
+            ],
+            answers: [0, 1, 2, 3],
+            explanation: 'The Kantian standard is people\'s capacity for autonomous action, not totals or cost-effectiveness.',
+          },
+          {
+            id: 'w3b7-06',
+            type: 'truefalse',
+            statement: 'A philosophy essay should keep its main argument for the conclusion, to build suspense.',
+            answer: false,
+            explanation: 'State the main argument in the introduction, with an overview of the sections, and defend it step by step. It is not a novel: no cliffhangers.',
+          },
+          {
+            id: 'w3b7-07',
+            type: 'match',
+            prompt: 'Match the part of the essay to what it does',
+            pairs: [
+              ['Introduction', 'Main argument and section-by-section overview'],
+              ['Main body', 'Defends the argument step by step'],
+              ['Conclusion', 'Repeats the main argument'],
+            ],
+          },
+          {
+            id: 'w3b7-08',
+            type: 'choice',
+            prompt: 'How should a paragraph in the main body of the essay be built?',
+            options: [
+              'State the point, explain it, illustrate it if needed',
+              'Open with a quotation, then summarise the reading',
+              'Make several points, then draw one conclusion',
+              'Raise a question and leave it for the reader',
+            ],
+            answer: 0,
+            explanation: 'Each paragraph makes one point; its first sentence shows what it is about, and signal words connect it to the next.',
+          },
+        ],
+      },
     ],
   },
 
@@ -890,6 +1019,82 @@ export const w3: WeekContent = {
             statement: 'On the Kantian account, charity alone is an adequate response to poverty.',
             answer: false,
             explanation: 'Charity is too capricious; justice is needed too. And justice alone, as in rights-based views, is not enough either.',
+          },
+        ],
+      },
+      {
+        id: 'w3-a5',
+        title: 'Seminar: Kant and policy',
+        topicId: 'w3-kantian-ethics',
+        exercises: [
+          {
+            id: 'w3a5-01',
+            type: 'choice',
+            context: 'A seminar exercise: test the maxim "To attract foreign companies, we will set lower tax rates than other countries."',
+            prompt: 'Why might this maxim fail the universal law test?',
+            options: [
+              'Its advantage depends on other countries not doing the same',
+              'Lower taxes always reduce the total welfare of the country',
+              'Companies cannot consent to the tax rates they are offered',
+              'A tax policy is not a maxim, so the test does not apply',
+            ],
+            answer: 0,
+            explanation: 'One possible analysis (not on the slides): if every country undercuts the others, no country can be lower than the rest, so the maxim defeats itself. The test picks out making yourself the exception. And governments have maxims too, as O\'Neill notes.',
+          },
+          {
+            id: 'w3a5-02',
+            type: 'choice',
+            context: 'A seminar exercise: test the maxim "We will ignore judgments of the International Court of Justice whenever they go against us."',
+            prompt: 'Universalised, what happens to this maxim?',
+            options: [
+              'Judgments would bind no one, so there is nothing left to ignore',
+              'States would win more cases, so all of them would be better off',
+              'Courts would rule more carefully, which is only a good result',
+              'Nothing changes, since courts have no moral standing anyway',
+            ],
+            answer: 0,
+            explanation: 'One possible analysis (not on the slides), like the false promise: the maxim relies on a practice of binding judgments that it would destroy if everyone acted on it, a contradiction in conception. The seminar warned that a full Kantian view also needs his political philosophy.',
+          },
+          {
+            id: 'w3a5-03',
+            type: 'choice',
+            prompt: 'On O\'Neill\'s account, what decides whether sweatshop labour uses workers as mere means?',
+            options: [
+              'Whether the workers could in principle consent to the terms',
+              'Whether the wages are below the average in the country',
+              'Whether the products are sold to consumers in rich countries',
+              'Whether total welfare rises because the jobs exist at all',
+            ],
+            answer: 0,
+            explanation: 'Using someone as a means is not wrong in itself. It becomes using them as a mere means when the deal only works through deception or coercion, such as an offer they cannot refuse.',
+          },
+          {
+            id: 'w3a5-04',
+            type: 'open',
+            prompt: 'Formulate a maxim for refusing asylum to refugees and test it with the universal law test. Which kind of contradiction, if any, do you find?',
+            keyPoints: [
+              'A maxim with an action and a reason, e.g. refusing asylum whenever admitting refugees costs us something',
+              'Universalised: every state refuses asylum in such cases',
+              'Conceivable as a universal law, so no contradiction in conception',
+              'Not willable: anyone may one day need refuge, so the will contradicts itself (imperfect duty)',
+              'Caveats: the verdict depends on how the maxim is described, and a full view needs Kant\'s political philosophy',
+            ],
+            modelAnswer:
+              'One possible answer (the seminar did not give one). Maxim: "We will refuse asylum to refugees whenever admitting them would cost us something." Universalised, every state refuses asylum whenever it is costly. Such a world can be conceived without contradiction: states would simply turn refugees away, so there is no contradiction in conception and no perfect duty. But can a rational agent will it? Like Kant\'s example of never helping others, it rules out help that anyone, including the citizens of the refusing state, may one day need, so willing it would contradict what we necessarily will for ourselves: a contradiction in the will, giving an imperfect duty not to act on the maxim. Two caveats: a narrower description of the maxim might pass (Hegel\'s worry about how general a maxim should be), and the seminar warned that a complete Kantian answer to a political question also needs Kant\'s political philosophy.',
+          },
+          {
+            id: 'w3a5-05',
+            type: 'open',
+            prompt: 'Under which conditions could a family planning programme in development aid be problematic, and when could it be desirable, from a Kantian perspective?',
+            keyPoints: [
+              'The standard is people\'s capacity for autonomous action, not total welfare or numbers',
+              'Incentives for sterilisation can exploit poverty: close to an offer one cannot refuse',
+              'Methods people can stop when they choose keep them in control; long-acting or irreversible ones less so',
+              'Reliable information is needed for genuine consent',
+              'Desirable when it helps people have the families they want; imposed population control is rejected',
+            ],
+            modelAnswer:
+              'A Kantian judges the programme by whether it treats people as ends: it must not use them as mere means through deception or coercion, and beneficence should support their capacity for autonomous action. It becomes problematic when incentives for sterilisation work on desperation, so that poor people accept an "offer they can\'t refuse"; when the methods are long-acting or hard to stop, which takes later choices out of people\'s hands; when people lack reliable information, so they cannot really consent; and when its aim is population targets rather than people\'s own plans, as in imposed population control, which O\'Neill rejects. It is desirable when it offers voluntary, well-explained contraceptive services that people can stop when they wish, and helps them raise the families they themselves want. O\'Neill lists contraceptive services among the things that extend autonomy. (This applies the readings; the seminar posed the question without an answer.)',
           },
         ],
       },

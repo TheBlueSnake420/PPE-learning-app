@@ -352,20 +352,6 @@ export const w2: WeekContent = {
             answer: 0,
           },
           {
-            id: 'w2b1-02',
-            type: 'multi',
-            prompt: 'Which are typical assumptions about indifference curves?',
-            options: [
-              'They slope downward',
-              'Higher curves mean higher utility',
-              'They do not cross',
-              'They become flatter to the right',
-              'They are straight lines',
-              'They can cross when preferences change',
-            ],
-            answers: [0, 1, 2, 3],
-          },
-          {
             id: 'w2b1-03',
             type: 'choice',
             prompt: 'What does the marginal rate of substitution (MRS) measure?',

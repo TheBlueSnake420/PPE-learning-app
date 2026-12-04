@@ -1,8 +1,9 @@
 import type { WeekContent } from '../../types';
 
 // Week 4 - Virtue ethics
-// Sources: readings Aristotle, Nicomachean Ethics books I-II (a modern colloquial translation) and
-// Hursthouse (1991) "Virtue theory and abortion"; the week 4 reading questions. No lecture slides yet.
+// Sources: lecture "Virtue Ethics" (3 Dec 2026; given in week 3 as the preview of week 4), readings
+// Aristotle, Nicomachean Ethics books I-II (a modern colloquial translation; the lecture says to skip
+// book I, chapter 6) and Hursthouse (1991) "Virtue theory and abortion"; the week 4 reading questions.
 
 export const w4: WeekContent = {
   topic: {
@@ -10,8 +11,13 @@ export const w4: WeekContent = {
     week: 4,
     title: 'Virtue ethics',
     summary:
-      'Flourishing as the highest human good, how we acquire virtues of character through habit, virtue as a mean relative to us, and how a modern virtue theory answers its critics and approaches abortion.',
+      'Character before action: flourishing as the highest human good, how we acquire virtues of character through habit, virtue as a mean relative to us, and how a modern virtue theory answers its critics and approaches abortion.',
     keyPoints: [
+      'Lecture: virtue ethics looks at character before action. A good action is what a virtuous person would do in the circumstances; virtues are stable dispositions to act, feel and think that a human being needs to flourish.',
+      'Lecture: outwardly right action is not enough. The virtuous person gets conviction, action and feeling right; the continent person acts rightly against their feelings; the incontinent person knows what is right but does not do it; the evil person gets all three wrong.',
+      'Lecture: each virtue is a mean between a deficiency and an excess. It is not an exact midpoint and it is relative to us, but objective for a given person, and an excellence, not mediocrity.',
+      'Lecture: flourishing (eudaimonia) is doing the human task well: using reason and living socially. The virtues are partly what flourishing consists of, and fortune also plays a role.',
+      'Lecture: virtue grows through upbringing (habit, moral exemplars, pleasure and pain) and needs practical wisdom. Main objections: situationism and lack of guidance.',
       'The highest good is flourishing (eudaimonia): chosen for its own sake, never for anything else, and on its own enough to make a life lacking nothing.',
       'Function argument: the human task is activity of the soul in line with reason; the human good is such activity expressing virtue, over a complete life.',
       'Statesmanship aims at the human good for the whole city; laws aim to make citizens good by habituating them.',
@@ -23,12 +29,66 @@ export const w4: WeekContent = {
     ],
     sections: [
       {
+        heading: 'Lecture: the core of virtue ethics',
+        paragraphs: [
+          'Virtue ethics looks first at character, not at actions. In Hursthouse\'s formulation: a good action is the action a virtuous person would take in the circumstances; a virtuous person is someone who has and exercises the virtues; and the virtues are stable character traits, dispositions to act, feel and think in certain ways, that a human being needs to flourish and live well. Examples are courage, honesty and kindness. The lecture opened with a cloud of character words, some virtues and some vices: kind, honest, fair, generous, rash, callous, shameless, gluttonous.',
+          'Virtue ethics is a family of theories, found in several parts of the world. The lecture focused on Aristotelian and neo-Aristotelian virtue ethics, as a rival to Kantian and utilitarian ethics.',
+          'History. Aristotle (384-322 BC) set out what was the standard approach to ethics in Greek antiquity, later taken up in Christian versions. Its rivals, deontological and consequentialist theories, arrived late and then drove virtue ethics off the scene. It revived in the 20th century through a "wartime quartet" of philosophers, Anscombe, Foot, Midgley and Murdoch, in reaction to the reductive analysis of moral language that dominated ethics. Their point: ethical concepts cannot be understood without an understanding of human wellbeing.',
+        ],
+      },
+      {
+        heading: 'Lecture: what is a virtue?',
+        paragraphs: [
+          'In general, a virtue of x is a trait that makes x good at its task: the virtue of a knife is that it is sharp. Virtues of character are stable traits that make a person good. A virtue runs deep: an honest person is honest in every part of life.',
+          'Outwardly correct action is not enough. Doing a generous thing does not yet make someone generous: they must know what they are doing, choose the act for what it is, act from a constant character, and have the right feelings. A virtue is a disposition to feel, act and think. It is active, reliable and characteristic of the person, and it develops and persists over time.',
+          'Behind this lies Aristotle\'s view of the soul, with a rational and an irrational part. The irrational part holds drives and temptations, which respond to reason without being reason, and emotions. In a perfectly virtuous person the parts are in harmony. Judged by reasoned conviction, action and feeling, there are four types: the virtuous person gets all three right; the continent person (enkrates) has the right conviction and acts on it, but against their feelings; the incontinent person (akrates) has the right conviction but neither acts nor feels accordingly; the evil person gets all three wrong.',
+          'But is it not admirable to resist strong temptation? It depends on why someone is tempted. If the temptation comes from misfortune or a difficult situation, yes; if it comes from bad character traits, no. The lecture compared two stories of a dropped purse to make the point.',
+        ],
+      },
+      {
+        heading: 'Lecture: the doctrine of the mean',
+        paragraphs: [
+          'Every virtue is a mean between a deficiency (too little) and an excess (too much), in feeling, thinking and acting. The lecture\'s examples, with the field each concerns: cowardice, courage, recklessness (dealing with dangers); miserliness, generosity, extravagance (spending on friends and family); meanness, kindness, people-pleasing (interacting with people); apathy, composure, irritability (feeling and expressing anger); negligence, caring, overbearingness (taking care of dependants); arrogance, modesty, excessive modesty (describing your achievements).',
+          'The mean is not a mathematically exact midpoint: generosity lies closer to extravagance than to miserliness. It is a midpoint relative to us: temperance means something different for a wrestler and for a professor. But for a given person the mean is objective, and it is not mediocrity but excellence.',
+          'Are the virtues the same all over the world? Nussbaum argues that each virtue belongs to a sphere of human life, such as dealing with dangers or caring for dependants, and these spheres are universal in human lives. What exactly a virtue requires of us may still differ between cultures; piety is an example.',
+          'So the question "What should I do?" becomes: what would be the kind, honest or faithful thing to do? On this view the answer is not derived from states of affairs, nor from the right rules to follow. Annas defends this as the right way of thinking about virtue, and also the ordinary one.',
+        ],
+      },
+      {
+        heading: 'Lecture: human flourishing',
+        paragraphs: [
+          'Virtues make something good at its task, so what is the human task? Human flourishing: eudaimonia. Think of a flourishing oak. The idea rests on Aristotelian teleology: everything in nature has a goal or task, a telos. There is natural goodness and there are natural defects, measured not by averages but by what it is to function well, to be a good specimen. Nature itself sets the standard: this is called naturalism.',
+          'The specifically human task is not mere biological life, nor the instincts we share with animals, but using reason and living socially. Eudaimonia is flourishing in the use of reason and in living socially. The virtues are partly constitutive of it, and fortune also plays a role.',
+          'Geach put it this way: human beings need virtues as bees need stings. The virtues are necessary to thrive as a member of our species. Promising and trust, for instance, are necessary for human life, so a person who is not trustworthy suffers from a "natural defect".',
+          'Objections to grounding ethics in teleology come from evolutionary biology, and from our capacity for choice: if we can choose, why should our nature set the standard for us? Reply: the focus is precisely on our capacity for practical reason. Our task is to be good at making choices.',
+          'Virtue ethics is sometimes read as promoting ethical behaviour for selfish reasons. The lecture calls this a misunderstanding of eudaimonia and of how it relates to the virtues, which are part of what flourishing is.',
+        ],
+      },
+      {
+        heading: 'Lecture: upbringing and practical wisdom',
+        paragraphs: [
+          'Children are open to receiving virtue but do not yet have it. Upbringing forms it through habit, through moral exemplars, and by shaping what we take pleasure and pain in.',
+          'Virtue is impossible without practical wisdom (phronesis), which comes with experience of life. It lets us estimate consequences better (so courage does not become recklessness) and reflect critically, so that virtuous action is intelligent. The slides illustrated this with pictures only: bravery (an action-film hero beside hospital staff) and kindness, honesty and faithfulness (a scene from a children\'s story).',
+          'Young people often cannot get it right. Hursthouse counts this as a strength of the theory: think of whom you would go to for advice. She is critical of theories with "catch-all" principles.',
+          'The habit involved is a skill, not a routine: a routine is thoughtless, a practical skill is reasoned and creative. You become virtuous by acting virtuously. How can that be true, if virtue should come first and action second? The lecture\'s example: learning to stand up for yourself.',
+        ],
+      },
+      {
+        heading: 'Lecture: virtue ethics and policy, and objections',
+        paragraphs: [
+          'For Aristotle, ethics leads into statesmanship (political science): policies are evaluated by their contribution to virtue and flourishing. Today virtue ethics is used in professional ethics, climate ethics and education. An example: after the 2008 financial crash the UK set up a Banking Standards Board. Its member banks acknowledged that some firms had let themselves, their customers and the industry down, and the Board aims to raise standards of behaviour and competence by giving member banks independent challenge and support.',
+          'Objection 1, situationism: social psychology suggests there are no lasting character traits, and that how people act depends on the situation, such as haste, hunger or place. Virtue ethicists reply that this misunderstands what a virtue is.',
+          'Objection 2, lack of guidance: it is not always clear what the virtues require. Hursthouse replies that this assumes the wrong condition of adequacy: ethical decisions are difficult, and theories should reflect that.',
+          'For week 4: Aristotle\'s Nicomachean Ethics (with lecture notes; skip chapter 6 of book I) and Hursthouse\'s "Virtue Theory and Abortion". The Wednesday seminar works on an argumentative outline for the essay: the main argument and the supporting arguments in the order of writing, plus the structure of the essay, or alternatively sub-questions with working answers. Then peer review and questions for the teachers.',
+        ],
+      },
+      {
         heading: 'Reading: the highest good (Aristotle, book I)',
         paragraphs: [
           'Every skill, inquiry, action and choice aims at some good. Goals form hierarchies: bridle-making serves horsemanship, which serves generalship, and the higher goals are more valuable. If there is something we want for its own sake, for which we want everything else, it must be the highest good, otherwise our choices would run on forever and be pointless. Knowing it is like giving an archer a target.',
           'The most authoritative science is statesmanship (politics): it decides which sciences a city needs, uses all the others and makes the laws. So its goal is the human good. Achieving it for a whole city is finer and more divine than for one person.',
           'Ethics is not an exact science: claims hold "for the most part" and can only be given in rough outline, and an educated person asks for no more precision than the subject allows. Young people are poor students of ethics: they lack experience of life and tend to follow their emotions, and the aim is to act well, not just to know. Good habits from one\'s upbringing are the starting point.',
-          'Everyone calls the highest good flourishing (eudaimonia, doing well), but people disagree about what it is. Pleasure gives a life fit for grazing cattle. Honour is too superficial: it depends on those who give it, and people seek it to be assured of their own goodness. Virtue alone is incomplete: a good person could be asleep all their life or suffer terrible misfortunes. Money is only a means. Nor is the good a single Platonic Form: "good" is used in many different senses, and a Form of the Good would be useless for doctors or carpenters.',
+          'Everyone calls the highest good flourishing (eudaimonia, doing well), but people disagree about what it is. Pleasure gives a life fit for grazing cattle. Honour is too superficial: it depends on those who give it, and people seek it to be assured of their own goodness. Virtue alone is incomplete: a good person could be asleep all their life or suffer terrible misfortunes. Money is only a means.',
           'The highest good must be final: chosen for itself and never for the sake of something else. Honour, pleasure, intellect and virtue are chosen for themselves and also for the sake of flourishing, but nobody wants to flourish for their sake. It must also be self-sufficient: on its own it makes a life desirable and lacking nothing, including family, friends and fellow citizens, since humans are social by nature.',
         ],
       },
@@ -101,7 +161,15 @@ export const w4: WeekContent = {
       { term: 'Conditions for virtuous action', definition: 'Acting knowingly, choosing the act for its own sake, and acting from a stable character.' },
       { term: 'Disposition (state of character)', definition: 'How one stands towards one\'s feelings; virtues and vices are dispositions, not emotions or capacities.' },
       { term: 'Mean relative to us', definition: 'The right amount for this person and situation, not an arithmetic midpoint.' },
-      { term: 'Practical wisdom', definition: 'The intellectual virtue that determines the mean in particular situations.' },
+      { term: 'Practical wisdom (phronesis)', definition: 'The intellectual virtue, grown from experience, that determines the mean in particular situations; without it there is no virtue.' },
+      { term: 'Continence (enkrateia)', definition: 'Acting rightly from reasoned conviction while one\'s feelings pull the other way.' },
+      { term: 'Incontinence (akrasia)', definition: 'Knowing what is right but not doing it, giving in to drives or emotions.' },
+      { term: 'Doctrine of the mean', definition: 'Every virtue is a midpoint between a deficiency and an excess: not an exact middle, relative to us, yet objective for a given person.' },
+      { term: 'Spheres of virtue', definition: 'Areas found in every human life, such as dealing with dangers or caring for dependants; each virtue belongs to one (Nussbaum).' },
+      { term: 'Telos (teleology)', definition: 'The goal or task of each thing in nature; things are good as they perform it well.' },
+      { term: 'Natural goodness and natural defect', definition: 'Functioning well, or failing to, as a member of one\'s species; measured by a good specimen, not by averages.' },
+      { term: 'Moral exemplar', definition: 'A person whose example teaches virtue, part of a good upbringing.' },
+      { term: 'Situationism', definition: 'Objection from social psychology: how people act depends on the situation (haste, hunger, place), not on lasting character traits.' },
       { term: 'Virtue theory (P1)', definition: 'An action is right if and only if it is what a virtuous agent would characteristically do in the circumstances.' },
       { term: 'Virtue (P2)', definition: 'A character trait a human being needs to flourish or live well.' },
       { term: 'V-rules', definition: 'Rules from virtue and vice terms: "act honestly", "do not act cruelly".' },
@@ -109,7 +177,7 @@ export const w4: WeekContent = {
       { term: 'Familiar biological facts', definition: 'Common facts about pregnancy and birth, as opposed to metaphysical claims about the status of the fetus.' },
     ],
     readings: [
-      'Aristotle. Nicomachean Ethics, books I-II.',
+      'Aristotle. Nicomachean Ethics, books I-II (skip book I, chapter 6).',
       'Hursthouse, R. (1991). Virtue Theory and Abortion. Philosophy & Public Affairs 20(3): 223-246.',
     ],
   },
@@ -119,6 +187,221 @@ export const w4: WeekContent = {
     title: 'Virtue ethics',
     description: 'Week 4 · Flourishing, habit and the mean',
     lessons: [
+      {
+        id: 'w4-b5',
+        title: 'Lecture: what a virtue is',
+        topicId: 'w4-virtue-ethics',
+        exercises: [
+          {
+            id: 'w4b5-01',
+            type: 'choice',
+            prompt: 'In the account of virtue ethics used in the lecture, what makes an action good?',
+            options: [
+              'It is what a virtuous person would do in the circumstances',
+              'It produces the greatest happiness for everyone affected',
+              'It follows a rule that holds for all rational beings',
+              'It is what the laws and customs of your society require',
+            ],
+            answer: 0,
+            explanation: 'A virtuous person has and exercises the virtues: stable traits a human being needs to flourish.',
+          },
+          {
+            id: 'w4b5-02',
+            type: 'match',
+            prompt: 'Match each type of person to their profile',
+            pairs: [
+              ['Virtuous', 'Right conviction, action and feeling'],
+              ['Continent (enkrates)', 'Acts rightly, against their feelings'],
+              ['Incontinent (akrates)', 'Knows what is right but does not do it'],
+              ['Evil', 'Wrong conviction, action and feeling'],
+            ],
+          },
+          {
+            id: 'w4b5-03',
+            type: 'multi',
+            prompt: 'What does it take to be generous, beyond doing a generous thing?',
+            options: [
+              'Knowing what you are doing',
+              'Choosing the act for what it is',
+              'Acting from a constant character',
+              'Having the right feelings while doing it',
+              'Being praised for it by others',
+              'Getting a good result from it',
+            ],
+            answers: [0, 1, 2, 3],
+          },
+          {
+            id: 'w4b5-04',
+            type: 'choice',
+            prompt: 'Is it admirable to resist a strong temptation, according to the lecture?',
+            options: [
+              'Yes if it comes from misfortune, not from bad character',
+              'Always: resisting temptation is the height of virtue',
+              'Never: a virtuous person feels no temptation at all',
+              'Only when other people can see that you resist it',
+            ],
+            answer: 0,
+            explanation: 'Temptation caused by a hard situation is no fault of character; temptation that comes from bad traits shows the person is not yet virtuous.',
+          },
+          {
+            id: 'w4b5-05',
+            type: 'match',
+            prompt: 'Match the virtue to the field of life it concerns',
+            pairs: [
+              ['Courage', 'Dealing with dangers'],
+              ['Composure', 'Feeling and expressing anger'],
+              ['Caring', 'Taking care of dependants'],
+              ['Modesty', 'Describing your achievements'],
+            ],
+          },
+          {
+            id: 'w4b5-06',
+            type: 'choice',
+            prompt: 'Where does generosity lie between miserliness and extravagance?',
+            options: [
+              'Closer to extravagance than to miserliness',
+              'Exactly halfway between the two vices',
+              'Closer to miserliness than to extravagance',
+              'Outside the range between the two vices',
+            ],
+            answer: 0,
+            explanation: 'The mean is not a mathematically exact midpoint.',
+          },
+          {
+            id: 'w4b5-07',
+            type: 'truefalse',
+            statement: 'Aiming at the mean means aiming at mediocrity.',
+            answer: false,
+            explanation: 'The mean is excellence. It is relative to us (temperance differs for a wrestler and a professor), but objective for a given person.',
+          },
+          {
+            id: 'w4b5-08',
+            type: 'choice',
+            prompt: 'What does the lecture say is universal about the virtues?',
+            options: [
+              'The spheres of life that each virtue is about',
+              'The exact behaviour that each virtue requires',
+              'The names that languages give to each virtue',
+              'The list of virtues that religions teach',
+            ],
+            answer: 0,
+            explanation: 'Nussbaum: spheres such as dealing with dangers or caring for dependants occur in every human life; what a virtue requires (e.g. piety) can differ.',
+          },
+        ],
+      },
+      {
+        id: 'w4-b6',
+        title: 'Lecture: flourishing, wisdom and policy',
+        topicId: 'w4-virtue-ethics',
+        exercises: [
+          {
+            id: 'w4b6-01',
+            type: 'choice',
+            prompt: 'What does Aristotelian teleology hold?',
+            options: [
+              'Everything in nature has a goal or task',
+              'Nature has causes but no goals at all',
+              'Only human beings have goals, not plants',
+              'Each species aims only at surviving longest',
+            ],
+            answer: 0,
+            explanation: 'The goal or task is the telos. Natural goodness is functioning well as a good specimen, not being average.',
+          },
+          {
+            id: 'w4b6-02',
+            type: 'choice',
+            prompt: 'What is the specifically human task?',
+            options: [
+              'Using reason and living socially',
+              'Staying alive, growing and reproducing',
+              'Following the instincts we were born with',
+              'Seeking pleasure and avoiding pain',
+            ],
+            answer: 0,
+            explanation: 'Biological life and instincts we share with plants and animals. Eudaimonia is flourishing in the use of reason and in living socially.',
+          },
+          {
+            id: 'w4b6-03',
+            type: 'choice',
+            prompt: 'Why is an untrustworthy person said to suffer a "natural defect"?',
+            options: [
+              'Promising and trust are necessary for our species',
+              'Most people are trustworthy, so they are below average',
+              'Distrust is passed on from parents to children',
+              'Lying breaks a universal law of reason',
+            ],
+            answer: 0,
+            explanation: 'Human beings need virtues as bees need stings: to thrive as members of their species. The standard is functioning well, not the average.',
+          },
+          {
+            id: 'w4b6-04',
+            type: 'multi',
+            prompt: 'How does upbringing form virtue, according to the lecture?',
+            options: [
+              'Habit',
+              'Moral exemplars',
+              'Shaping what we take pleasure and pain in',
+              'Memorising rules of conduct',
+              'Studying moral theory',
+            ],
+            answers: [0, 1, 2],
+          },
+          {
+            id: 'w4b6-05',
+            type: 'choice',
+            prompt: 'What does practical wisdom (phronesis) add to virtue?',
+            options: [
+              'Judgement from experience, e.g. in weighing consequences',
+              'A fixed rule that settles every hard case in advance',
+              'Strong feelings that replace careful thought',
+              'Knowledge of moral theory learned from books',
+            ],
+            answer: 0,
+            explanation: 'It lets courage avoid recklessness and makes virtuous action critical and intelligent. Virtue is impossible without it.',
+          },
+          {
+            id: 'w4b6-06',
+            type: 'choice',
+            prompt: 'How does a virtuous habit differ from a routine?',
+            options: [
+              'It is a skill: reasoned and creative',
+              'It is done without thinking about it',
+              'It is learned only from books and lectures',
+              'It never changes once it has been formed',
+            ],
+            answer: 0,
+          },
+          {
+            id: 'w4b6-07',
+            type: 'truefalse',
+            statement: 'On the lecture\'s account, it counts against virtue ethics that young people often cannot get it right.',
+            answer: false,
+            explanation: 'Hursthouse calls it a virtue of the theory: moral wisdom takes experience, which is why we ask experienced people for advice.',
+          },
+          {
+            id: 'w4b6-08',
+            type: 'choice',
+            prompt: 'How does virtue ethics evaluate a policy?',
+            options: [
+              'By its contribution to virtue and flourishing',
+              'By the total happiness it produces',
+              'By whether everyone affected consents to it',
+              'By whether a majority of voters supports it',
+            ],
+            answer: 0,
+            explanation: 'For Aristotle, ethics leads into statesmanship. Today virtue ethics is applied in professional ethics, climate ethics and education.',
+          },
+          {
+            id: 'w4b6-09',
+            type: 'match',
+            prompt: 'Match the objection to virtue ethics to the reply',
+            pairs: [
+              ['Situationism', 'It misunderstands what a virtue is'],
+              ['Lack of guidance', 'It assumes the wrong condition of adequacy'],
+            ],
+          },
+        ],
+      },
       {
         id: 'w4-b1',
         title: 'Reading: flourishing and the human good',
@@ -475,6 +758,90 @@ export const w4: WeekContent = {
     title: 'Virtue ethics: analysis',
     description: 'Week 4 · Applying the mean, assessing virtue theory',
     lessons: [
+      {
+        id: 'w4-a4',
+        title: 'Lecture: applying and criticising virtue ethics',
+        topicId: 'w4-virtue-ethics',
+        exercises: [
+          {
+            id: 'w4a4-01',
+            type: 'choice',
+            context: 'Two people find a lost wallet and return it. The first does so gladly. The second badly wants to keep the money, but returns it because they know they should.',
+            prompt: 'How does the lecture\'s table classify the two?',
+            options: [
+              'The first is virtuous, the second continent',
+              'The first is continent, the second virtuous',
+              'Both are virtuous, since both act rightly',
+              'The first is virtuous, the second incontinent',
+            ],
+            answer: 0,
+            explanation: 'The continent person (enkrates) has the right conviction and acts on it, but against their feelings. The incontinent person would have kept the wallet.',
+          },
+          {
+            id: 'w4a4-02',
+            type: 'choice',
+            prompt: 'A student is convinced that cheating is wrong, but cheats on an exam anyway. Which type are they?',
+            options: ['Incontinent (akrates)', 'Continent (enkrates)', 'Evil', 'Virtuous but unlucky'],
+            answer: 0,
+            explanation: 'Right conviction, wrong action and feeling. The evil person would not even think cheating is wrong.',
+          },
+          {
+            id: 'w4a4-03',
+            type: 'choice',
+            prompt: 'Suppose studies find that people in a hurry help strangers far less often. Which objection does this support, and how do virtue ethicists reply?',
+            options: [
+              'Situationism; it misunderstands what a virtue is',
+              'Lack of guidance; ethical decisions are hard',
+              'Relativism; spheres of virtue are universal',
+              'Selfishness; virtue is part of flourishing',
+            ],
+            answer: 0,
+            explanation: 'Situationism says behaviour depends on the situation (haste, hunger, place), not on lasting traits.',
+          },
+          {
+            id: 'w4a4-04',
+            type: 'open',
+            prompt: 'Explain the doctrine of the mean. How can the mean be relative to us and still be objective?',
+            keyPoints: [
+              'Each virtue is a mean between a deficiency and an excess, in feeling, thinking and acting',
+              'An example, e.g. cowardice, courage, recklessness in dealing with dangers',
+              'Not an exact midpoint: generosity lies closer to extravagance',
+              'Relative to us: temperance differs for a wrestler and a professor',
+              'Objective for a given person, found with practical wisdom; excellence, not mediocrity',
+            ],
+            modelAnswer:
+              'Every virtue is a mean between a vice of deficiency and a vice of excess, in feeling, thinking and acting: courage lies between cowardice and recklessness in dealing with dangers, generosity between miserliness and extravagance. The mean is not a mathematical midpoint: generosity lies closer to extravagance than to miserliness. It is relative to us, because the right amount depends on the person and the situation: temperance asks something different of a wrestler than of a professor. Yet it is not subjective: for a given person in a given situation there is a right amount, which a person of practical wisdom, with experience, can find. So the mean is not mediocrity but excellence, a high point.',
+          },
+          {
+            id: 'w4a4-05',
+            type: 'open',
+            prompt: 'Why might someone object to grounding ethics in human nature (Aristotelian teleology), and how can a virtue ethicist reply?',
+            keyPoints: [
+              'Teleology: everything has a task (telos); natural goodness and defects, judged by a good specimen',
+              'Human task: using reason and living socially; virtues needed as bees need stings',
+              'Objection from evolutionary biology: nature has no goals',
+              'Objection from choice: why should our nature be normative for us?',
+              'Reply: the human task is practical reason itself, being good at making choices',
+            ],
+            modelAnswer:
+              'Aristotelian virtue ethics grounds ethics in teleology: everything in nature has a task, and a thing is good when it functions well as a specimen of its kind, not when it is average. The human task is using reason and living socially, so the virtues are what we need to thrive as humans, as bees need stings; an untrustworthy person has a natural defect. Objections: evolutionary biology describes nature without goals, so talk of a telos looks outdated; and since humans can choose how to live, it is unclear why our nature should tell us how we ought to live. The reply is that the human nature in question is precisely our capacity for practical reason: our task is to be good at making choices, so the standard does not override choice but concerns how well we choose. Whether that fully answers the biological objection is open to debate.',
+          },
+          {
+            id: 'w4a4-06',
+            type: 'open',
+            prompt: 'After the 2008 financial crash, a UK Banking Standards Board was set up to raise standards of behaviour and competence in banking. How would a virtue ethicist approach this problem, and how does that differ from an approach based on rules or on outcomes?',
+            keyPoints: [
+              'Policies are judged by their contribution to virtue and flourishing (statesmanship)',
+              'Focus on the character and culture of bankers, e.g. honesty and trustworthiness',
+              'Outwardly correct behaviour is not enough; virtue is built by habit, exemplars and practical wisdom',
+              'Contrast: rule-based compliance, or judging only by outcomes such as welfare',
+              'A judgement, e.g. weighing the situationism objection or the lack of precise guidance',
+            ],
+            modelAnswer:
+              'A virtue ethicist evaluates policy by its contribution to virtue and flourishing. The problem after the crash is then not only that rules were broken or outcomes were bad, but that the industry\'s character went wrong: firms let their customers and themselves down. The remedy is to build virtues such as honesty and trustworthiness in banking: through professional standards, good examples set by leaders, and practice that turns them into habits, with practical wisdom for hard cases. Mere compliance is not enough, since outwardly correct behaviour can hide the wrong motives. A rule-based approach would add or enforce rules; an outcome-based approach would ask which regulation produces the best results. (These contrasts are an application, not on the slides.) A critic can object that situationism suggests incentives and pressures, not character, drive bankers\' behaviour, so changing the situation matters more; and that virtue terms give little precise guidance to regulators. A good answer takes a position.',
+          },
+        ],
+      },
       {
         id: 'w4-a1',
         title: 'Reading: applying the mean',
